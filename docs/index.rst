@@ -24,6 +24,5 @@ Contents
    Home <self>
    about
    usage
-   levels
    api
    development

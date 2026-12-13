@@ -6,7 +6,7 @@ API
 This reference is generated from the docstrings in the source code.
 The :mod:`babilonia.accounting` module holds the library classes, and
 the ``babilonia.tools`` modules are the command-line scripts described
-in :ref:`Usage <usage>`, each one documenting its expected folder
+in the :ref:`User Guide <tools>`, each one documenting its expected folder
 layout, outputs and options.
 
 .. warning::

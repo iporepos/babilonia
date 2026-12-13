@@ -14,7 +14,7 @@ the balance was in trouble.
 
 The feature is off unless the account folder holds a ``levels.json``.
 Without it, :mod:`babilonia.tools.cashflow` runs exactly as described
-in :ref:`Usage <usage>`.
+in :ref:`Command-line tools <tools>`.
 
 
 The levels file
@@ -204,6 +204,20 @@ The run writes three extra files to the account folder:
         ├── CAIXA_BB_CDB_SALDO.csv      # monthly balance, levels, status
         ├── CAIXA_BB_CDB_SALDO.jpg      # balance vs levels + flows, all years
         └── CAIXA_BB_CDB_SALDO_2026.jpg # the same, zoomed on one year
+
+The plot draws the month-end balance as a black step line over the
+dashed levels, each labeled with its value, and shades every month in
+warning or critical status across both panels, so a bad period lines up
+with the flows that caused it. The badge above the frame sums up the
+latest month.
+
+.. figure:: ../figs/balance_levels.jpg
+   :width: 100%
+   :alt: Balance step line against three dashed levels, with warning months shaded and monthly flows below
+
+   A synthetic checking account with a 35K target, a 20K alert and a 12K
+   minimum. The balance starts under the alert, climbs past the target,
+   and drops back into warning after a large expense in June 2025.
 
 The full plot always covers the whole history, since a balance is
 cumulative, and is padded to whole calendar years: months ahead of the
