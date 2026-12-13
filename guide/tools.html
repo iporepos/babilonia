@@ -519,6 +519,26 @@ comments, and it is read first when both exist. Each tool’s API page
 describes its
 inputs, outputs and options in full.</p>
 </section>
+<section id="tracking-several-accounts">
+<h2>Tracking several accounts<a class="headerlink" href="#tracking-several-accounts" title="Link to this heading">#</a></h2>
+<p>Once a few accounts have their levels, <a class="reference internal" href="../generated/babilonia.tools.level_tracker.html#module-babilonia.tools.level_tracker" title="babilonia.tools.level_tracker"><code class="xref py py-mod docutils literal notranslate"><span class="pre">babilonia.tools.level_tracker</span></code></a>
+puts them side by side. It reads a config file listing the accounts, in
+TOML or JSON like the other config files, builds each balance from its
+folder exactly as <code class="docutils literal notranslate"><span class="pre">cashflow</span></code> does, and writes one self-contained HTML
+page: the total, a card per account with its status and distance to its
+lines, the balances stacked into the total, every account on the same
+scale with its own levels, and a table of month-end balances.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m babilonia.tools.level_tracker --config reserves.toml</span>
+</pre></div>
+</div>
+<p>The page has no external resources, so it opens offline and can be kept
+as a monthly record. Setting <code class="docutils literal notranslate"><span class="pre">theme</span> <span class="pre">=</span> <span class="pre">&quot;dark&quot;</span></code> in the config, or passing
+<code class="docutils literal notranslate"><span class="pre">--theme</span> <span class="pre">dark</span></code>, gives the page and its charts a dark palette. Totals stop at the latest month every account has a
+balance for, so an account that is behind holds the total back rather
+than silently dropping out of it. Goals and benchmarks add up across
+accounts, compared only with the balances of the accounts that have
+them, while warning and critical lines stay per account.</p>
+</section>
 </section>
 
 
@@ -570,6 +590,7 @@ inputs, outputs and options in full.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#folder-layout">Folder layout</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-processing-pipeline">The processing pipeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tracking-several-accounts">Tracking several accounts</a></li>
 </ul>
   </nav></div>
 

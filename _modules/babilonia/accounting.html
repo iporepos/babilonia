@@ -433,6 +433,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuncFormatter</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.gridspec</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSpec</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Patch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_color_like</span>
 
 <span class="c1"># ... {develop}</span>
 
@@ -1488,6 +1489,50 @@
         <span class="k">return</span> <span class="n">nice</span> <span class="o">*</span> <span class="n">magnitude</span></div>
 
 
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_auto_bin_size</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">ylim</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Histogram bin width from Scott's rule, kept between ~5 and ~50</span>
+<span class="sd">        bins over ``0..ylim``.</span>
+
+<span class="sd">        Scott's rule assumes a roughly bell-shaped sample. A few large</span>
+<span class="sd">        deposits among small monthly interest make it pick one bin as</span>
+<span class="sd">        wide as the axis, and a tiny or flat sample makes it fall back to</span>
+<span class="sd">        1.0 (thousands of bars). The upper bound is rounded down to a</span>
+<span class="sd">        clean 1/2/5 step.</span>
+
+<span class="sd">        :param values: Sample to size bins for.</span>
+<span class="sd">        :type values: array-like</span>
+<span class="sd">        :param ylim: Top of the axis the bins cover.</span>
+<span class="sd">        :type ylim: float</span>
+<span class="sd">        :return: Bin width.</span>
+<span class="sd">        :rtype: float</span>
+<span class="sd">        """</span>
+        <span class="n">scott</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">compute_optimal_bin_size</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+        <span class="n">top</span> <span class="o">=</span> <span class="n">ylim</span> <span class="o">/</span> <span class="mi">5</span>
+        <span class="n">magnitude</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">top</span><span class="p">))</span>
+        <span class="n">step</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">if</span> <span class="n">s</span> <span class="o">&lt;=</span> <span class="n">top</span> <span class="o">/</span> <span class="n">magnitude</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">scott</span><span class="p">,</span> <span class="n">ylim</span> <span class="o">/</span> <span class="mi">50</span><span class="p">),</span> <span class="n">step</span> <span class="o">*</span> <span class="n">magnitude</span><span class="p">)</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_flow_samples</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Monthly inflows and absolute outflows, each without its zero months.</span>
+
+<span class="sd">        A month with no flow on a side is no observation of that side --</span>
+<span class="sd">        typically a padding month (before the data, or ahead of it in the</span>
+<span class="sd">        current year) -- so it is left out of the histogram, its bins and</span>
+<span class="sd">        its mean.</span>
+
+<span class="sd">        :param df: Monthly summary with ``Entradas`` and ``Saidas``.</span>
+<span class="sd">        :type df: pandas.DataFrame</span>
+<span class="sd">        :return: Inflows and absolute outflows, as two series.</span>
+<span class="sd">        :rtype: tuple</span>
+<span class="sd">        """</span>
+        <span class="n">inflows</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">][</span><span class="n">df</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="n">outflows</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">][</span><span class="n">df</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">inflows</span><span class="p">,</span> <span class="n">outflows</span>
+
 <div class="viewcode-block" id="CashFlow.plot_cashflow_bars">
 <a class="viewcode-back" href="../../generated/babilonia.accounting.html#babilonia.accounting.CashFlow.plot_cashflow_bars">[docs]</a>
     <span class="nd">@staticmethod</span>
@@ -1533,11 +1578,13 @@
 <span class="sd">        edge-to-edge. Both sides use ``color_inflows``/``color_outflows`` (the</span>
 <span class="sd">        same split as the main bars) unless ``color_hist`` is set, in</span>
 <span class="sd">        which case it covers both sides with a single color instead. A</span>
-<span class="sd">        solid horizontal line marks each series' mean (``Entradas.mean()``,</span>
-<span class="sd">        ``Saidas.mean()``) across the histogram panel, in that series'</span>
-<span class="sd">        own color regardless of ``color_hist``, annotated (in the default</span>
-<span class="sd">        annotation text color, like the bar annotations) with the rounded</span>
-<span class="sd">        value at the line's upper-right.</span>
+<span class="sd">        solid horizontal line marks each series' mean across the</span>
+<span class="sd">        histogram panel, in that series' own color regardless of</span>
+<span class="sd">        ``color_hist``, annotated (in the default annotation text color,</span>
+<span class="sd">        like the bar annotations) with the rounded value at the line's</span>
+<span class="sd">        upper-right. The histogram, its bins and the means only count</span>
+<span class="sd">        months with a flow on that side, so padding months and a side</span>
+<span class="sd">        with no flow at all (no line drawn) never weigh in as zeros.</span>
 
 <span class="sd">        Every visual aspect -- figure size, bar colors, background color,</span>
 <span class="sd">        bar width, histogram panel width and bin size, font sizes --</span>
@@ -1661,18 +1708,18 @@
         <span class="c1"># the shared y-axis, binned by a fixed currency interval rather than</span>
         <span class="c1"># a bin count (so bin edges stay meaningful as the y-scale changes</span>
         <span class="c1"># year to year). hist_bin_size=None (the default) sizes that</span>
-        <span class="c1"># interval from the data itself via Scott's rule.</span>
+        <span class="c1"># interval from the data itself via Scott's rule. Each side only</span>
+        <span class="c1"># counts months with a flow on that side (see _flow_samples).</span>
+        <span class="n">inflows</span><span class="p">,</span> <span class="n">outflows</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">_flow_samples</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
         <span class="n">bin_size</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"hist_bin_size"</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">bin_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">combined</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span>
-                <span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">]</span>
-            <span class="p">)</span>
-            <span class="n">bin_size</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">compute_optimal_bin_size</span><span class="p">(</span><span class="n">combined</span><span class="p">)</span>
+            <span class="n">combined</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">inflows</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">outflows</span><span class="o">.</span><span class="n">values</span><span class="p">])</span>
+            <span class="n">bin_size</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">_auto_bin_size</span><span class="p">(</span><span class="n">values</span><span class="o">=</span><span class="n">combined</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="n">ylim</span><span class="p">)</span>
         <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ylim</span> <span class="o">+</span> <span class="n">bin_size</span><span class="p">,</span> <span class="n">bin_size</span><span class="p">)</span>
         <span class="n">bin_centers</span> <span class="o">=</span> <span class="p">(</span><span class="n">edges</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="mi">2</span>
 
-        <span class="n">inflow_counts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="n">edges</span><span class="p">)</span>
-        <span class="n">outflow_counts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">(),</span> <span class="n">bins</span><span class="o">=</span><span class="n">edges</span><span class="p">)</span>
+        <span class="n">inflow_counts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">inflows</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">edges</span><span class="p">)</span>
+        <span class="n">outflow_counts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">outflows</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">edges</span><span class="p">)</span>
 
         <span class="c1"># a single color_hist covers both sides; absent, each side keeps</span>
         <span class="c1"># the main panel's own color (the usual inflow/outflow split)</span>
@@ -1695,7 +1742,7 @@
         <span class="c1"># fixed at 2x the tallest bar, not autoscaled, so a bin is never</span>
         <span class="c1"># stretched edge-to-edge and there's always headroom to compare</span>
         <span class="c1"># against</span>
-        <span class="n">max_count</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">inflow_counts</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">outflow_counts</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+        <span class="n">max_count</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">inflow_counts</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">outflow_counts</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span>
         <span class="n">ax_hist</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">max_count</span><span class="p">)</span>
         <span class="n">ax_hist</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s2">"fontsize_ticks"</span><span class="p">])</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">setp</span><span class="p">(</span><span class="n">ax_hist</span><span class="o">.</span><span class="n">get_yticklabels</span><span class="p">(),</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1703,13 +1750,14 @@
         <span class="c1"># Average lines -- follow the time series' own colors (not</span>
         <span class="c1"># hist_color_*), so they read as "the average of that series",</span>
         <span class="c1"># independent of how the histogram bars themselves are colored.</span>
-        <span class="n">mean_inflow</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-        <span class="n">mean_outflow</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="c1"># A side without any month of flow gets no line.</span>
+        <span class="n">means</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">inflows</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">means</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">inflows</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">config</span><span class="p">[</span><span class="s2">"color_inflows"</span><span class="p">]))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">outflows</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">means</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="o">-</span><span class="n">outflows</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">config</span><span class="p">[</span><span class="s2">"color_outflows"</span><span class="p">]))</span>
 
-        <span class="k">for</span> <span class="n">mean_value</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">(</span>
-            <span class="p">(</span><span class="n">mean_inflow</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s2">"color_inflows"</span><span class="p">]),</span>
-            <span class="p">(</span><span class="n">mean_outflow</span><span class="p">,</span> <span class="n">config</span><span class="p">[</span><span class="s2">"color_outflows"</span><span class="p">]),</span>
-        <span class="p">):</span>
+        <span class="k">for</span> <span class="n">mean_value</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">means</span><span class="p">:</span>
             <span class="n">ax_hist</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">mean_value</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
             <span class="n">ax_hist</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
                 <span class="n">CashFlow</span><span class="o">.</span><span class="n">format_compact</span><span class="p">(</span><span class="n">mean_value</span><span class="p">),</span>
@@ -1763,8 +1811,9 @@
 <span class="sd">        The file is validated on load: a missing ``levels`` key, a level</span>
 <span class="sd">        without a ``name`` or with a repeated one, an unknown ``kind`` or</span>
 <span class="sd">        ``follow``, a level with neither ``value`` nor ``follow``, a</span>
-<span class="sd">        contributions level without ``categories`` or a rate without</span>
-<span class="sd">        ``from`` and ``rate`` raises ``ValueError``.</span>
+<span class="sd">        contributions level without ``categories``, a rate without</span>
+<span class="sd">        ``from`` and ``rate`` or a ``color`` matplotlib does not know</span>
+<span class="sd">        raises ``ValueError``.</span>
 
 <span class="sd">        :param folder: Account folder where the levels file is expected.</span>
 <span class="sd">        :type folder: str or pathlib.Path</span>
@@ -1787,6 +1836,8 @@
             <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">LEVEL_KINDS</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: kind must be one of </span><span class="si">{</span><span class="n">LEVEL_KINDS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"color"</span> <span class="ow">in</span> <span class="n">level</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_color_like</span><span class="p">(</span><span class="n">level</span><span class="p">[</span><span class="s2">"color"</span><span class="p">]):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: unknown color </span><span class="si">{</span><span class="n">level</span><span class="p">[</span><span class="s1">'color'</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">follow</span> <span class="o">=</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"follow"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">follow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">follow</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">LEVEL_FOLLOWS</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
@@ -2043,7 +2094,8 @@
 <span class="sd">        Top panel: the end-of-month balance (``Saldo``) as a black step</span>
 <span class="sd">        line. Each level is a dashed step line (so a growing or</span>
 <span class="sd">        peak-following level reads month by month) -- gray for</span>
-<span class="sd">        ``reference``, amber for ``warning``, red for ``critical`` --</span>
+<span class="sd">        ``reference``, amber for ``warning``, red for ``critical``, unless</span>
+<span class="sd">        the level sets its own ``color`` --</span>
 <span class="sd">        with its value at the line's right end written inside the plot</span>
 <span class="sd">        (December, on a padded year). Level names are not drawn; the</span>
 <span class="sd">        values and colors carry them, and the names live in</span>
@@ -2169,7 +2221,7 @@
         <span class="p">}</span>
         <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">ls_levels</span><span class="p">:</span>
             <span class="n">col</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Level_</span><span class="si">{</span><span class="n">lv</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
-            <span class="n">color</span> <span class="o">=</span> <span class="n">level_color</span><span class="p">[</span><span class="n">lv</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]]</span>
+            <span class="n">color</span> <span class="o">=</span> <span class="n">lv</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"color"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">level_color</span><span class="p">[</span><span class="n">lv</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]]</span>
             <span class="n">ax</span><span class="o">.</span><span class="n">step</span><span class="p">(</span>
                 <span class="n">xs</span><span class="p">,</span>
                 <span class="n">_step</span><span class="p">(</span><span class="n">series</span><span class="o">=</span><span class="n">panel</span><span class="p">[</span><span class="n">col</span><span class="p">]),</span>

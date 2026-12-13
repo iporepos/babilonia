@@ -382,6 +382,9 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="babilonia.tools.report.html">babilonia.tools.report</a></li>
 </ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.tools.level_tracker.html">babilonia.tools.level_tracker</a></li>
+</ul>
 </div>
 </nav></div>
     </div>
@@ -992,11 +995,13 @@ bar (not autoscaled), so no single bin is ever stretched
 edge-to-edge. Both sides use <code class="docutils literal notranslate"><span class="pre">color_inflows</span></code>/<code class="docutils literal notranslate"><span class="pre">color_outflows</span></code> (the
 same split as the main bars) unless <code class="docutils literal notranslate"><span class="pre">color_hist</span></code> is set, in
 which case it covers both sides with a single color instead. A
-solid horizontal line marks each series’ mean (<code class="docutils literal notranslate"><span class="pre">Entradas.mean()</span></code>,
-<code class="docutils literal notranslate"><span class="pre">Saidas.mean()</span></code>) across the histogram panel, in that series’
-own color regardless of <code class="docutils literal notranslate"><span class="pre">color_hist</span></code>, annotated (in the default
-annotation text color, like the bar annotations) with the rounded
-value at the line’s upper-right.</p>
+solid horizontal line marks each series’ mean across the
+histogram panel, in that series’ own color regardless of
+<code class="docutils literal notranslate"><span class="pre">color_hist</span></code>, annotated (in the default annotation text color,
+like the bar annotations) with the rounded value at the line’s
+upper-right. The histogram, its bins and the means only count
+months with a flow on that side, so padding months and a side
+with no flow at all (no line drawn) never weigh in as zeros.</p>
 <p>Every visual aspect – figure size, bar colors, background color,
 bar width, histogram panel width and bin size, font sizes –
 comes from <code class="docutils literal notranslate"><span class="pre">config</span></code> (see <a class="reference internal" href="#babilonia.accounting.CashFlow.load_plot_config" title="babilonia.accounting.CashFlow.load_plot_config"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load_plot_config()</span></code></a>), falling
@@ -1063,8 +1068,9 @@ schema, what each kind does and worked examples are in
 <p>The file is validated on load: a missing <code class="docutils literal notranslate"><span class="pre">levels</span></code> key, a level
 without a <code class="docutils literal notranslate"><span class="pre">name</span></code> or with a repeated one, an unknown <code class="docutils literal notranslate"><span class="pre">kind</span></code> or
 <code class="docutils literal notranslate"><span class="pre">follow</span></code>, a level with neither <code class="docutils literal notranslate"><span class="pre">value</span></code> nor <code class="docutils literal notranslate"><span class="pre">follow</span></code>, a
-contributions level without <code class="docutils literal notranslate"><span class="pre">categories</span></code> or a rate without
-<code class="docutils literal notranslate"><span class="pre">from</span></code> and <code class="docutils literal notranslate"><span class="pre">rate</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+contributions level without <code class="docutils literal notranslate"><span class="pre">categories</span></code>, a rate without
+<code class="docutils literal notranslate"><span class="pre">from</span></code> and <code class="docutils literal notranslate"><span class="pre">rate</span></code> or a <code class="docutils literal notranslate"><span class="pre">color</span></code> matplotlib does not know
+raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Account folder where the levels file is expected.</p>
@@ -1143,7 +1149,8 @@ before the data and keeps compounding after it. With
 <p>Top panel: the end-of-month balance (<code class="docutils literal notranslate"><span class="pre">Saldo</span></code>) as a black step
 line. Each level is a dashed step line (so a growing or
 peak-following level reads month by month) – gray for
-<code class="docutils literal notranslate"><span class="pre">reference</span></code>, amber for <code class="docutils literal notranslate"><span class="pre">warning</span></code>, red for <code class="docutils literal notranslate"><span class="pre">critical</span></code> –
+<code class="docutils literal notranslate"><span class="pre">reference</span></code>, amber for <code class="docutils literal notranslate"><span class="pre">warning</span></code>, red for <code class="docutils literal notranslate"><span class="pre">critical</span></code>, unless
+the level sets its own <code class="docutils literal notranslate"><span class="pre">color</span></code> –
 with its value at the line’s right end written inside the plot
 (December, on a padded year). Level names are not drawn; the
 values and colors carry them, and the names live in

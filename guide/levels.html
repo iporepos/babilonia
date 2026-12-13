@@ -526,14 +526,22 @@ and withdrawals, see <a class="reference internal" href="#levels-benchmark"><spa
 <td><p>Only with <code class="docutils literal notranslate"><span class="pre">&quot;peak&quot;</span></code>. Multiplies the peak, so <code class="docutils literal notranslate"><span class="pre">0.95</span></code> tolerates
 a 5% drawdown.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">categories</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">color</span></code></p></td>
+<td><p>string</p></td>
+<td><p>no</p></td>
+<td><p>by <code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p>Line color, any matplotlib color such as <code class="docutils literal notranslate"><span class="pre">&quot;tab:green&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;#2E8B57&quot;</span></code>. Without it, <code class="docutils literal notranslate"><span class="pre">reference</span></code> is gray, <code class="docutils literal notranslate"><span class="pre">warning</span></code> amber
+and <code class="docutils literal notranslate"><span class="pre">critical</span></code> red.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">categories</span></code></p></td>
 <td><p>list of strings</p></td>
 <td><p>with <code class="docutils literal notranslate"><span class="pre">&quot;contributions&quot;</span></code></p></td>
 <td><p>–</p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">Categoria</span></code> values that count as deposits and withdrawals,
 matched without regard to case.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rates</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rates</span></code></p></td>
 <td><p>list of tables</p></td>
 <td><p>no</p></td>
 <td><p>–</p></td>
