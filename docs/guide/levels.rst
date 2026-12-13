@@ -192,6 +192,84 @@ by :mod:`babilonia.tools.report`, which sits at the account root and
 holds one opening balance per year.
 
 
+What to transcribe
+***********************************************************************
+
+Some accounts have no export that a parser can read. Take a CDB whose
+monthly statements are only available as screenshots, each one listing
+every movement of the month, interest included, between the opening and
+the closing balance. The library does not read images, so each
+statement has to be transcribed, by hand or with an OCR tool, into the
+files the tool reads. There is no raw ``_T0`` file in this case: the
+``_T1`` statements and the ``SALDOS`` files are written directly, the
+:mod:`~babilonia.tools.parse` step is skipped, and
+:mod:`~babilonia.tools.cashflow` runs with ``--type bb-cdb`` as usual.
+
+A month's movements go into its own T1 file, with dates as
+``YYYY-MM-DD``, a dot as decimal separator, and the sign seen from the
+CDB: deposits and interest are positive, withdrawals and tax withheld
+are negative. ``Categoria`` can be filled in at the same time, and
+:mod:`~babilonia.tools.categorize` will keep those labels. An August
+with a withdrawal, saved as ``2025/EXTRATO_BB_CDB_2025-08_T1.csv``:
+
+.. code-block:: text
+
+    Data;Valor;Categoria;Descricao
+    2025-08-20;-15000.00;resgate;RESGATE CDB DI
+    2025-08-20;-310.42;imposto;IR RETIDO NO RESGATE
+    2025-08-31;459.79;rendimento;RENDIMENTO BRUTO
+
+The closing balance of the same statement becomes one row of
+``2025/SALDOS_BB_CDB_2025.csv``. A reading includes every movement
+dated on or before it, so interest credited on the last day is not
+counted twice:
+
+.. code-block:: text
+
+    Data;Categoria;Valor;Descricao
+    2025-08-31;saldo;48858.37;saldo atual
+
+Both files are not strictly needed. Each combination below works, and
+they differ in what is lost:
+
+.. list-table::
+   :widths: auto
+   :header-rows: 1
+
+   * - Transcribed
+     - Result
+     - Caveat
+   * - Only ``SALDOS``, one row per month
+     - Balance plot and levels. Each month shows its reading.
+     - No flows panel, no cash flow tables, no way to tell interest
+       from deposits.
+   * - Only T1, interest and tax included
+     - Everything, with the balance summed from the flows.
+     - The balance starts at zero, which is right only if the first
+       deposit is in the data. A typo shifts every later month.
+   * - T1, plus a few ``SALDOS`` readings
+     - Everything. Readings reset the balance and the flows fill the
+       months between them; one reading is enough to anchor the series.
+     - A typo only affects the months up to the next reading.
+   * - Both, every month
+     - Everything, anchored every month.
+     - Only the extra transcription.
+
+For a CDB, complete T1 files with a reading at least once a year are a
+good balance. The T1 files stay short, since a typical month holds one
+interest line and the occasional deposit, withdrawal or tax line, and
+the closing balance is already read from each screenshot anyway. The
+tool does not flag a mismatch between flows and readings: a wrong value
+between two readings only shows as a balance change that no longer
+matches the month's flows. The statement itself is the best check,
+since the opening balance plus the month's movements must equal the
+closing balance before the month is saved.
+
+A withdrawal lowers the balance like any other outflow, so a level that
+follows the peak will count it as a drawdown. Levels for an account
+with planned withdrawals should be set with that in mind.
+
+
 Outputs
 ***********************************************************************
 
