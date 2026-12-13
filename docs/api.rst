@@ -49,3 +49,8 @@ layout, outputs and options.
    :toctree: generated
 
    babilonia.tools.report
+
+.. autosummary::
+   :toctree: generated
+
+   babilonia.tools.level_tracker

@@ -107,3 +107,25 @@ JSON, as ``cashflow.json``. TOML is recommended because it takes
 comments, and it is read first when both exist. Each tool's API page
 describes its
 inputs, outputs and options in full.
+
+Tracking several accounts
+***********************************************************************
+
+Once a few accounts have their levels, :mod:`babilonia.tools.level_tracker`
+puts them side by side. It reads a config file listing the accounts, in
+TOML or JSON like the other config files, builds each balance from its
+folder exactly as ``cashflow`` does, and writes one self-contained HTML
+page: the total, a card per account with its status and distance to its
+lines, the balances stacked into the total, every account on the same
+scale with its own levels, and a table of month-end balances.
+
+.. code-block:: console
+
+    python -m babilonia.tools.level_tracker --config reserves.toml
+
+The page has no external resources, so it opens offline and can be kept
+as a monthly record. Totals stop at the latest month every account has a
+balance for, so an account that is behind holds the total back rather
+than silently dropping out of it. Goals and benchmarks add up across
+accounts, compared only with the balances of the accounts that have
+them, while warning and critical lines stay per account.
