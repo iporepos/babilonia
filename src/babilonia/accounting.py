@@ -1017,6 +1017,50 @@ class CashFlow(DataSet):
         return nice * magnitude
 
     @staticmethod
+    def _auto_bin_size(values, ylim):
+        """
+        Histogram bin width from Scott's rule, kept between ~5 and ~50
+        bins over ``0..ylim``.
+
+        Scott's rule assumes a roughly bell-shaped sample. A few large
+        deposits among small monthly interest make it pick one bin as
+        wide as the axis, and a tiny or flat sample makes it fall back to
+        1.0 (thousands of bars). The upper bound is rounded down to a
+        clean 1/2/5 step.
+
+        :param values: Sample to size bins for.
+        :type values: array-like
+        :param ylim: Top of the axis the bins cover.
+        :type ylim: float
+        :return: Bin width.
+        :rtype: float
+        """
+        scott = CashFlow.compute_optimal_bin_size(values)
+        top = ylim / 5
+        magnitude = 10 ** np.floor(np.log10(top))
+        step = max(s for s in (1, 2, 5) if s <= top / magnitude)
+        return min(max(scott, ylim / 50), step * magnitude)
+
+    @staticmethod
+    def _flow_samples(df):
+        """
+        Monthly inflows and absolute outflows, each without its zero months.
+
+        A month with no flow on a side is no observation of that side --
+        typically a padding month (before the data, or ahead of it in the
+        current year) -- so it is left out of the histogram, its bins and
+        its mean.
+
+        :param df: Monthly summary with ``Entradas`` and ``Saidas``.
+        :type df: pandas.DataFrame
+        :return: Inflows and absolute outflows, as two series.
+        :rtype: tuple
+        """
+        inflows = df["Entradas"][df["Entradas"] != 0]
+        outflows = df["Saidas"][df["Saidas"] != 0].abs()
+        return inflows, outflows
+
+    @staticmethod
     def plot_cashflow_bars(
         df,
         x_col,
@@ -1059,11 +1103,13 @@ class CashFlow(DataSet):
         edge-to-edge. Both sides use ``color_inflows``/``color_outflows`` (the
         same split as the main bars) unless ``color_hist`` is set, in
         which case it covers both sides with a single color instead. A
-        solid horizontal line marks each series' mean (``Entradas.mean()``,
-        ``Saidas.mean()``) across the histogram panel, in that series'
-        own color regardless of ``color_hist``, annotated (in the default
-        annotation text color, like the bar annotations) with the rounded
-        value at the line's upper-right.
+        solid horizontal line marks each series' mean across the
+        histogram panel, in that series' own color regardless of
+        ``color_hist``, annotated (in the default annotation text color,
+        like the bar annotations) with the rounded value at the line's
+        upper-right. The histogram, its bins and the means only count
+        months with a flow on that side, so padding months and a side
+        with no flow at all (no line drawn) never weigh in as zeros.
 
         Every visual aspect -- figure size, bar colors, background color,
         bar width, histogram panel width and bin size, font sizes --
@@ -1187,18 +1233,18 @@ class CashFlow(DataSet):
         # the shared y-axis, binned by a fixed currency interval rather than
         # a bin count (so bin edges stay meaningful as the y-scale changes
         # year to year). hist_bin_size=None (the default) sizes that
-        # interval from the data itself via Scott's rule.
+        # interval from the data itself via Scott's rule. Each side only
+        # counts months with a flow on that side (see _flow_samples).
+        inflows, outflows = CashFlow._flow_samples(df=df)
         bin_size = config["hist_bin_size"]
         if bin_size is None:
-            combined = np.concatenate(
-                [df["Entradas"].values, df["Saidas"].abs().values]
-            )
-            bin_size = CashFlow.compute_optimal_bin_size(combined)
+            combined = np.concatenate([inflows.values, outflows.values])
+            bin_size = CashFlow._auto_bin_size(values=combined, ylim=ylim)
         edges = np.arange(0, ylim + bin_size, bin_size)
         bin_centers = (edges[:-1] + edges[1:]) / 2
 
-        inflow_counts, _ = np.histogram(df["Entradas"], bins=edges)
-        outflow_counts, _ = np.histogram(df["Saidas"].abs(), bins=edges)
+        inflow_counts, _ = np.histogram(inflows, bins=edges)
+        outflow_counts, _ = np.histogram(outflows, bins=edges)
 
         # a single color_hist covers both sides; absent, each side keeps
         # the main panel's own color (the usual inflow/outflow split)
@@ -1221,7 +1267,7 @@ class CashFlow(DataSet):
         # fixed at 2x the tallest bar, not autoscaled, so a bin is never
         # stretched edge-to-edge and there's always headroom to compare
         # against
-        max_count = max(inflow_counts.max(), outflow_counts.max())
+        max_count = max(inflow_counts.max(), outflow_counts.max(), 1)
         ax_hist.set_xlim(0, 2 * max_count)
         ax_hist.tick_params(axis="both", labelsize=config["fontsize_ticks"])
         plt.setp(ax_hist.get_yticklabels(), visible=False)
@@ -1229,13 +1275,14 @@ class CashFlow(DataSet):
         # Average lines -- follow the time series' own colors (not
         # hist_color_*), so they read as "the average of that series",
         # independent of how the histogram bars themselves are colored.
-        mean_inflow = df["Entradas"].mean()
-        mean_outflow = df["Saidas"].mean()
+        # A side without any month of flow gets no line.
+        means = []
+        if not inflows.empty:
+            means.append((inflows.mean(), config["color_inflows"]))
+        if not outflows.empty:
+            means.append((-outflows.mean(), config["color_outflows"]))
 
-        for mean_value, color in (
-            (mean_inflow, config["color_inflows"]),
-            (mean_outflow, config["color_outflows"]),
-        ):
+        for mean_value, color in means:
             ax_hist.axhline(mean_value, color=color, linewidth=1)
             ax_hist.annotate(
                 CashFlow.format_compact(mean_value),

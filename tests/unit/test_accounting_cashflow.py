@@ -587,6 +587,80 @@ class TestCashFlowBalanceLevels(unittest.TestCase):
         return None
 
 
+class TestCashFlowBarsHistogram(unittest.TestCase):
+    """
+    Side histogram of :meth:`CashFlow.plot_cashflow_bars`: months without
+    a flow on a side (padding, or an account that never pays out) are no
+    observation of that side.
+    """
+
+    # Setup methods
+    # -------------------------------------------------------------------
+
+    def setUp(self):
+        """
+        Runs before each test method.
+        """
+        self.tmp = tempfile.TemporaryDirectory()
+        self.folder = Path(self.tmp.name)
+        # an investment year: padding in Jan and Dec, inflows only
+        entradas = [0.0, 50000.0, 600.0, 500.0, 22500.0] + [800.0] * 6 + [0.0]
+        self.df = pd.DataFrame(
+            {
+                "Mes": [f"2026-{m:02d}" for m in range(1, 13)],
+                "Entradas": entradas,
+                "Saidas": [0.0] * 12,
+            }
+        )
+        return None
+
+    # Testing methods
+    # -------------------------------------------------------------------
+
+    def test_flow_samples_skip_zero_months(self):
+        inflows, outflows = CashFlow._flow_samples(df=self.df)
+        self.assertEqual(len(inflows), 10)
+        self.assertTrue(outflows.empty)
+        # the padding months no longer drag the mean down
+        self.assertAlmostEqual(inflows.mean(), sum(self.df["Entradas"]) / 10)
+
+    def test_flow_samples_outflows_positive(self):
+        df = self.df.assign(Saidas=[0.0, -300.0] + [0.0] * 10)
+        _, outflows = CashFlow._flow_samples(df=df)
+        self.assertEqual(outflows.tolist(), [300.0])
+
+    def test_auto_bin_size_bounds(self):
+        inflows, _ = CashFlow._flow_samples(df=self.df)
+        ylim = 1.2 * inflows.max()  # 60K axis
+        # Scott's rule alone gives a 50K bin here: capped to a clean step
+        self.assertEqual(CashFlow._auto_bin_size(values=inflows, ylim=ylim), 10000)
+        # a single value: Scott's 1.0 fallback is raised to ylim / 50
+        self.assertAlmostEqual(
+            CashFlow._auto_bin_size(values=[1000.0], ylim=ylim), ylim / 50
+        )
+
+    def test_plot_without_outflows(self):
+        file_out = self.folder / "bars.jpg"
+        CashFlow.plot_cashflow_bars(df=self.df, x_col="Mes", file_out=file_out)
+        self.assertTrue(file_out.exists())
+
+    def test_plot_single_month(self):
+        # one month of flow: the bin size must not collapse to 1.0
+        df = self.df.assign(Entradas=[0.0] * 11 + [1000.0])
+        file_out = self.folder / "bars_single.jpg"
+        CashFlow.plot_cashflow_bars(df=df, x_col="Mes", file_out=file_out)
+        self.assertTrue(file_out.exists())
+
+    # Tear down methods
+    # -------------------------------------------------------------------
+    def tearDown(self):
+        """
+        Runs after each test method.
+        """
+        self.tmp.cleanup()
+        return None
+
+
 class TestCashFlowBenchmark(unittest.TestCase):
     """
     Contributions levels (``follow: "contributions"``): a benchmark fed by
