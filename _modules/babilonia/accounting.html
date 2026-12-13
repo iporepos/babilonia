@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>babilonia.accounting &#8212; babilonia 0.0.1 documentation</title>
+    <title>babilonia.accounting &#8212; babilonia documentation</title>
   
   
   
@@ -25,25 +25,25 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/babilonia/accounting';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="author" title="About these documents" href="../../about.html" />
@@ -122,8 +122,8 @@
     
     
     
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia 0.0.1 documentation - Home"/>
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia 0.0.1 documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia documentation - Home"/>
   
   
 </a></div>
@@ -154,7 +154,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -281,7 +281,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -810,8 +810,8 @@
 <span class="sd">        :open:</span>
 
 <span class="sd">        Check the running balance against the levels in an optional</span>
-<span class="sd">        ``levels.json`` placed in the account folder (its schema is</span>
-<span class="sd">        documented in :meth:`load_levels`), and plot it.</span>
+<span class="sd">        ``levels.json`` placed in the account folder (see</span>
+<span class="sd">        :ref:`Balance levels &lt;levels&gt;`), and plot it.</span>
 
 <span class="sd">        .. code-block:: python</span>
 
@@ -1304,7 +1304,16 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">format_currency</span><span class="p">(</span>
         <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
     <span class="p">):</span>
-        <span class="c1"># todo docstring</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Format a value as a right-aligned currency string with a trailing sign.</span>
+
+<span class="sd">        :param x: Value to format.</span>
+<span class="sd">        :type x: float</span>
+<span class="sd">        :return: Absolute value with two decimals and thousands separators,</span>
+<span class="sd">            padded to 11 characters, followed by ``+`` or ``-``,</span>
+<span class="sd">            e.g. ``"   1,234.50 -"``.</span>
+<span class="sd">        :rtype: str</span>
+<span class="sd">        """</span>
 
         <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
         <span class="n">sign</span> <span class="o">=</span> <span class="s2">"+"</span>
@@ -1694,7 +1703,6 @@
         <span class="k">return</span> <span class="n">file_out</span></div>
 
 
-    <span class="c1"># todo [docs] -- move the file schema and examples to a docs page</span>
 <div class="viewcode-block" id="CashFlow.load_levels">
 <a class="viewcode-back" href="../../generated/babilonia.accounting.html#babilonia.accounting.CashFlow.load_levels">[docs]</a>
     <span class="nd">@staticmethod</span>
@@ -1714,155 +1722,17 @@
 <span class="sd">        marks every month ``"ok"`` and :meth:`plot_balance` draws the</span>
 <span class="sd">        plain balance.</span>
 
-<span class="sd">        .. dropdown:: File structure</span>
-<span class="sd">            :open:</span>
+<span class="sd">        The file holds a ``levels`` list (required) and an optional</span>
+<span class="sd">        ``title``. Each level has a unique ``name``, a ``kind``</span>
+<span class="sd">        (``reference``, ``warning`` or ``critical``) and either a fixed</span>
+<span class="sd">        ``value``, optionally with ``growth_yearly``, or ``follow: "peak"``</span>
+<span class="sd">        with an optional ``fraction``. The full schema, what each kind does</span>
+<span class="sd">        and worked examples are in :ref:`Balance levels &lt;levels&gt;`.</span>
 
-<span class="sd">            The file is one JSON object with two keys:</span>
-
-<span class="sd">            .. list-table::</span>
-<span class="sd">               :widths: auto</span>
-<span class="sd">               :header-rows: 1</span>
-
-<span class="sd">               * - Key</span>
-<span class="sd">                 - Type</span>
-<span class="sd">                 - Required</span>
-<span class="sd">                 - Meaning</span>
-<span class="sd">               * - ``title``</span>
-<span class="sd">                 - string</span>
-<span class="sd">                 - no</span>
-<span class="sd">                 - Plot title. A ``title`` passed to :meth:`plot_balance`</span>
-<span class="sd">                   overrides it.</span>
-<span class="sd">               * - ``levels``</span>
-<span class="sd">                 - list of objects</span>
-<span class="sd">                 - yes</span>
-<span class="sd">                 - The levels, one object each, in any order and any</span>
-<span class="sd">                   number (one is fine). A file without this key raises</span>
-<span class="sd">                   ``ValueError``.</span>
-
-<span class="sd">            Each object in ``levels`` takes these keys:</span>
-
-<span class="sd">            .. list-table::</span>
-<span class="sd">               :widths: auto</span>
-<span class="sd">               :header-rows: 1</span>
-
-<span class="sd">               * - Key</span>
-<span class="sd">                 - Type</span>
-<span class="sd">                 - Required</span>
-<span class="sd">                 - Default</span>
-<span class="sd">                 - Meaning</span>
-<span class="sd">               * - ``name``</span>
-<span class="sd">                 - string</span>
-<span class="sd">                 - yes</span>
-<span class="sd">                 - --</span>
-<span class="sd">                 - Suffix of the panel column ``Level_&lt;name&gt;``. Must be</span>
-<span class="sd">                   unique.</span>
-<span class="sd">               * - ``kind``</span>
-<span class="sd">                 - string</span>
-<span class="sd">                 - yes</span>
-<span class="sd">                 - --</span>
-<span class="sd">                 - What crossing it means. One of ``"reference"``,</span>
-<span class="sd">                   ``"warning"``, ``"critical"`` (see below). Any other</span>
-<span class="sd">                   value raises ``ValueError``.</span>
-<span class="sd">               * - ``value``</span>
-<span class="sd">                 - number</span>
-<span class="sd">                 - yes, unless ``follow`` is set</span>
-<span class="sd">                 - --</span>
-<span class="sd">                 - The level, in currency units (e.g. ``30000``).</span>
-<span class="sd">               * - ``growth_yearly``</span>
-<span class="sd">                 - number</span>
-<span class="sd">                 - no</span>
-<span class="sd">                 - ``0``</span>
-<span class="sd">                 - Compound yearly growth applied to ``value`` from the</span>
-<span class="sd">                   first month with data, as a fraction: ``0.045`` raises</span>
-<span class="sd">                   the level 4.5% a year (e.g. to keep it indexed to</span>
-<span class="sd">                   inflation).</span>
-<span class="sd">               * - ``follow``</span>
-<span class="sd">                 - string</span>
-<span class="sd">                 - no</span>
-<span class="sd">                 - --</span>
-<span class="sd">                 - ``"peak"``: ignore ``value`` and use the balance's own</span>
-<span class="sd">                   running peak instead -- a level that only ever moves</span>
-<span class="sd">                   up, for a balance that must never shrink. Any other</span>
-<span class="sd">                   value raises ``ValueError``.</span>
-<span class="sd">               * - ``fraction``</span>
-<span class="sd">                 - number</span>
-<span class="sd">                 - no</span>
-<span class="sd">                 - ``1.0``</span>
-<span class="sd">                 - Only with ``follow``. Multiplies the peak:</span>
-<span class="sd">                   ``0.95`` tolerates a 5% drawdown from the peak.</span>
-
-<span class="sd">        .. dropdown:: Level kinds</span>
-<span class="sd">            :open:</span>
-
-<span class="sd">            .. list-table::</span>
-<span class="sd">               :widths: auto</span>
-<span class="sd">               :header-rows: 1</span>
-
-<span class="sd">               * - ``kind``</span>
-<span class="sd">                 - Balance below it</span>
-<span class="sd">                 - Drawn as</span>
-<span class="sd">               * - ``"reference"``</span>
-<span class="sd">                 - Nothing happens -- the line is informative only</span>
-<span class="sd">                   (e.g. a target).</span>
-<span class="sd">                 - Dashed gray line.</span>
-<span class="sd">               * - ``"warning"``</span>
-<span class="sd">                 - The month's status becomes ``"warning"``.</span>
-<span class="sd">                 - Dashed amber line; the month gets an amber band.</span>
-<span class="sd">               * - ``"critical"``</span>
-<span class="sd">                 - The month's status becomes ``"critical"``.</span>
-<span class="sd">                 - Dashed red line; the month gets a red band.</span>
-
-<span class="sd">            When several levels are crossed in the same month, the worst</span>
-<span class="sd">            kind wins: ``critical`` over ``warning`` over ``ok``.</span>
-
-<span class="sd">        .. dropdown:: Example -- a reserve with a target and two thresholds</span>
-<span class="sd">            :open:</span>
-
-<span class="sd">            Aim at 30K, warn below 27K, treat anything under 15K as</span>
-<span class="sd">            critical:</span>
-
-<span class="sd">            .. code-block:: json</span>
-
-<span class="sd">                {</span>
-<span class="sd">                    "title": "Reserve",</span>
-<span class="sd">                    "levels": [</span>
-<span class="sd">                        {"name": "target", "value": 30000, "kind": "reference"},</span>
-<span class="sd">                        {"name": "alert", "value": 27000, "kind": "warning"},</span>
-<span class="sd">                        {"name": "minimum", "value": 15000, "kind": "critical"}</span>
-<span class="sd">                    ]</span>
-<span class="sd">                }</span>
-
-<span class="sd">        .. dropdown:: Example -- a single floor, indexed to inflation</span>
-
-<span class="sd">            One critical line starting at 10K and growing 4.5% a year:</span>
-
-<span class="sd">            .. code-block:: json</span>
-
-<span class="sd">                {</span>
-<span class="sd">                    "levels": [</span>
-<span class="sd">                        {</span>
-<span class="sd">                            "name": "floor",</span>
-<span class="sd">                            "value": 10000,</span>
-<span class="sd">                            "kind": "critical",</span>
-<span class="sd">                            "growth_yearly": 0.045</span>
-<span class="sd">                        }</span>
-<span class="sd">                    ]</span>
-<span class="sd">                }</span>
-
-<span class="sd">        .. dropdown:: Example -- a balance that must never shrink</span>
-
-<span class="sd">            No fixed value: the level is the balance's own running peak,</span>
-<span class="sd">            so any month below a previous high is critical. Add</span>
-<span class="sd">            ``"fraction": 0.95`` to tolerate a 5% drawdown instead.</span>
-
-<span class="sd">            .. code-block:: json</span>
-
-<span class="sd">                {</span>
-<span class="sd">                    "title": "Long-term portfolio",</span>
-<span class="sd">                    "levels": [</span>
-<span class="sd">                        {"name": "peak", "follow": "peak", "kind": "critical"}</span>
-<span class="sd">                    ]</span>
-<span class="sd">                }</span>
+<span class="sd">        The file is validated on load: a missing ``levels`` key, a level</span>
+<span class="sd">        without a ``name`` or with a repeated one, an unknown ``kind``, a</span>
+<span class="sd">        ``follow`` other than ``"peak"`` or a level with neither ``value``</span>
+<span class="sd">        nor ``follow`` raises ``ValueError``.</span>
 
 <span class="sd">        :param folder: Account folder where ``levels.json`` is expected.</span>
 <span class="sd">        :type folder: str or pathlib.Path</span>
@@ -3108,7 +2978,19 @@
 <div class="viewcode-block" id="BBCDB.load_data">
 <a class="viewcode-back" href="../../generated/babilonia.accounting.html#babilonia.accounting.BBCDB.load_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">load_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">):</span>
-        <span class="c1"># todo docstring</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Load and parse a Banco do Brasil CDB statement text file.</span>
+
+<span class="sd">        The file is split into accounts and then into sections</span>
+<span class="sd">        (``EXTRATO``, ``RENDIMENTOS``, ``SALDOS``, ``DEPOSITOS``), each parsed</span>
+<span class="sd">        into a typed :class:`pandas.DataFrame`.</span>
+
+<span class="sd">        :param file_data: Path to the statement text file.</span>
+<span class="sd">        :type file_data: str or pathlib.Path</span>
+<span class="sd">        :return: None. Result stored in ``self.data``, a dictionary keyed by</span>
+<span class="sd">            account and then by section name.</span>
+<span class="sd">        :rtype: None</span>
+<span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">StringIO</span>
 
         <span class="c1"># ------------------------------------------------------------------</span>
@@ -3850,8 +3732,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -3862,7 +3744,7 @@
 
   <p class="copyright">
     
-      © Copyright 2025, Iporã Possantti.
+      © Copyright 2025-2026, Iporã Possantti.
       <br/>
     
   </p>
@@ -3884,7 +3766,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

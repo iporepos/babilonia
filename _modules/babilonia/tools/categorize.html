@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>babilonia.tools.categorize &#8212; babilonia documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/babilonia/tools/categorize';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="author" title="About these documents" href="../../../about.html" />
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../usage.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/iporepos/babilonia" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../about.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../usage.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../development.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/iporepos/babilonia" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">babilonia.tools.categorize</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for babilonia.tools.categorize</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-License-Identifier: GPL-3.0-or-later</span>
+<span class="c1">#</span>
+<span class="c1"># Copyright (C) 2025 The Project Authors</span>
+<span class="c1"># See pyproject.toml for authors/maintainers.</span>
+<span class="c1"># See LICENSE for license details.</span>
+<span class="sd">"""</span>
+<span class="sd">Deterministically categorize standardized bank statement files, then</span>
+<span class="sd">report on the result.</span>
+
+<span class="sd">This script runs in two phases, in one invocation:</span>
+
+<span class="sd">1. **Categorize** -- scans T1 statement files and fills the</span>
+<span class="sd">   ``Categoria`` column of each one, in place, using a per-account</span>
+<span class="sd">   keyword dictionary. See "Categorization rules" below.</span>
+<span class="sd">2. **Report** -- builds a monthly + yearly cash flow breakdown *by</span>
+<span class="sd">   category* for one target year, using the just-updated labels, and</span>
+<span class="sd">   prints it to the screen plus exports it as CSV. See "Report" below.</span>
+
+<span class="sd">Both phases are entirely self-contained: this script has no</span>
+<span class="sd">dependency on ``babilonia.accounting``. The report is built with a</span>
+<span class="sd">single ``pandas.pivot_table`` aggregation rather than any per-category</span>
+<span class="sd">loop, so a category with both inflow and outflow rows (e.g. a charge</span>
+<span class="sd">and its refund, both tagged the same category) can't produce a</span>
+<span class="sd">column-name collision or double-counted total -- there's nothing to</span>
+<span class="sd">loop over, and the whole aggregation is one pass.</span>
+
+<span class="sd">The ``--year`` argument</span>
+<span class="sd">------------------------</span>
+
+<span class="sd">``--year`` has one, shared meaning across both phases: which year to</span>
+<span class="sd">focus this run on.</span>
+
+<span class="sd">- **Omitted (default):** phase 1 relabels every T1 file, for every</span>
+<span class="sd">  year (the normal "keep everything freshly categorized" run); phase 2</span>
+<span class="sd">  reports on the **current calendar year**.</span>
+<span class="sd">- **Given (e.g. ``--year 2025``):** phase 1 only relabels files whose</span>
+<span class="sd">  invoice/statement is filed under that year's folder; phase 2 reports</span>
+<span class="sd">  on that same year. Useful for a focused re-run or a quick test on</span>
+<span class="sd">  one year without touching the rest of your history.</span>
+
+<span class="sd">Either way, the report always has access to your **full** transaction</span>
+<span class="sd">history for correct spillover handling -- see the note below.</span>
+
+<span class="sd">Categorization rules</span>
+<span class="sd">---------------------</span>
+
+<span class="sd">For every row:</span>
+
+<span class="sd">1. If ``Categoria`` is already set to something other than the</span>
+<span class="sd">   fallback category (``"outros"`` by default), its value is kept --</span>
+<span class="sd">   but always normalized to lowercase. This applies even to</span>
+<span class="sd">   manually-entered labels: nothing is re-matched against the</span>
+<span class="sd">   dictionary, but the stored text is forced to lowercase for</span>
+<span class="sd">   consistency.</span>
+<span class="sd">2. If ``Categoria`` is empty, or already set to the fallback category,</span>
+<span class="sd">   the script tries to match it against the keyword dictionary (see</span>
+<span class="sd">   below). The search text is a whitespace-joined concatenation of</span>
+<span class="sd">   **every column in the row except ``Data``, ``Valor``, and</span>
+<span class="sd">   ``Categoria`` itself** (so this works unchanged across accounts</span>
+<span class="sd">   with different schemas -- BB, Nubank, or anything added later --</span>
+<span class="sd">   without needing to know which column holds the merchant text).</span>
+<span class="sd">   Matching is case- and accent-insensitive and uses a plain</span>
+<span class="sd">   "contains" (substring) test.</span>
+<span class="sd">3. Categories are tried in the order they appear in the dictionary</span>
+<span class="sd">   file; the **first** category with a matching keyword wins. This</span>
+<span class="sd">   makes the process fully deterministic given a fixed dictionary --</span>
+<span class="sd">   if a description could match more than one category, put the more</span>
+<span class="sd">   specific category earlier in the JSON file.</span>
+<span class="sd">4. If nothing matches, ``Categoria`` is set to the fallback category.</span>
+<span class="sd">   This flags the row for review, and because rule 1 only protects</span>
+<span class="sd">   *non-fallback* labels, rerunning this script after extending the</span>
+<span class="sd">   dictionary automatically retries every row still sitting in the</span>
+<span class="sd">   fallback category.</span>
+<span class="sd">5. Every value written to ``Categoria`` -- kept, matched, or</span>
+<span class="sd">   fallback -- is lowercased before writing.</span>
+
+<span class="sd">The dictionary is expected to live at the root of the account, as</span>
+<span class="sd">``CATEGORIAS_{bank}_{account}.json``:</span>
+
+<span class="sd">.. code-block:: json</span>
+
+<span class="sd">    {</span>
+<span class="sd">      "mercado": ["zaffari", "nacional", "carrefour", "asun", "bistek"],</span>
+<span class="sd">      "transporte": ["uber"],</span>
+<span class="sd">      "combustivel": ["posto"],</span>
+<span class="sd">      "viagem": ["air b n b", "airbnb"]</span>
+<span class="sd">    }</span>
+
+<span class="sd">.. note::</span>
+
+<span class="sd">    Some statement parsers (notably ``CashFlowBBPP``) pre-fill</span>
+<span class="sd">    ``Categoria`` with the raw bank description instead of leaving it</span>
+<span class="sd">    empty. Since that value is neither empty nor the fallback</span>
+<span class="sd">    category, rule 1 means this script will never re-match those rows</span>
+<span class="sd">    against the dictionary -- it will still lowercase the existing</span>
+<span class="sd">    value (rule 5), but that's the only change they'll see.</span>
+
+<span class="sd">Report</span>
+<span class="sd">------</span>
+
+<span class="sd">Builds a 12-row monthly panel (Jan-Dec of the target year, zero-filled</span>
+<span class="sd">for months with no data -- including future months) with one column</span>
+<span class="sd">per category, plus ``Fluxo``/``Entradas``/``Saidas``/``Saldo``; and a</span>
+<span class="sd">yearly summary with each category's transaction count, total, average,</span>
+<span class="sd">and share of total inflows. The on-screen panel gets two extra rows</span>
+<span class="sd">(``SUBTOTAL`` and ``MEDIA``, the latter the subtotal divided by 12) for</span>
+<span class="sd">every flow column; ``Saldo`` is left blank there since a running</span>
+<span class="sd">balance isn't meaningful to sum. These two rows are display-only and</span>
+<span class="sd">not written to the exported CSV. Prints both tables to the screen</span>
+<span class="sd">(wrapped to a fixed width so wide category lists don't overflow the</span>
+<span class="sd">terminal) plus a dedicated line calling out the fallback category's</span>
+<span class="sd">share of total spending, and exports both tables as CSV into the</span>
+<span class="sd">target year's folder.</span>
+
+<span class="sd">.. note::</span>
+
+<span class="sd">    Just like ``cashflow.py``, the report phase loads *every* T1 file</span>
+<span class="sd">    before filtering, rather than only the files sitting in the target</span>
+<span class="sd">    year's folder -- some statement types (e.g. Nubank credit card</span>
+<span class="sd">    invoices) file transactions from the tail of the previous year</span>
+<span class="sd">    under the current year's folder, and filtering by folder instead</span>
+<span class="sd">    of by the real ``Data`` value would silently misplace that</span>
+<span class="sd">    spillover.</span>
+
+<span class="sd">.. note::</span>
+
+<span class="sd">    With ``--dry-run``, phase 1 doesn't write anything to disk, but</span>
+<span class="sd">    phase 2's report still reflects what *would* have been written --</span>
+<span class="sd">    it's built from the in-memory labeled data for files this run</span>
+<span class="sd">    touched, plus the current on-disk data for any files outside the</span>
+<span class="sd">    ``--year`` scope. This makes ``--dry-run`` a genuine preview of the</span>
+<span class="sd">    report you'd get if you dropped the flag.</span>
+
+<span class="sd">Outputs</span>
+<span class="sd">-------</span>
+
+<span class="sd">::</span>
+
+<span class="sd">    {bank}/                             # Bank</span>
+<span class="sd">    └── {account}/                      # Bank account</span>
+<span class="sd">        ├── CATEGORIAS_{BANK}_{ACCOUNT}.json    # keyword dictionary (input)</span>
+<span class="sd">        ├── categorize.json                     # optional, see Plots below</span>
+<span class="sd">        ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_ENTRADAS.jpg</span>
+<span class="sd">        ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_SAIDAS.jpg</span>
+<span class="sd">        └── {year}/</span>
+<span class="sd">            ├── EXTRATO_..._T1.csv                            # updated in place</span>
+<span class="sd">            ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_MENSAL.csv</span>
+<span class="sd">            └── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_ANUAL.csv</span>
+
+<span class="sd">Plots</span>
+<span class="sd">-----</span>
+
+<span class="sd">Two horizontal bar rankings of the target year's categories by</span>
+<span class="sd">absolute total, highest first, written to the account folder itself</span>
+<span class="sd">(not the per-year subfolder, same convention as ``cashflow.py``'s</span>
+<span class="sd">``.jpg`` outputs): ``..._RANKING_ENTRADAS.jpg`` (net-inflow categories,</span>
+<span class="sd">blue bars) and ``..._RANKING_SAIDAS.jpg`` (net-outflow, red). They're</span>
+<span class="sd">separate because one dominant category -- income is typically far</span>
+<span class="sd">larger than any single expense category -- would otherwise compress</span>
+<span class="sd">every other bar into an unreadable sliver on a shared scale. Bars</span>
+<span class="sd">always run left-to-right (length is the category's magnitude); the</span>
+<span class="sd">real sign is kept in the annotation instead, alongside that category's</span>
+<span class="sd">share of total Entradas in parentheses, rounded to a whole number</span>
+<span class="sd">(e.g. ``"-17.5K (6%)"`` for an expense category). The canvas is a 3:2</span>
+<span class="sd">landscape, but the bar axes themselves are kept square; the extra</span>
+<span class="sd">width goes to a left-hand margin sized for the category labels,</span>
+<span class="sd">however long they are. This is the first pair of what may become</span>
+<span class="sd">several category plots.</span>
+
+<span class="sd">Figure size, bar colors/width, how many categories to rank per plot</span>
+<span class="sd">(``top_n``), categories to leave out entirely (``ignore_categories``),</span>
+<span class="sd">background color and font sizes are read from an optional</span>
+<span class="sd">``categorize.json`` in the account folder -- same pattern as</span>
+<span class="sd">``cashflow.py``'s ``cashflow.json``, reimplemented self-contained here</span>
+<span class="sd">(see the module docstring's "no dependency on babilonia.accounting"</span>
+<span class="sd">note above). See :func:`load_category_plot_config` for the full key</span>
+<span class="sd">list and a sample file; anything missing, or the file itself, falls</span>
+<span class="sd">back to :data:`CATEGORY_PLOT_DEFAULTS`.</span>
+
+<span class="sd">Script Examples</span>
+<span class="sd">----------------</span>
+
+<span class="sd">.. dropdown:: Minimal shell example (Linux)</span>
+<span class="sd">    :icon: code-square</span>
+<span class="sd">    :open:</span>
+
+<span class="sd">    .. code-block:: bash</span>
+
+<span class="sd">        #!/usr/bin/env bash</span>
+
+<span class="sd">        # ! Warning -- change paths and parameters</span>
+
+<span class="sd">        REPO="/path/to/repo"</span>
+<span class="sd">        SCRIPT="$REPO/babilonia/tools/categorize.py"</span>
+<span class="sd">        DATA="/data/bank_statements/bb/cc"</span>
+
+<span class="sd">        # relabel full history, report on the current year</span>
+<span class="sd">        python "$SCRIPT" --folder "$DATA" --type "bb-cc"</span>
+
+<span class="sd">        # preview only, focused on one year</span>
+<span class="sd">        python "$SCRIPT" --folder "$DATA" --type "bb-cc" --year 2025 --dry-run</span>
+<span class="sd">"""</span>
+
+
+<span class="c1"># IMPORTS</span>
+<span class="c1"># ***********************************************************************</span>
+<span class="c1"># import modules from other libs</span>
+
+<span class="c1"># Native imports</span>
+<span class="c1"># =======================================================================</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">glob</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="c1"># ... {develop}</span>
+
+<span class="c1"># External imports</span>
+<span class="c1"># =======================================================================</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">FuncFormatter</span>
+
+<span class="c1"># ... {develop}</span>
+
+<span class="c1"># Project-level imports</span>
+<span class="c1"># =======================================================================</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">babilonia.tools.core</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="c1"># ... {develop}</span>
+<span class="c1"># Deliberately NOT importing babilonia.accounting -- see module docstring.</span>
+
+<span class="c1"># CONSTANTS</span>
+<span class="c1"># ***********************************************************************</span>
+
+<span class="c1"># Columns never included in the categorization search text. Every</span>
+<span class="c1"># other column in the row is concatenated instead -- this makes</span>
+<span class="c1"># matching schema-agnostic. Categoria itself is excluded too, since</span>
+<span class="c1"># it's the target being written, not a description field.</span>
+<span class="n">EXCLUDE_COLUMNS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Data"</span><span class="p">,</span> <span class="s2">"Valor"</span><span class="p">,</span> <span class="s2">"Categoria"</span><span class="p">]</span>
+
+<span class="n">DEFAULT_FALLBACK_CATEGORY</span> <span class="o">=</span> <span class="s2">"outros"</span>
+<span class="n">DEFAULT_SCREEN_WIDTH</span> <span class="o">=</span> <span class="mi">120</span>
+<span class="n">DEFAULT_UNCATEGORIZED_PREVIEW</span> <span class="o">=</span> <span class="mi">20</span>
+
+<span class="c1"># Fixed columns of the monthly report panel -- everything else in it</span>
+<span class="c1"># is a dynamically-added per-category column.</span>
+<span class="n">PANNEL_FIXED_COLUMNS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Ano"</span><span class="p">,</span> <span class="s2">"Mes"</span><span class="p">,</span> <span class="s2">"Fluxo"</span><span class="p">,</span> <span class="s2">"Entradas"</span><span class="p">,</span> <span class="s2">"Saidas"</span><span class="p">,</span> <span class="s2">"Saldo"</span><span class="p">}</span>
+
+<span class="c1"># Aggregate rows in the yearly summary that are not real categories.</span>
+<span class="n">SUMMARY_AGGREGATE_ROWS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ENTRADAS"</span><span class="p">,</span> <span class="s2">"SAIDAS"</span><span class="p">}</span>
+
+<span class="n">MM_PER_INCH</span> <span class="o">=</span> <span class="mf">25.4</span>
+
+<span class="c1"># Every tunable part of plot_category_ranking(), overridable via a</span>
+<span class="c1"># categorize.json sidecar in the account folder (see</span>
+<span class="c1"># load_category_plot_config) -- same pattern as cashflow.py's</span>
+<span class="c1"># cashflow.json/PLOT_CONFIG_DEFAULTS, reimplemented self-contained here</span>
+<span class="c1"># rather than imported, per this module's no-accounting-dependency design.</span>
+<span class="n">CATEGORY_PLOT_DEFAULTS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"figsize_mm"</span><span class="p">:</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>  <span class="c1"># 3:2 landscape</span>
+    <span class="s2">"dpi"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span>
+    <span class="s2">"color_inflows"</span><span class="p">:</span> <span class="s2">"tab:blue"</span><span class="p">,</span>
+    <span class="s2">"color_outflows"</span><span class="p">:</span> <span class="s2">"tab:red"</span><span class="p">,</span>
+    <span class="s2">"background_color"</span><span class="p">:</span> <span class="s2">"#F7F7FB"</span><span class="p">,</span>
+    <span class="s2">"fontsize_title"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="s2">"fontsize_annotation"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+    <span class="s2">"fontsize_ticks"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+    <span class="s2">"bar_width_pct"</span><span class="p">:</span> <span class="mi">60</span><span class="p">,</span>
+    <span class="s2">"top_n"</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span>
+    <span class="s2">"ignore_categories"</span><span class="p">:</span> <span class="p">[],</span>
+<span class="p">}</span>
+
+
+<span class="c1"># FUNCTIONS</span>
+<span class="c1"># ***********************************************************************</span>
+
+
+<div class="viewcode-block" id="get_combined_arguments">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.get_combined_arguments">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_combined_arguments</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Categorize T1 bank statement files, then report on them."</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--folder"</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Root account folder (e.g. .../bb/cc). Also where "</span>
+        <span class="s2">"CATEGORIAS_</span><span class="si">{bank}</span><span class="s2">_</span><span class="si">{account}</span><span class="s2">.json is expected to live."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--type"</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Statement type, e.g. bb-cc, nu-cc"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--year"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Focus year for both phases -- see module docstring for the "</span>
+        <span class="s2">"exact (and slightly different, by design) meaning in each phase."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--dict"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">"dict_path"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Override path to the CATEGORIAS_*.json dictionary "</span>
+        <span class="s2">"(default: </span><span class="si">{folder}</span><span class="s2">/CATEGORIAS_</span><span class="si">{BANK}</span><span class="s2">_</span><span class="si">{ACCOUNT}</span><span class="s2">.json)"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--fallback-category"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">"fallback_category"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_FALLBACK_CATEGORY</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Category assigned when no rule matches, and whose share of "</span>
+        <span class="sa">f</span><span class="s2">"spending gets called out in the report (default: "</span>
+        <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">DEFAULT_FALLBACK_CATEGORY</span><span class="si">}</span><span class="s2">')"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--dry-run"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Don't write any T1 file; the report still previews the "</span>
+        <span class="s2">"result (see module docstring)"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--top-n"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">"top_n"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Limit the on-screen category list to the top N by absolute "</span>
+        <span class="s2">"amount (default: show all categories)"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--screen-width"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">"screen_width"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_SCREEN_WIDTH</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Character width to wrap wide tables to on screen "</span>
+        <span class="sa">f</span><span class="s2">"(default: </span><span class="si">{</span><span class="n">DEFAULT_SCREEN_WIDTH</span><span class="si">}</span><span class="s2">). Doesn't affect the CSV export."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--initial-cash"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">"initial_cash"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Initial balance for the running Saldo column (default: 0.0)"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span></div>
+
+
+
+<span class="c1"># --- categorization phase -------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="strip_accents">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.strip_accents">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">strip_accents</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Remove diacritics from a string (e.g. ``"combustível"`` -&gt; ``"combustivel"``).</span>
+<span class="sd">    """</span>
+    <span class="n">nfkd</span> <span class="o">=</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFKD"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">nfkd</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">combining</span><span class="p">(</span><span class="n">ch</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="normalize_text">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.normalize_text">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_text</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Normalize text for matching: lowercase, accents stripped.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">strip_accents</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">text</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="load_categories_dict">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.load_categories_dict">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_categories_dict</span><span class="p">(</span><span class="n">dict_path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Load the keyword dictionary from a ``CATEGORIAS_*.json`` file.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">dict_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Categories dictionary not found: </span><span class="si">{</span><span class="n">dict_path</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"Expected a JSON file mapping category -&gt; list of keywords, e.g.</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s1">'  </span><span class="se">{{</span><span class="s1">"mercado": ["zaffari", "carrefour"], "transporte": ["uber"]</span><span class="se">}}</span><span class="s1">'</span>
+        <span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">dict_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">dc_categories</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dc_categories</span></div>
+
+
+
+<div class="viewcode-block" id="validate_categories_dict">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.validate_categories_dict">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_categories_dict</span><span class="p">(</span><span class="n">dc_categories</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Detect keywords that appear under more than one category. Since the</span>
+<span class="sd">    first matching category wins, a duplicated keyword is a silent</span>
+<span class="sd">    ambiguity rather than an error -- this only warns.</span>
+<span class="sd">    """</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">warnings</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">keywords</span> <span class="ow">in</span> <span class="n">dc_categories</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">kw</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="n">normalize_text</span><span class="p">(</span><span class="n">kw</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">seen</span> <span class="ow">and</span> <span class="n">seen</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">!=</span> <span class="n">category</span><span class="p">:</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"keyword '</span><span class="si">{</span><span class="n">kw</span><span class="si">}</span><span class="s2">' appears under both '</span><span class="si">{</span><span class="n">seen</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s2">' and "</span>
+                    <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">category</span><span class="si">}</span><span class="s2">' -- '</span><span class="si">{</span><span class="n">seen</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">}</span><span class="s2">' wins (declared first)"</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">category</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">warnings</span></div>
+
+
+
+<div class="viewcode-block" id="build_search_text">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.build_search_text">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_search_text</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">exclude_columns</span><span class="o">=</span><span class="n">EXCLUDE_COLUMNS</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Concatenate every column of a row except the excluded ones.</span>
+<span class="sd">    """</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">index</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">exclude_columns</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="n">col</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">normalize_text</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="match_category">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.match_category">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">match_category</span><span class="p">(</span><span class="n">search_text</span><span class="p">,</span> <span class="n">dc_categories</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the first category (in dictionary order) whose keyword is</span>
+<span class="sd">    contained in ``search_text``, or ``None`` if nothing matches.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">keywords</span> <span class="ow">in</span> <span class="n">dc_categories</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">kw</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">normalize_text</span><span class="p">(</span><span class="n">kw</span><span class="p">)</span> <span class="ow">in</span> <span class="n">search_text</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">category</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="categorize_dataframe">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.categorize_dataframe">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">categorize_dataframe</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">dc_categories</span><span class="p">,</span> <span class="n">fallback_category</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Apply the categorization rules to a single T1 dataframe.</span>
+
+<span class="sd">    :return: Tuple of (updated Categoria list, stats dict, list of</span>
+<span class="sd">        (search text, Valor) pairs for rows that fell back to</span>
+<span class="sd">        ``fallback_category``)</span>
+<span class="sd">    :rtype: tuple</span>
+<span class="sd">    """</span>
+    <span class="n">fallback_norm</span> <span class="o">=</span> <span class="n">fallback_category</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+    <span class="n">new_categoria</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">ls_fallback_rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"untouched"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"matched"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"fallback"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+
+    <span class="c1"># Row-by-row on purpose: this is a labeling step whose correctness</span>
+    <span class="c1"># matters more than raw speed, and personal-finance-sized CSVs make</span>
+    <span class="c1"># the performance difference irrelevant.</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">])</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">])</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">current</span> <span class="ow">and</span> <span class="n">current</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="n">fallback_norm</span><span class="p">:</span>
+            <span class="n">new_categoria</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+            <span class="n">stats</span><span class="p">[</span><span class="s2">"untouched"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">continue</span>
+
+        <span class="n">search_text</span> <span class="o">=</span> <span class="n">build_search_text</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="n">match</span> <span class="o">=</span> <span class="n">match_category</span><span class="p">(</span><span class="n">search_text</span><span class="p">,</span> <span class="n">dc_categories</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">match</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">new_categoria</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+            <span class="n">stats</span><span class="p">[</span><span class="s2">"matched"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">new_categoria</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fallback_norm</span><span class="p">)</span>
+            <span class="n">stats</span><span class="p">[</span><span class="s2">"fallback"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">ls_fallback_rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">search_text</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">])))</span>
+
+    <span class="k">return</span> <span class="n">new_categoria</span><span class="p">,</span> <span class="n">stats</span><span class="p">,</span> <span class="n">ls_fallback_rows</span></div>
+
+
+
+<div class="viewcode-block" id="run_categorize_phase">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.run_categorize_phase">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_categorize_phase</span><span class="p">(</span>
+    <span class="n">data_type</span><span class="p">,</span> <span class="n">data_folder</span><span class="p">,</span> <span class="n">year_arg</span><span class="p">,</span> <span class="n">dc_categories</span><span class="p">,</span> <span class="n">fallback_category</span><span class="p">,</span> <span class="n">dry_run</span><span class="p">,</span> <span class="n">char_w</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Categorize every matching T1 file, printing a per-file summary.</span>
+
+<span class="sd">    :return: Tuple of (labeled dataframes, their file paths, aggregate stats)</span>
+<span class="sd">    :rtype: tuple</span>
+<span class="sd">    """</span>
+    <span class="n">pattern_files</span> <span class="o">=</span> <span class="n">get_file_pattern_statement_t0</span><span class="p">(</span><span class="n">data_type</span><span class="p">,</span> <span class="n">data_folder</span><span class="p">,</span> <span class="n">year_arg</span><span class="p">)</span>
+    <span class="n">pattern_files</span> <span class="o">=</span> <span class="n">pattern_files</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"T0.csv"</span><span class="p">,</span> <span class="s2">"T1.csv"</span><span class="p">)</span>
+    <span class="n">ls_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">pattern_files</span><span class="p">)))</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">" PHASE 1 -- Categorize"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ls_files</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" No input files found for this scope."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">{</span><span class="s2">"untouched"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"matched"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"fallback"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+
+    <span class="n">total_stats</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"untouched"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"matched"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"fallback"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+    <span class="n">ls_all_fallback_rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">ls_dfs_labeled</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">total_files_written</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ls_files</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">fpath</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">fpath</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="s2">"Categoria"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">fpath</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> -&gt; SKIPPED (no Categoria column)"</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="n">new_categoria</span><span class="p">,</span> <span class="n">stats</span><span class="p">,</span> <span class="n">ls_fallback_rows</span> <span class="o">=</span> <span class="n">categorize_dataframe</span><span class="p">(</span>
+            <span class="n">df</span><span class="p">,</span> <span class="n">dc_categories</span><span class="p">,</span> <span class="n">fallback_category</span>
+        <span class="p">)</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span> <span class="o">=</span> <span class="n">new_categoria</span>
+
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">total_stats</span><span class="p">:</span>
+            <span class="n">total_stats</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+=</span> <span class="n">stats</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">ls_all_fallback_rows</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">ls_fallback_rows</span><span class="p">)</span>
+
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">fpath</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> -&gt; "</span>
+            <span class="sa">f</span><span class="s2">"matched=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'matched'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"fallback=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'fallback'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"untouched=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'untouched'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">dry_run</span><span class="p">:</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">fpath</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">total_files_written</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="n">ls_dfs_labeled</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+    <span class="n">total_rows</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">total_stats</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Files processed : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">ls_files</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">" Files written   : </span><span class="si">{</span><span class="n">total_files_written</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">dry_run</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'(dry run -- no files written)'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">dry_run</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Rows total      : </span><span class="si">{</span><span class="n">total_rows</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Rows matched    : </span><span class="si">{</span><span class="n">total_stats</span><span class="p">[</span><span class="s1">'matched'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Rows -&gt; </span><span class="si">{</span><span class="n">fallback_category</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">total_stats</span><span class="p">[</span><span class="s1">'fallback'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Rows untouched  : </span><span class="si">{</span><span class="n">total_stats</span><span class="p">[</span><span class="s1">'untouched'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">ls_all_fallback_rows</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2"> Top </span><span class="si">{</span><span class="n">DEFAULT_UNCATEGORIZED_PREVIEW</span><span class="si">}</span><span class="s2"> uncategorized descriptions "</span>
+            <span class="sa">f</span><span class="s2">"(-&gt; '</span><span class="si">{</span><span class="n">fallback_category</span><span class="si">}</span><span class="s2">'), by total value:"</span>
+        <span class="p">)</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+        <span class="n">totals</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">valor</span> <span class="ow">in</span> <span class="n">ls_all_fallback_rows</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">counts</span><span class="p">[</span><span class="n">text</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">totals</span><span class="p">[</span><span class="n">text</span><span class="p">]</span> <span class="o">+=</span> <span class="n">valor</span>
+        <span class="n">ranked</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">totals</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">kv</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">kv</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">total</span> <span class="ow">in</span> <span class="n">ranked</span><span class="p">[:</span><span class="n">DEFAULT_UNCATEGORIZED_PREVIEW</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   [</span><span class="si">{</span><span class="n">format_currency</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="si">}</span><span class="s2">] (</span><span class="si">{</span><span class="n">counts</span><span class="p">[</span><span class="n">text</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2">x) </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">ls_dfs_labeled</span><span class="p">,</span> <span class="n">ls_files</span><span class="p">,</span> <span class="n">total_stats</span></div>
+
+
+
+<span class="c1"># --- report phase -----------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="format_currency">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.format_currency">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_currency</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Format a number as a right-aligned, sign-suffixed currency string.</span>
+<span class="sd">    """</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">sign</span> <span class="o">=</span> <span class="s2">"+"</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"-"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;11,.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">sign</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="format_currency_columns">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.format_currency_columns">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_currency_columns</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return a copy of df with selected numeric columns formatted as strings.</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">format_currency</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="gather_report_data">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.gather_report_data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gather_report_data</span><span class="p">(</span><span class="n">data_type</span><span class="p">,</span> <span class="n">data_folder</span><span class="p">,</span> <span class="n">ls_dfs_labeled</span><span class="p">,</span> <span class="n">ls_files_processed</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Assemble the full-history dataframe the report needs: the</span>
+<span class="sd">    just-labeled data (in memory, whether or not it was written to</span>
+<span class="sd">    disk) for files this run touched, plus the current on-disk data</span>
+<span class="sd">    for every other T1 file the categorize phase's ``--year`` scope</span>
+<span class="sd">    excluded. This guarantees the report always sees full history for</span>
+<span class="sd">    correct spillover-safe yearly bucketing, and reflects a dry run</span>
+<span class="sd">    accurately.</span>
+
+<span class="sd">    :return: Concatenated dataframe with Data as datetime and Valor as float</span>
+<span class="sd">    :rtype: pandas.DataFrame or None</span>
+<span class="sd">    """</span>
+    <span class="n">all_pattern</span> <span class="o">=</span> <span class="n">get_file_pattern_statement_t0</span><span class="p">(</span><span class="n">data_type</span><span class="p">,</span> <span class="n">data_folder</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">all_pattern</span> <span class="o">=</span> <span class="n">all_pattern</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"T0.csv"</span><span class="p">,</span> <span class="s2">"T1.csv"</span><span class="p">)</span>
+    <span class="n">ls_all_files_raw</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">all_pattern</span><span class="p">))</span>
+    <span class="n">ls_all_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ls_all_files_raw</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ls_all_files_raw</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ls_all_files</span><span class="p">):</span>
+        <span class="n">seen</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">ls_all_files_raw</span><span class="p">:</span>
+            <span class="n">seen</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="n">seen</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">dupes</span> <span class="o">=</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">n</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">seen</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">}</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" WARNING -- glob matched the same file more than once:"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">dupes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   - </span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2"> (matched </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">x)"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" Deduplicated before loading -- but this points to an overly"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" broad pattern; worth checking get_file_pattern_statement_t0()."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ls_all_files</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">processed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">ls_files_processed</span><span class="p">)</span>
+    <span class="n">remaining_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ls_all_files</span><span class="p">)</span> <span class="o">-</span> <span class="n">processed</span><span class="p">)</span>
+
+    <span class="n">ls_dfs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ls_dfs_labeled</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">remaining_files</span><span class="p">:</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">ls_dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ls_dfs</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">df_all</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">ls_dfs</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">df_all</span><span class="p">[</span><span class="s2">"Data"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df_all</span><span class="p">[</span><span class="s2">"Data"</span><span class="p">])</span>
+    <span class="n">df_all</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_all</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="c1"># Diagnostic only -- never auto-dropped. See categorize_dataframe's</span>
+    <span class="c1"># docstring reasoning: legitimate same-day, same-amount duplicates</span>
+    <span class="c1"># exist, so this is surfaced for a human to judge.</span>
+    <span class="n">dup_key_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Data"</span><span class="p">,</span> <span class="s2">"Valor"</span><span class="p">,</span> <span class="s2">"Descricao"</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_all</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">dup_key_cols</span><span class="p">:</span>
+        <span class="n">dup_counts</span> <span class="o">=</span> <span class="n">df_all</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">dup_key_cols</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+        <span class="n">dup_counts</span> <span class="o">=</span> <span class="n">dup_counts</span><span class="p">[</span><span class="n">dup_counts</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">dup_counts</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="n">n_dup_rows</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">dup_counts</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+            <span class="n">ratio</span> <span class="o">=</span> <span class="n">n_dup_rows</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_all</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+            <span class="nb">print</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2"> NOTE -- </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dup_counts</span><span class="p">)</span><span class="si">}</span><span class="s2"> distinct transaction(s) appear "</span>
+                <span class="sa">f</span><span class="s2">"more than once (</span><span class="si">{</span><span class="n">n_dup_rows</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_all</span><span class="p">)</span><span class="si">}</span><span class="s2"> rows, </span><span class="si">{</span><span class="n">ratio</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%)."</span>
+            <span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span>
+                <span class="s2">" This can be legitimate (e.g. two identical same-day charges) "</span>
+                <span class="s2">"or a sign the same statement was loaded from more than one file."</span>
+            <span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">" Worst offenders:"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">dup_counts</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">key_str</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dup_key_cols</span><span class="p">,</span> <span class="n">key</span><span class="p">))</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   [</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">x] </span><span class="si">{</span><span class="n">key_str</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">df_all</span></div>
+
+
+
+<div class="viewcode-block" id="build_year_report">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.build_year_report">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_year_report</span><span class="p">(</span><span class="n">df_all</span><span class="p">,</span> <span class="n">target_year</span><span class="p">,</span> <span class="n">initial_cash</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build the monthly panel and yearly category summary for one year</span>
+<span class="sd">    using plain pandas groupby/pivot -- a single aggregation pass per</span>
+<span class="sd">    table, so a category with both inflow and outflow rows can't</span>
+<span class="sd">    produce a column collision or a double-counted total.</span>
+
+<span class="sd">    The monthly panel always has exactly 12 rows (Jan-Dec of</span>
+<span class="sd">    ``target_year``); months with no data are zero-filled, not omitted.</span>
+
+<span class="sd">    :return: Dictionary with "Pannel" (monthly) and "Summary" (yearly)</span>
+<span class="sd">    :rtype: dict</span>
+<span class="sd">    """</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df_all</span><span class="p">[</span><span class="n">df_all</span><span class="p">[</span><span class="s2">"Data"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span> <span class="o">==</span> <span class="n">target_year</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"Mes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Data"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m"</span><span class="p">)</span>
+
+    <span class="n">full_months</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2">-01-01"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2">-12-01"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"MS"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="p">)</span>
+
+    <span class="n">entradas</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Mes"</span><span class="p">)[</span><span class="s2">"Valor"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">saidas</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Mes"</span><span class="p">)[</span><span class="s2">"Valor"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+    <span class="n">df_pannel</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">full_months</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Mes"</span><span class="p">))</span>
+    <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">]</span> <span class="o">=</span> <span class="n">entradas</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">full_months</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span> <span class="o">=</span> <span class="n">saidas</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">full_months</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Fluxo"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">]</span> <span class="o">+</span> <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span>
+
+    <span class="n">has_category</span> <span class="o">=</span> <span class="s2">"Categoria"</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span> <span class="ow">and</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">has_category</span><span class="p">:</span>
+        <span class="n">pivot</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
+            <span class="n">index</span><span class="o">=</span><span class="s2">"Mes"</span><span class="p">,</span>
+            <span class="n">columns</span><span class="o">=</span><span class="s2">"Categoria"</span><span class="p">,</span>
+            <span class="n">values</span><span class="o">=</span><span class="s2">"Valor"</span><span class="p">,</span>
+            <span class="n">aggfunc</span><span class="o">=</span><span class="s2">"sum"</span><span class="p">,</span>
+            <span class="n">fill_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">pivot</span> <span class="o">=</span> <span class="n">pivot</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">full_months</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">df_pannel</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pivot</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">ls_categories</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">pivot</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ls_categories</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Saldo"</span><span class="p">]</span> <span class="o">=</span> <span class="n">initial_cash</span> <span class="o">+</span> <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Fluxo"</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span>
+
+    <span class="n">df_pannel</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">df_pannel</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"Ano"</span><span class="p">,</span> <span class="n">target_year</span><span class="p">)</span>
+    <span class="n">df_pannel</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span>
+        <span class="p">[</span><span class="s2">"Ano"</span><span class="p">,</span> <span class="s2">"Mes"</span><span class="p">,</span> <span class="s2">"Fluxo"</span><span class="p">,</span> <span class="s2">"Entradas"</span><span class="p">,</span> <span class="s2">"Saidas"</span><span class="p">]</span> <span class="o">+</span> <span class="n">ls_categories</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"Saldo"</span><span class="p">]</span>
+    <span class="p">]</span>
+    <span class="n">df_pannel</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">total_entradas</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">total_saidas</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">media_entradas</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Entradas"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">media_saidas</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span><span class="s2">"Saidas"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="n">n_entradas</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">n_saidas</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"Valor"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">cat_counts</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Categoria"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="k">if</span> <span class="n">has_category</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">rows_summary</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">"Ano"</span><span class="p">:</span> <span class="n">target_year</span><span class="p">,</span>
+            <span class="s2">"Categoria"</span><span class="p">:</span> <span class="s2">"ENTRADAS"</span><span class="p">,</span>
+            <span class="s2">"Transacoes"</span><span class="p">:</span> <span class="n">n_entradas</span><span class="p">,</span>
+            <span class="s2">"Total"</span><span class="p">:</span> <span class="n">total_entradas</span><span class="p">,</span>
+            <span class="s2">"Media"</span><span class="p">:</span> <span class="n">media_entradas</span><span class="p">,</span>
+            <span class="s2">"</span><span class="si">% E</span><span class="s2">ntradas"</span><span class="p">:</span> <span class="mf">100.0</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+            <span class="s2">"Ano"</span><span class="p">:</span> <span class="n">target_year</span><span class="p">,</span>
+            <span class="s2">"Categoria"</span><span class="p">:</span> <span class="s2">"SAIDAS"</span><span class="p">,</span>
+            <span class="s2">"Transacoes"</span><span class="p">:</span> <span class="n">n_saidas</span><span class="p">,</span>
+            <span class="s2">"Total"</span><span class="p">:</span> <span class="n">total_saidas</span><span class="p">,</span>
+            <span class="s2">"Media"</span><span class="p">:</span> <span class="n">media_saidas</span><span class="p">,</span>
+            <span class="s2">"</span><span class="si">% E</span><span class="s2">ntradas"</span><span class="p">:</span> <span class="p">(</span>
+                <span class="nb">abs</span><span class="p">(</span><span class="n">total_saidas</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_entradas</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">if</span> <span class="n">total_entradas</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+            <span class="p">),</span>
+        <span class="p">},</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">cat</span> <span class="ow">in</span> <span class="n">ls_categories</span><span class="p">:</span>
+        <span class="n">total_cat</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span><span class="n">cat</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">media_cat</span> <span class="o">=</span> <span class="n">df_pannel</span><span class="p">[</span><span class="n">cat</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+        <span class="n">pct_cat</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">total_cat</span><span class="p">)</span> <span class="o">/</span> <span class="n">total_entradas</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">if</span> <span class="n">total_entradas</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="n">rows_summary</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"Ano"</span><span class="p">:</span> <span class="n">target_year</span><span class="p">,</span>
+                <span class="s2">"Categoria"</span><span class="p">:</span> <span class="n">cat</span><span class="p">,</span>
+                <span class="s2">"Transacoes"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">cat_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cat</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+                <span class="s2">"Total"</span><span class="p">:</span> <span class="n">total_cat</span><span class="p">,</span>
+                <span class="s2">"Media"</span><span class="p">:</span> <span class="n">media_cat</span><span class="p">,</span>
+                <span class="s2">"</span><span class="si">% E</span><span class="s2">ntradas"</span><span class="p">:</span> <span class="n">pct_cat</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+
+    <span class="n">df_summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows_summary</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"Pannel"</span><span class="p">:</span> <span class="n">df_pannel</span><span class="p">,</span> <span class="s2">"Summary"</span><span class="p">:</span> <span class="n">df_summary</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="get_sorted_categories">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.get_sorted_categories">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_sorted_categories</span><span class="p">(</span><span class="n">df_summary</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Return the real categories (excluding ENTRADAS/SAIDAS), sorted by</span>
+<span class="sd">    absolute total amount, descending.</span>
+<span class="sd">    """</span>
+    <span class="n">df_cats</span> <span class="o">=</span> <span class="n">df_summary</span><span class="p">[</span><span class="o">~</span><span class="n">df_summary</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">SUMMARY_AGGREGATE_ROWS</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">df_cats</span><span class="p">[</span><span class="s2">"__AbsTotal"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_cats</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>
+    <span class="n">df_cats</span> <span class="o">=</span> <span class="n">df_cats</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"__AbsTotal"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span>
+        <span class="n">columns</span><span class="o">=</span><span class="s2">"__AbsTotal"</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">df_cats</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span> <span class="k">if</span> <span class="n">limit</span> <span class="k">else</span> <span class="n">df_cats</span></div>
+
+
+
+<span class="c1"># --- plots --------------------------------------------------------------</span>
+
+
+<div class="viewcode-block" id="format_compact">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.format_compact">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_compact</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Format a value as a compact string, rounding to ``K`` (thousand) or</span>
+<span class="sd">    ``M`` (million) once the magnitude is too big to annotate as-is.</span>
+<span class="sd">    Local copy of ``CashFlow.format_compact`` -- see module docstring for</span>
+<span class="sd">    why this file doesn't import ``babilonia.accounting``.</span>
+<span class="sd">    """</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">sign</span> <span class="o">=</span> <span class="s2">"-"</span> <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mi">1_000_000</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sign</span><span class="si">}{</span><span class="n">value</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1_000_000</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">decimals</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">M"</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mi">1_000</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sign</span><span class="si">}{</span><span class="n">value</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1_000</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">decimals</span><span class="si">}</span><span class="s2">f</span><span class="si">}</span><span class="s2">K"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sign</span><span class="si">}{</span><span class="n">value</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="load_category_plot_config">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.load_category_plot_config">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_category_plot_config</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Load plot style overrides from ``categorize.json`` in ``folder``.</span>
+
+<span class="sd">    Every key is optional, and so is the file itself: anything missing</span>
+<span class="sd">    falls back to :data:`CATEGORY_PLOT_DEFAULTS`.</span>
+
+<span class="sd">    .. code-block:: json</span>
+
+<span class="sd">        {</span>
+<span class="sd">            "figsize_mm": [150, 100],</span>
+<span class="sd">            "dpi": 300,</span>
+<span class="sd">            "color_inflows": "tab:blue",</span>
+<span class="sd">            "color_outflows": "tab:red",</span>
+<span class="sd">            "background_color": "#F7F7FB",</span>
+<span class="sd">            "fontsize_title": 10,</span>
+<span class="sd">            "fontsize_annotation": 5,</span>
+<span class="sd">            "fontsize_ticks": 8,</span>
+<span class="sd">            "bar_width_pct": 60,</span>
+<span class="sd">            "top_n": 15,</span>
+<span class="sd">            "ignore_categories": []</span>
+<span class="sd">        }</span>
+
+<span class="sd">    ``top_n`` caps how many categories each plot ranks (Entradas and</span>
+<span class="sd">    Saidas are ranked separately -- see :func:`plot_category_ranking`);</span>
+<span class="sd">    ``null`` shows every category instead. ``ignore_categories`` names</span>
+<span class="sd">    categories (case-insensitive) to leave out of the ranking entirely,</span>
+<span class="sd">    e.g. ``["outros"]`` to drop the fallback bucket.</span>
+
+<span class="sd">    :param folder: Account folder where ``categorize.json`` is expected</span>
+<span class="sd">        (the same folder the dictionary and reports live in).</span>
+<span class="sd">    :type folder: str or pathlib.Path</span>
+<span class="sd">    :return: ``CATEGORY_PLOT_DEFAULTS`` overridden by any keys present in</span>
+<span class="sd">        the file, or an unmodified copy if the file is absent.</span>
+<span class="sd">    :rtype: dict</span>
+<span class="sd">    """</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">CATEGORY_PLOT_DEFAULTS</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+    <span class="n">file_config</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"categorize.json"</span>
+    <span class="k">if</span> <span class="n">file_config</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_config</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">config</span></div>
+
+
+
+<div class="viewcode-block" id="plot_category_ranking">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.plot_category_ranking">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_category_ranking</span><span class="p">(</span><span class="n">df_summary</span><span class="p">,</span> <span class="n">year</span><span class="p">,</span> <span class="n">flow</span><span class="p">,</span> <span class="n">file_out</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Plot one sign of the year's categories as a horizontal bar ranking,</span>
+<span class="sd">    highest absolute total first, and save it as a JPEG.</span>
+
+<span class="sd">    Entradas and Saidas categories are plotted separately (``flow``)</span>
+<span class="sd">    rather than sharing one axis -- a single dominant category (income</span>
+<span class="sd">    is typically far larger than any one expense category) would</span>
+<span class="sd">    otherwise compress every other bar into an unreadable sliver on a</span>
+<span class="sd">    shared linear scale. Bars always run left-to-right from 0 (bar</span>
+<span class="sd">    length is the category's *magnitude*, ``.abs()``), in</span>
+<span class="sd">    ``color_inflows`` for ``flow="entradas"`` or ``color_outflows`` for</span>
+<span class="sd">    ``flow="saidas"`` -- same convention as the cashflow plots -- so</span>
+<span class="sd">    both plots read as the same shape regardless of sign; the real sign</span>
+<span class="sd">    is kept in each bar's annotation instead (e.g. a Saidas bar still</span>
+<span class="sd">    reads ``"-17.5K (6%)"`` even though it extends rightward like every</span>
+<span class="sd">    other bar). The percentage in parentheses is that category's share</span>
+<span class="sd">    of total Entradas (the same ``% Entradas`` figure already in the</span>
+<span class="sd">    yearly summary/report), rounded to a whole number. The canvas is a</span>
+<span class="sd">    3:2 landscape (``figsize_mm``), but the bar *axes* themselves are</span>
+<span class="sd">    kept square -- the extra width beyond that square goes to a</span>
+<span class="sd">    left-hand margin sized for the category name labels, however long</span>
+<span class="sd">    they are. Any category named in ``ignore_categories``</span>
+<span class="sd">    (case-insensitive) is left out entirely.</span>
+
+<span class="sd">    :param df_summary: Yearly category summary, as returned by</span>
+<span class="sd">        ``build_year_report()["Summary"]``.</span>
+<span class="sd">    :type df_summary: pandas.DataFrame</span>
+<span class="sd">    :param year: Year being plotted, used only for the title.</span>
+<span class="sd">    :type year: int</span>
+<span class="sd">    :param flow: ``"entradas"`` to rank net-inflow categories (Total &gt;=</span>
+<span class="sd">        0), ``"saidas"`` for net-outflow ones (Total &lt; 0).</span>
+<span class="sd">    :type flow: str</span>
+<span class="sd">    :param file_out: Destination path for the ``.jpg`` file.</span>
+<span class="sd">    :type file_out: str or pathlib.Path</span>
+<span class="sd">    :param title: Optional leading title text (e.g. bank/account names);</span>
+<span class="sd">        the flow, year and category count are always appended.</span>
+<span class="sd">    :type title: str, optional</span>
+<span class="sd">    :param config: Style overrides, as returned by</span>
+<span class="sd">        :func:`load_category_plot_config`. Missing keys fall back to</span>
+<span class="sd">        :data:`CATEGORY_PLOT_DEFAULTS`.</span>
+<span class="sd">    :type config: dict, optional</span>
+<span class="sd">    :return: The ``file_out`` path, for logging by the caller.</span>
+<span class="sd">    :rtype: str or pathlib.Path</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">flow</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"entradas"</span><span class="p">,</span> <span class="s2">"saidas"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"flow must be 'entradas' or 'saidas', got </span><span class="si">{</span><span class="n">flow</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">CATEGORY_PLOT_DEFAULTS</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">config</span> <span class="ow">or</span> <span class="p">{})}</span>
+    <span class="n">figsize_mm_w</span><span class="p">,</span> <span class="n">figsize_mm_h</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"figsize_mm"</span><span class="p">]</span>
+    <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="n">figsize_mm_w</span> <span class="o">/</span> <span class="n">MM_PER_INCH</span><span class="p">,</span> <span class="n">figsize_mm_h</span> <span class="o">/</span> <span class="n">MM_PER_INCH</span><span class="p">)</span>
+
+    <span class="n">ignore</span> <span class="o">=</span> <span class="p">{</span><span class="n">c</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">config</span><span class="p">[</span><span class="s2">"ignore_categories"</span><span class="p">]}</span>
+    <span class="n">df_cats</span> <span class="o">=</span> <span class="n">get_sorted_categories</span><span class="p">(</span><span class="n">df_summary</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">df_cats</span> <span class="o">=</span> <span class="n">df_cats</span><span class="p">[</span><span class="o">~</span><span class="n">df_cats</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">ignore</span><span class="p">)]</span>
+
+    <span class="k">if</span> <span class="n">flow</span> <span class="o">==</span> <span class="s2">"entradas"</span><span class="p">:</span>
+        <span class="n">df_cats</span> <span class="o">=</span> <span class="n">df_cats</span><span class="p">[</span><span class="n">df_cats</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"color_inflows"</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">df_cats</span> <span class="o">=</span> <span class="n">df_cats</span><span class="p">[</span><span class="n">df_cats</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="n">color</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"color_outflows"</span><span class="p">]</span>
+
+    <span class="n">top_n</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"top_n"</span><span class="p">]</span>
+    <span class="n">df_ranked</span> <span class="o">=</span> <span class="n">df_cats</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">top_n</span><span class="p">)</span> <span class="k">if</span> <span class="n">top_n</span> <span class="k">else</span> <span class="n">df_cats</span>
+    <span class="c1"># reversed so barh (which plots bottom-up) shows the biggest on top</span>
+    <span class="n">df_ranked</span> <span class="o">=</span> <span class="n">df_ranked</span><span class="o">.</span><span class="n">iloc</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"background_color"</span><span class="p">])</span>
+
+    <span class="n">bar_height</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">"bar_width_pct"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="c1"># always left-to-right (bar length = magnitude) so Entradas and</span>
+    <span class="c1"># Saidas read the same shape -- the true sign is kept in the</span>
+    <span class="c1"># annotation text instead of the bar's direction</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span>
+        <span class="n">df_ranked</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">],</span> <span class="n">df_ranked</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">(),</span> <span class="n">height</span><span class="o">=</span><span class="n">bar_height</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="c1"># extra headroom past the longest bar so its value annotation never</span>
+    <span class="c1"># collides with the y-axis category labels</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">margins</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">pct</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">df_ranked</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">],</span> <span class="n">df_ranked</span><span class="p">[</span><span class="s2">"</span><span class="si">% E</span><span class="s2">ntradas"</span><span class="p">])):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">format_compact</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">pct</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">%)"</span><span class="p">,</span>
+            <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">i</span><span class="p">),</span>
+            <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+            <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span>
+            <span class="n">ha</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+            <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+            <span class="n">fontsize</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s2">"fontsize_annotation"</span><span class="p">],</span>
+        <span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span>
+        <span class="n">FuncFormatter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">val</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">format_compact</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+    <span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span> <span class="n">labelsize</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s2">"fontsize_ticks"</span><span class="p">])</span>
+
+    <span class="n">flow_label</span> <span class="o">=</span> <span class="s2">"Entradas"</span> <span class="k">if</span> <span class="n">flow</span> <span class="o">==</span> <span class="s2">"entradas"</span> <span class="k">else</span> <span class="s2">"Saidas"</span>
+    <span class="n">subtitle</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Top </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_ranked</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">flow_label</span><span class="si">}</span><span class="s2"> Categories -- </span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">full_title</span> <span class="o">=</span> <span class="s2">" -- "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">part</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">subtitle</span><span class="p">)</span> <span class="k">if</span> <span class="n">part</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="n">full_title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s2">"fontsize_title"</span><span class="p">])</span>
+
+    <span class="c1"># square bar axes within the (wider) landscape canvas: fix the</span>
+    <span class="c1"># vertical margins, then derive the matching width fraction from the</span>
+    <span class="c1"># figure's physical mm aspect so the result is square regardless of</span>
+    <span class="c1"># the configured figsize -- the leftover width is the label margin.</span>
+    <span class="n">top</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="mf">0.88</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.97</span>
+    <span class="n">axes_height_frac</span> <span class="o">=</span> <span class="n">top</span> <span class="o">-</span> <span class="n">bottom</span>
+    <span class="n">axes_width_frac</span> <span class="o">=</span> <span class="n">axes_height_frac</span> <span class="o">*</span> <span class="p">(</span><span class="n">figsize_mm_h</span> <span class="o">/</span> <span class="n">figsize_mm_w</span><span class="p">)</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="n">right</span> <span class="o">-</span> <span class="n">axes_width_frac</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">right</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="n">top</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">bottom</span><span class="p">)</span>
+
+    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">file_out</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">config</span><span class="p">[</span><span class="s2">"dpi"</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"jpg"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">file_out</span></div>
+
+
+
+<div class="viewcode-block" id="print_fallback_highlight">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.print_fallback_highlight">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">print_fallback_highlight</span><span class="p">(</span><span class="n">df_summary</span><span class="p">,</span> <span class="n">fallback_category</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Print the fallback category's total and its share of total Saidas.</span>
+<span class="sd">    """</span>
+    <span class="n">df_cats</span> <span class="o">=</span> <span class="n">df_summary</span><span class="p">[</span><span class="o">~</span><span class="n">df_summary</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">SUMMARY_AGGREGATE_ROWS</span><span class="p">)]</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">df_cats</span><span class="p">[</span><span class="n">df_cats</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">fallback_category</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span>
+
+    <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2"> No '</span><span class="si">{</span><span class="n">fallback_category</span><span class="si">}</span><span class="s2">' transactions this year -- fully categorized."</span>
+        <span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="n">total_fallback</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">total_saidas_rows</span> <span class="o">=</span> <span class="n">df_summary</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df_summary</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"SAIDAS"</span><span class="p">,</span> <span class="s2">"Total"</span><span class="p">]</span>
+    <span class="n">total_saidas</span> <span class="o">=</span> <span class="n">total_saidas_rows</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">total_saidas_rows</span><span class="o">.</span><span class="n">empty</span> <span class="k">else</span> <span class="mf">0.0</span>
+    <span class="n">share</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">total_fallback</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">total_saidas</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">if</span> <span class="n">total_saidas</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+
+    <span class="n">marker</span> <span class="o">=</span> <span class="s2">"!!"</span> <span class="k">if</span> <span class="n">share</span> <span class="o">&gt;=</span> <span class="mi">15</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"!"</span> <span class="k">if</span> <span class="n">share</span> <span class="o">&gt;=</span> <span class="mi">5</span> <span class="k">else</span> <span class="s2">"-"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2"> [</span><span class="si">{</span><span class="n">marker</span><span class="si">}</span><span class="s2">] '</span><span class="si">{</span><span class="n">fallback_category</span><span class="si">}</span><span class="s2">' = "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">format_currency</span><span class="p">(</span><span class="n">total_fallback</span><span class="p">)</span><span class="si">}</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">share</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% of total Saidas, </span><span class="si">{</span><span class="n">format_currency</span><span class="p">(</span><span class="n">total_saidas</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">share</span> <span class="o">&gt;=</span> <span class="mi">15</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"      -&gt; consider adding more keywords to the dictionary."</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="run_report_phase">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.run_report_phase">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_report_phase</span><span class="p">(</span>
+    <span class="n">df_all</span><span class="p">,</span>
+    <span class="n">target_year</span><span class="p">,</span>
+    <span class="n">year_arg_given</span><span class="p">,</span>
+    <span class="n">fallback_category</span><span class="p">,</span>
+    <span class="n">top_n</span><span class="p">,</span>
+    <span class="n">screen_width</span><span class="p">,</span>
+    <span class="n">initial_cash</span><span class="p">,</span>
+    <span class="n">bank</span><span class="p">,</span>
+    <span class="n">account</span><span class="p">,</span>
+    <span class="n">data_folder</span><span class="p">,</span>
+    <span class="n">char_w</span><span class="p">,</span>
+    <span class="n">data_type</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Build, print, and export the category report for target_year.</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">" PHASE 2 -- Report"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">df_all</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" No T1 files found. Nothing to report."</span><span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">df_all</span><span class="p">[</span><span class="s2">"Data"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">year</span> <span class="o">==</span> <span class="n">target_year</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">" No transactions found for </span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2"> yet -- showing an "</span>
+            <span class="sa">f</span><span class="s2">"all-zero calendar."</span>
+        <span class="p">)</span>
+
+    <span class="n">dc_report</span> <span class="o">=</span> <span class="n">build_year_report</span><span class="p">(</span><span class="n">df_all</span><span class="p">,</span> <span class="n">target_year</span><span class="p">,</span> <span class="n">initial_cash</span><span class="o">=</span><span class="n">initial_cash</span><span class="p">)</span>
+    <span class="n">df_pannel</span> <span class="o">=</span> <span class="n">dc_report</span><span class="p">[</span><span class="s2">"Pannel"</span><span class="p">]</span>
+    <span class="n">df_summary</span> <span class="o">=</span> <span class="n">dc_report</span><span class="p">[</span><span class="s2">"Summary"</span><span class="p">]</span>
+
+    <span class="n">category_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_pannel</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PANNEL_FIXED_COLUMNS</span><span class="p">]</span>
+    <span class="n">cols_to_format_pannel</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Entradas"</span><span class="p">,</span> <span class="s2">"Saidas"</span><span class="p">,</span> <span class="s2">"Fluxo"</span><span class="p">,</span> <span class="s2">"Saldo"</span><span class="p">]</span> <span class="o">+</span> <span class="n">category_cols</span>
+
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2"> -- Monthly Panel by Category"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
+    <span class="n">df_pretty</span> <span class="o">=</span> <span class="n">format_currency_columns</span><span class="p">(</span><span class="n">df_pannel</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols_to_format_pannel</span><span class="p">)</span>
+    <span class="n">sum_cols_pannel</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Fluxo"</span><span class="p">,</span> <span class="s2">"Entradas"</span><span class="p">,</span> <span class="s2">"Saidas"</span><span class="p">]</span> <span class="o">+</span> <span class="n">category_cols</span>
+    <span class="n">df_extra</span> <span class="o">=</span> <span class="n">build_subtotal_rows</span><span class="p">(</span>
+        <span class="n">df</span><span class="o">=</span><span class="n">df_pannel</span><span class="p">,</span>
+        <span class="n">columns</span><span class="o">=</span><span class="n">df_pannel</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span>
+        <span class="n">sum_columns</span><span class="o">=</span><span class="n">sum_cols_pannel</span><span class="p">,</span>
+        <span class="n">label_column</span><span class="o">=</span><span class="s2">"Mes"</span><span class="p">,</span>
+        <span class="n">formatters</span><span class="o">=</span><span class="p">{</span><span class="n">col</span><span class="p">:</span> <span class="n">format_currency</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">sum_cols_pannel</span><span class="p">},</span>
+    <span class="p">)</span>
+    <span class="n">df_screen</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df_pretty</span><span class="p">,</span> <span class="n">df_extra</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"Ano"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Mes"</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">option_context</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="n">screen_width</span><span class="p">,</span> <span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">df_screen</span><span class="p">)</span>
+
+    <span class="n">df_cats</span> <span class="o">=</span> <span class="n">get_sorted_categories</span><span class="p">(</span><span class="n">df_summary</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">top_n</span><span class="p">)</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Top </span><span class="si">{</span><span class="n">top_n</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">top_n</span> <span class="k">else</span> <span class="s2">"All"</span>
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2"> -- </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> Categories (by absolute amount)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
+    <span class="n">df_cats_pretty</span> <span class="o">=</span> <span class="n">format_currency_columns</span><span class="p">(</span><span class="n">df_cats</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Total"</span><span class="p">,</span> <span class="s2">"Media"</span><span class="p">])</span>
+    <span class="k">with</span> <span class="n">pd</span><span class="o">.</span><span class="n">option_context</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="n">screen_width</span><span class="p">,</span> <span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">df_cats_pretty</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"Ano"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Categoria"</span><span class="p">))</span>
+
+    <span class="n">print_fallback_highlight</span><span class="p">(</span><span class="n">df_summary</span><span class="p">,</span> <span class="n">fallback_category</span><span class="p">)</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"RESUMO_CATEGORIAS_</span><span class="si">{</span><span class="n">bank</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">account</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="n">file_mensal</span> <span class="o">=</span> <span class="n">data_folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_MENSAL.csv"</span>
+    <span class="n">file_mensal</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">df_pannel</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">file_mensal</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="n">file_anual</span> <span class="o">=</span> <span class="n">data_folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_ANUAL.csv"</span>
+    <span class="n">file_anual</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">df_summary</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">file_anual</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">";"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="n">plot_config</span> <span class="o">=</span> <span class="n">load_category_plot_config</span><span class="p">(</span><span class="n">data_folder</span><span class="p">)</span>
+    <span class="n">plot_title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">BANK_NAMES</span><span class="p">[</span><span class="n">data_type</span><span class="p">]</span><span class="si">}</span><span class="s2"> -- </span><span class="si">{</span><span class="n">ACCOUNT_NAMES</span><span class="p">[</span><span class="n">data_type</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="c1"># plots ship to the account folder itself (not the per-year</span>
+    <span class="c1"># subfolder), same convention as cashflow.py's .jpg outputs</span>
+    <span class="n">file_plot_entradas</span> <span class="o">=</span> <span class="n">data_folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_RANKING_ENTRADAS.jpg"</span>
+    <span class="n">plot_category_ranking</span><span class="p">(</span>
+        <span class="n">df_summary</span><span class="o">=</span><span class="n">df_summary</span><span class="p">,</span>
+        <span class="n">year</span><span class="o">=</span><span class="n">target_year</span><span class="p">,</span>
+        <span class="n">flow</span><span class="o">=</span><span class="s2">"entradas"</span><span class="p">,</span>
+        <span class="n">file_out</span><span class="o">=</span><span class="n">file_plot_entradas</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="n">plot_title</span><span class="p">,</span>
+        <span class="n">config</span><span class="o">=</span><span class="n">plot_config</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">file_plot_saidas</span> <span class="o">=</span> <span class="n">data_folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_RANKING_SAIDAS.jpg"</span>
+    <span class="n">plot_category_ranking</span><span class="p">(</span>
+        <span class="n">df_summary</span><span class="o">=</span><span class="n">df_summary</span><span class="p">,</span>
+        <span class="n">year</span><span class="o">=</span><span class="n">target_year</span><span class="p">,</span>
+        <span class="n">flow</span><span class="o">=</span><span class="s2">"saidas"</span><span class="p">,</span>
+        <span class="n">file_out</span><span class="o">=</span><span class="n">file_plot_saidas</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="n">plot_title</span><span class="p">,</span>
+        <span class="n">config</span><span class="o">=</span><span class="n">plot_config</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2"> Output : </span><span class="si">{</span><span class="n">file_mensal</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Output : </span><span class="si">{</span><span class="n">file_anual</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Output : </span><span class="si">{</span><span class="n">file_plot_entradas</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Output : </span><span class="si">{</span><span class="n">file_plot_saidas</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+
+    <span class="n">char_w</span> <span class="o">=</span> <span class="mi">150</span>
+
+    <span class="n">args</span> <span class="o">=</span> <span class="n">get_combined_arguments</span><span class="p">()</span>
+
+    <span class="n">data_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">folder</span><span class="p">)</span>
+    <span class="n">data_type</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="n">year_arg</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">year</span>
+    <span class="n">dry_run</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">dry_run</span>
+    <span class="n">fallback_category</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">fallback_category</span>
+    <span class="n">target_year</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">year</span> <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">year</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">year</span>
+
+    <span class="n">bank</span> <span class="o">=</span> <span class="n">get_bank</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
+    <span class="n">account</span> <span class="o">=</span> <span class="n">get_account</span><span class="p">(</span><span class="n">data_type</span><span class="p">)</span>
+
+    <span class="n">dict_path</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">Path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">dict_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">dict_path</span>
+        <span class="k">else</span> <span class="n">data_folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"CATEGORIAS_</span><span class="si">{</span><span class="n">bank</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">account</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">.json"</span>
+    <span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">" Categorize &amp; Report</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Folder      : </span><span class="si">{</span><span class="n">data_folder</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Bank        : </span><span class="si">{</span><span class="n">BANK_NAMES</span><span class="p">[</span><span class="n">data_type</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Account     : </span><span class="si">{</span><span class="n">ACCOUNT_NAMES</span><span class="p">[</span><span class="n">data_type</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">" Categorize  : </span><span class="si">{</span><span class="s1">'year '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">str</span><span class="p">(</span><span class="n">year_arg</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">year_arg</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'ALL years'</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">" Report year : </span><span class="si">{</span><span class="n">target_year</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'(current year)'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">year_arg</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Dictionary  : </span><span class="si">{</span><span class="n">dict_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Fallback    : </span><span class="si">{</span><span class="n">fallback_category</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Dry run     : </span><span class="si">{</span><span class="n">dry_run</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">()</span>
+
+    <span class="n">dc_categories</span> <span class="o">=</span> <span class="n">load_categories_dict</span><span class="p">(</span><span class="n">dict_path</span><span class="p">)</span>
+    <span class="n">ls_warnings</span> <span class="o">=</span> <span class="n">validate_categories_dict</span><span class="p">(</span><span class="n">dc_categories</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ls_warnings</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">" WARNING -- ambiguous keywords found in dictionary:"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">ls_warnings</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   - </span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" Categories loaded: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">dc_categories</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">ls_dfs_labeled</span><span class="p">,</span> <span class="n">ls_files_processed</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">run_categorize_phase</span><span class="p">(</span>
+        <span class="n">data_type</span><span class="p">,</span>
+        <span class="n">data_folder</span><span class="p">,</span>
+        <span class="n">year_arg</span><span class="p">,</span>
+        <span class="n">dc_categories</span><span class="p">,</span>
+        <span class="n">fallback_category</span><span class="p">,</span>
+        <span class="n">dry_run</span><span class="p">,</span>
+        <span class="n">char_w</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">df_all</span> <span class="o">=</span> <span class="n">gather_report_data</span><span class="p">(</span>
+        <span class="n">data_type</span><span class="p">,</span> <span class="n">data_folder</span><span class="p">,</span> <span class="n">ls_dfs_labeled</span><span class="p">,</span> <span class="n">ls_files_processed</span>
+    <span class="p">)</span>
+
+    <span class="n">run_report_phase</span><span class="p">(</span>
+        <span class="n">df_all</span><span class="p">,</span>
+        <span class="n">target_year</span><span class="p">,</span>
+        <span class="n">year_arg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">fallback_category</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">top_n</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">screen_width</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">initial_cash</span><span class="p">,</span>
+        <span class="n">bank</span><span class="p">,</span>
+        <span class="n">account</span><span class="p">,</span>
+        <span class="n">data_folder</span><span class="p">,</span>
+        <span class="n">char_w</span><span class="p">,</span>
+        <span class="n">data_type</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<span class="c1"># SCRIPT</span>
+<span class="c1"># ***********************************************************************</span>
+<span class="c1"># standalone behaviour as a script</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Iporã Possantti.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

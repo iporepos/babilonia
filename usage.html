@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Usage &#8212; babilonia 0.0.1 documentation</title>
+    <title>User Guide &#8212; babilonia documentation</title>
   
   
   
@@ -26,31 +26,31 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'usage';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="author" title="About these documents" href="about.html" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="API" href="api.html" />
+    <link rel="next" title="Python library" href="guide/library.html" />
     <link rel="prev" title="About" href="about.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia 0.0.1 documentation - Home"/>
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia 0.0.1 documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia documentation - Home"/>
   
   
 </a></div>
@@ -157,7 +157,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -286,7 +286,7 @@
 
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="#" aria-current="page">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -361,7 +361,12 @@
 <nav class="bd-docs-nav bd-links"
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
-  <div class="bd-toc-item navbar-nav"></div>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="guide/library.html">Python library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/tools.html">Command-line tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide/levels.html">Balance levels</a></li>
+</ul>
+</div>
 </nav></div>
     </div>
   
@@ -400,7 +405,7 @@
         <i class="fa-solid fa-house"></i>
       </a>
     </li>
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Usage</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">User Guide</span></li>
   </ul>
 </nav>
 </div>
@@ -417,47 +422,46 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="usage">
-<span id="id1"></span><h1>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h1>
+  <section id="user-guide">
+<span id="usage"></span><h1>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading">#</a></h1>
 <section id="overview">
 <span id="quickview"></span><h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>For casual users, the installation instructions allow quick setup and testing of basic functionality.
-Additional resources, including example Jupyter notebooks and live interactive versions,
-are available to explore features and usage patterns in detail.</p>
+<p><code class="docutils literal notranslate"><span class="pre">babilonia</span></code> can be used in two ways. As a Python library, it gives
+you classes that read bank statements and invoices in the formats
+issued by Brazilian banks and the national NFSe system, turn them into
+plain <code class="docutils literal notranslate"><span class="pre">pandas</span></code> tables, and compute cash flow summaries from them. As
+a set of command-line tools, it runs that same machinery over a folder
+of statements, year after year, writing reports, tables and plots next
+to your data.</p>
+<p>The library is the foundation and the tools are a thin layer on top,
+so anything the tools do can also be reproduced in a script or a
+notebook.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>For those who want to contribute, see <a class="reference internal" href="development.html#development"><span class="std std-ref">Development</span></a></p>
 </div>
 </section>
 <section id="installation">
-<span id="id2"></span><h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
-<p>For causal users, install <code class="docutils literal notranslate"><span class="pre">babilonia</span></code> to a Python 3 environment via terminal:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install git+https://github.com/iporepos/babilonia.git@main</span>
-</pre></div>
-</div>
-</section>
-<section id="id3">
-<h2>Installation<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
-<section id="install-as-a-python-package">
-<h3>Install as a Python package<a class="headerlink" href="#install-as-a-python-package" title="Link to this heading">#</a></h3>
-<p>For Python regular users, install the latest package deploy
-to a Python 3 environment via pip:</p>
+<span id="id1"></span><h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h2>
+<p>Install the latest release from PyPI into a Python 3.10+ environment:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install babilonia</span>
 </pre></div>
 </div>
-<p>Or any desired branch or version via github url:</p>
+<p>To try unreleased changes, install a branch straight from GitHub instead:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install git+https://github.com/iporepos/babilonia.git@main</span>
 </pre></div>
 </div>
 </section>
-</section>
 <section id="guides">
-<span id="id4"></span><h2>Guides<a class="headerlink" href="#guides" title="Link to this heading">#</a></h2>
-<p>Develop guide</p>
-<section id="examples">
-<h3>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h3>
-<p>Develop examples here</p>
-</section>
+<h2>Guides<a class="headerlink" href="#guides" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="guide/library.html#library"><span class="std std-ref">Python library</span></a> shows how to parse a bank statement,
+compute a cash flow report and read NFSe invoices from your own code.
+<a class="reference internal" href="guide/tools.html#tools"><span class="std std-ref">Command-line tools</span></a> covers the folder layout the tools
+expect and the pipeline that turns raw bank exports into reports and
+plots. <a class="reference internal" href="guide/levels.html#levels"><span class="std std-ref">Balance levels</span></a> explains how to track an
+account’s balance against targets and alert thresholds.</p>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 </section>
 
@@ -481,11 +485,11 @@ to a Python 3 environment via pip:</p>
       </div>
     </a>
     <a class="right-next"
-       href="api.html"
+       href="guide/library.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">API</p>
+        <p class="prev-next-title">Python library</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -510,14 +514,7 @@ to a Python 3 environment via pip:</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installation">Installation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Installation</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-as-a-python-package">Install as a Python package</a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#guides">Guides</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#guides">Guides</a></li>
 </ul>
   </nav></div>
 
@@ -543,8 +540,8 @@ to a Python 3 environment via pip:</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -555,7 +552,7 @@ to a Python 3 environment via pip:</p>
 
   <p class="copyright">
     
-      © Copyright 2025, Iporã Possantti.
+      © Copyright 2025-2026, Iporã Possantti.
       <br/>
     
   </p>
@@ -577,7 +574,7 @@ to a Python 3 environment via pip:</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

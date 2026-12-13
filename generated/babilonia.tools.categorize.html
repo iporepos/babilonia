@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>babilonia.tools.categorize &#8212; babilonia documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/babilonia.tools.categorize';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="author" title="About these documents" href="../about.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="babilonia.tools.report" href="babilonia.tools.report.html" />
+    <link rel="prev" title="babilonia.tools.cashflow" href="babilonia.tools.cashflow.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../usage.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/iporepos/babilonia" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../about.html">
+    About
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../usage.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development.html">
+    Development
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/iporepos/babilonia" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.html">babilonia</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.accounting.html">babilonia.accounting</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.tools.core.html">babilonia.tools.core</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.tools.parse.html">babilonia.tools.parse</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.tools.cashflow.html">babilonia.tools.cashflow</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">babilonia.tools.categorize</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.tools.report.html">babilonia.tools.report</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">babilonia.tools.categorize</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-babilonia.tools.categorize">
+<span id="babilonia-tools-categorize"></span><h1>babilonia.tools.categorize<a class="headerlink" href="#module-babilonia.tools.categorize" title="Link to this heading">#</a></h1>
+<p>Deterministically categorize standardized bank statement files, then
+report on the result.</p>
+<p>This script runs in two phases, in one invocation:</p>
+<ol class="arabic simple">
+<li><p><strong>Categorize</strong> – scans T1 statement files and fills the
+<code class="docutils literal notranslate"><span class="pre">Categoria</span></code> column of each one, in place, using a per-account
+keyword dictionary. See “Categorization rules” below.</p></li>
+<li><p><strong>Report</strong> – builds a monthly + yearly cash flow breakdown <em>by
+category</em> for one target year, using the just-updated labels, and
+prints it to the screen plus exports it as CSV. See “Report” below.</p></li>
+</ol>
+<p>Both phases are entirely self-contained: this script has no
+dependency on <code class="docutils literal notranslate"><span class="pre">babilonia.accounting</span></code>. The report is built with a
+single <code class="docutils literal notranslate"><span class="pre">pandas.pivot_table</span></code> aggregation rather than any per-category
+loop, so a category with both inflow and outflow rows (e.g. a charge
+and its refund, both tagged the same category) can’t produce a
+column-name collision or double-counted total – there’s nothing to
+loop over, and the whole aggregation is one pass.</p>
+<section id="the-year-argument">
+<h2>The <code class="docutils literal notranslate"><span class="pre">--year</span></code> argument<a class="headerlink" href="#the-year-argument" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--year</span></code> has one, shared meaning across both phases: which year to
+focus this run on.</p>
+<ul class="simple">
+<li><p><strong>Omitted (default):</strong> phase 1 relabels every T1 file, for every
+year (the normal “keep everything freshly categorized” run); phase 2
+reports on the <strong>current calendar year</strong>.</p></li>
+<li><p><strong>Given (e.g. ``–year 2025``):</strong> phase 1 only relabels files whose
+invoice/statement is filed under that year’s folder; phase 2 reports
+on that same year. Useful for a focused re-run or a quick test on
+one year without touching the rest of your history.</p></li>
+</ul>
+<p>Either way, the report always has access to your <strong>full</strong> transaction
+history for correct spillover handling – see the note below.</p>
+</section>
+<section id="categorization-rules">
+<h2>Categorization rules<a class="headerlink" href="#categorization-rules" title="Link to this heading">#</a></h2>
+<p>For every row:</p>
+<ol class="arabic simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">Categoria</span></code> is already set to something other than the
+fallback category (<code class="docutils literal notranslate"><span class="pre">&quot;outros&quot;</span></code> by default), its value is kept –
+but always normalized to lowercase. This applies even to
+manually-entered labels: nothing is re-matched against the
+dictionary, but the stored text is forced to lowercase for
+consistency.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">Categoria</span></code> is empty, or already set to the fallback category,
+the script tries to match it against the keyword dictionary (see
+below). The search text is a whitespace-joined concatenation of
+<strong>every column in the row except ``Data``, ``Valor``, and
+``Categoria`` itself</strong> (so this works unchanged across accounts
+with different schemas – BB, Nubank, or anything added later –
+without needing to know which column holds the merchant text).
+Matching is case- and accent-insensitive and uses a plain
+“contains” (substring) test.</p></li>
+<li><p>Categories are tried in the order they appear in the dictionary
+file; the <strong>first</strong> category with a matching keyword wins. This
+makes the process fully deterministic given a fixed dictionary –
+if a description could match more than one category, put the more
+specific category earlier in the JSON file.</p></li>
+<li><p>If nothing matches, <code class="docutils literal notranslate"><span class="pre">Categoria</span></code> is set to the fallback category.
+This flags the row for review, and because rule 1 only protects
+<em>non-fallback</em> labels, rerunning this script after extending the
+dictionary automatically retries every row still sitting in the
+fallback category.</p></li>
+<li><p>Every value written to <code class="docutils literal notranslate"><span class="pre">Categoria</span></code> – kept, matched, or
+fallback – is lowercased before writing.</p></li>
+</ol>
+<p>The dictionary is expected to live at the root of the account, as
+<code class="docutils literal notranslate"><span class="pre">CATEGORIAS_{bank}_{account}.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mercado"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"zaffari"</span><span class="p">,</span><span class="w"> </span><span class="s2">"nacional"</span><span class="p">,</span><span class="w"> </span><span class="s2">"carrefour"</span><span class="p">,</span><span class="w"> </span><span class="s2">"asun"</span><span class="p">,</span><span class="w"> </span><span class="s2">"bistek"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"transporte"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"uber"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"combustivel"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"posto"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"viagem"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"air b n b"</span><span class="p">,</span><span class="w"> </span><span class="s2">"airbnb"</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Some statement parsers (notably <code class="docutils literal notranslate"><span class="pre">CashFlowBBPP</span></code>) pre-fill
+<code class="docutils literal notranslate"><span class="pre">Categoria</span></code> with the raw bank description instead of leaving it
+empty. Since that value is neither empty nor the fallback
+category, rule 1 means this script will never re-match those rows
+against the dictionary – it will still lowercase the existing
+value (rule 5), but that’s the only change they’ll see.</p>
+</div>
+</section>
+<section id="report">
+<h2>Report<a class="headerlink" href="#report" title="Link to this heading">#</a></h2>
+<p>Builds a 12-row monthly panel (Jan-Dec of the target year, zero-filled
+for months with no data – including future months) with one column
+per category, plus <code class="docutils literal notranslate"><span class="pre">Fluxo</span></code>/<code class="docutils literal notranslate"><span class="pre">Entradas</span></code>/<code class="docutils literal notranslate"><span class="pre">Saidas</span></code>/<code class="docutils literal notranslate"><span class="pre">Saldo</span></code>; and a
+yearly summary with each category’s transaction count, total, average,
+and share of total inflows. The on-screen panel gets two extra rows
+(<code class="docutils literal notranslate"><span class="pre">SUBTOTAL</span></code> and <code class="docutils literal notranslate"><span class="pre">MEDIA</span></code>, the latter the subtotal divided by 12) for
+every flow column; <code class="docutils literal notranslate"><span class="pre">Saldo</span></code> is left blank there since a running
+balance isn’t meaningful to sum. These two rows are display-only and
+not written to the exported CSV. Prints both tables to the screen
+(wrapped to a fixed width so wide category lists don’t overflow the
+terminal) plus a dedicated line calling out the fallback category’s
+share of total spending, and exports both tables as CSV into the
+target year’s folder.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Just like <code class="docutils literal notranslate"><span class="pre">cashflow.py</span></code>, the report phase loads <em>every</em> T1 file
+before filtering, rather than only the files sitting in the target
+year’s folder – some statement types (e.g. Nubank credit card
+invoices) file transactions from the tail of the previous year
+under the current year’s folder, and filtering by folder instead
+of by the real <code class="docutils literal notranslate"><span class="pre">Data</span></code> value would silently misplace that
+spillover.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>, phase 1 doesn’t write anything to disk, but
+phase 2’s report still reflects what <em>would</em> have been written –
+it’s built from the in-memory labeled data for files this run
+touched, plus the current on-disk data for any files outside the
+<code class="docutils literal notranslate"><span class="pre">--year</span></code> scope. This makes <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> a genuine preview of the
+report you’d get if you dropped the flag.</p>
+</div>
+</section>
+<section id="outputs">
+<h2>Outputs<a class="headerlink" href="#outputs" title="Link to this heading">#</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{bank}/                             # Bank
+└── {account}/                      # Bank account
+    ├── CATEGORIAS_{BANK}_{ACCOUNT}.json    # keyword dictionary (input)
+    ├── categorize.json                     # optional, see Plots below
+    ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_ENTRADAS.jpg
+    ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_SAIDAS.jpg
+    └── {year}/
+        ├── EXTRATO_..._T1.csv                            # updated in place
+        ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_MENSAL.csv
+        └── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_ANUAL.csv
+</pre></div>
+</div>
+</section>
+<section id="plots">
+<h2>Plots<a class="headerlink" href="#plots" title="Link to this heading">#</a></h2>
+<p>Two horizontal bar rankings of the target year’s categories by
+absolute total, highest first, written to the account folder itself
+(not the per-year subfolder, same convention as <code class="docutils literal notranslate"><span class="pre">cashflow.py</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">.jpg</span></code> outputs): <code class="docutils literal notranslate"><span class="pre">..._RANKING_ENTRADAS.jpg</span></code> (net-inflow categories,
+blue bars) and <code class="docutils literal notranslate"><span class="pre">..._RANKING_SAIDAS.jpg</span></code> (net-outflow, red). They’re
+separate because one dominant category – income is typically far
+larger than any single expense category – would otherwise compress
+every other bar into an unreadable sliver on a shared scale. Bars
+always run left-to-right (length is the category’s magnitude); the
+real sign is kept in the annotation instead, alongside that category’s
+share of total Entradas in parentheses, rounded to a whole number
+(e.g. <code class="docutils literal notranslate"><span class="pre">&quot;-17.5K</span> <span class="pre">(6%)&quot;</span></code> for an expense category). The canvas is a 3:2
+landscape, but the bar axes themselves are kept square; the extra
+width goes to a left-hand margin sized for the category labels,
+however long they are. This is the first pair of what may become
+several category plots.</p>
+<p>Figure size, bar colors/width, how many categories to rank per plot
+(<code class="docutils literal notranslate"><span class="pre">top_n</span></code>), categories to leave out entirely (<code class="docutils literal notranslate"><span class="pre">ignore_categories</span></code>),
+background color and font sizes are read from an optional
+<code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> in the account folder – same pattern as
+<code class="docutils literal notranslate"><span class="pre">cashflow.py</span></code>’s <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>, reimplemented self-contained here
+(see the module docstring’s “no dependency on babilonia.accounting”
+note above). See <a class="reference internal" href="#babilonia.tools.categorize.load_category_plot_config" title="babilonia.tools.categorize.load_category_plot_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_category_plot_config()</span></code></a> for the full key
+list and a sample file; anything missing, or the file itself, falls
+back to <code class="xref py py-data docutils literal notranslate"><span class="pre">CATEGORY_PLOT_DEFAULTS</span></code>.</p>
+</section>
+<section id="script-examples">
+<h2>Script Examples<a class="headerlink" href="#script-examples" title="Link to this heading">#</a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code-square" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.97 5.72a.75.75 0 1 1 1.06 1.06L5.81 8l1.22 1.22a.75.75 0 1 1-1.06 1.06L4.22 8.53a.75.75 0 0 1 0-1.06zm3 0a.75.75 0 0 1 1.06 0l1.75 1.75a.75.75 0 0 1 0 1.06l-1.75 1.75a.75.75 0 1 1-1.06-1.06L10.19 8 8.97 6.78a.75.75 0 0 1 0-1.06"></path><path fill-rule="evenodd" d="M13.25 1c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25V2.75C1 1.784 1.784 1 2.75 1zM2.75 2.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25z"></path></svg></span><span class="sd-summary-text">Minimal shell example (Linux)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env bash</span>
+
+<span class="c1"># ! Warning -- change paths and parameters</span>
+
+<span class="nv">REPO</span><span class="o">=</span><span class="s2">"/path/to/repo"</span>
+<span class="nv">SCRIPT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$REPO</span><span class="s2">/babilonia/tools/categorize.py"</span>
+<span class="nv">DATA</span><span class="o">=</span><span class="s2">"/data/bank_statements/bb/cc"</span>
+
+<span class="c1"># relabel full history, report on the current year</span>
+python<span class="w"> </span><span class="s2">"</span><span class="nv">$SCRIPT</span><span class="s2">"</span><span class="w"> </span>--folder<span class="w"> </span><span class="s2">"</span><span class="nv">$DATA</span><span class="s2">"</span><span class="w"> </span>--type<span class="w"> </span><span class="s2">"bb-cc"</span>
+
+<span class="c1"># preview only, focused on one year</span>
+python<span class="w"> </span><span class="s2">"</span><span class="nv">$SCRIPT</span><span class="s2">"</span><span class="w"> </span>--folder<span class="w"> </span><span class="s2">"</span><span class="nv">$DATA</span><span class="s2">"</span><span class="w"> </span>--type<span class="w"> </span><span class="s2">"bb-cc"</span><span class="w"> </span>--year<span class="w"> </span><span class="m">2025</span><span class="w"> </span>--dry-run
+</pre></div>
+</div>
+</div>
+</details><p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.build_search_text" title="babilonia.tools.categorize.build_search_text"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_search_text</span></code></a>(row[, exclude_columns])</p></td>
+<td><p>Concatenate every column of a row except the excluded ones.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.build_year_report" title="babilonia.tools.categorize.build_year_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_year_report</span></code></a>(df_all, target_year[, ...])</p></td>
+<td><p>Build the monthly panel and yearly category summary for one year using plain pandas groupby/pivot -- a single aggregation pass per table, so a category with both inflow and outflow rows can't produce a column collision or a double-counted total.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.categorize_dataframe" title="babilonia.tools.categorize.categorize_dataframe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">categorize_dataframe</span></code></a>(df, dc_categories, ...)</p></td>
+<td><p>Apply the categorization rules to a single T1 dataframe.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.format_compact" title="babilonia.tools.categorize.format_compact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_compact</span></code></a>(x[, decimals])</p></td>
+<td><p>Format a value as a compact string, rounding to <code class="docutils literal notranslate"><span class="pre">K</span></code> (thousand) or <code class="docutils literal notranslate"><span class="pre">M</span></code> (million) once the magnitude is too big to annotate as-is.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.format_currency" title="babilonia.tools.categorize.format_currency"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_currency</span></code></a>(x)</p></td>
+<td><p>Format a number as a right-aligned, sign-suffixed currency string.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.format_currency_columns" title="babilonia.tools.categorize.format_currency_columns"><code class="xref py py-obj docutils literal notranslate"><span class="pre">format_currency_columns</span></code></a>(df, columns)</p></td>
+<td><p>Return a copy of df with selected numeric columns formatted as strings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.gather_report_data" title="babilonia.tools.categorize.gather_report_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gather_report_data</span></code></a>(data_type, data_folder, ...)</p></td>
+<td><p>Assemble the full-history dataframe the report needs: the just-labeled data (in memory, whether or not it was written to disk) for files this run touched, plus the current on-disk data for every other T1 file the categorize phase's <code class="docutils literal notranslate"><span class="pre">--year</span></code> scope excluded.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.get_combined_arguments" title="babilonia.tools.categorize.get_combined_arguments"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_combined_arguments</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.get_sorted_categories" title="babilonia.tools.categorize.get_sorted_categories"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_sorted_categories</span></code></a>(df_summary[, limit])</p></td>
+<td><p>Return the real categories (excluding ENTRADAS/SAIDAS), sorted by absolute total amount, descending.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.load_categories_dict" title="babilonia.tools.categorize.load_categories_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_categories_dict</span></code></a>(dict_path)</p></td>
+<td><p>Load the keyword dictionary from a <code class="docutils literal notranslate"><span class="pre">CATEGORIAS_*.json</span></code> file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.load_category_plot_config" title="babilonia.tools.categorize.load_category_plot_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_category_plot_config</span></code></a>(folder)</p></td>
+<td><p>Load plot style overrides from <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.main" title="babilonia.tools.categorize.main"><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.match_category" title="babilonia.tools.categorize.match_category"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_category</span></code></a>(search_text, dc_categories)</p></td>
+<td><p>Return the first category (in dictionary order) whose keyword is contained in <code class="docutils literal notranslate"><span class="pre">search_text</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if nothing matches.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.normalize_text" title="babilonia.tools.categorize.normalize_text"><code class="xref py py-obj docutils literal notranslate"><span class="pre">normalize_text</span></code></a>(text)</p></td>
+<td><p>Normalize text for matching: lowercase, accents stripped.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.plot_category_ranking" title="babilonia.tools.categorize.plot_category_ranking"><code class="xref py py-obj docutils literal notranslate"><span class="pre">plot_category_ranking</span></code></a>(df_summary, year, ...)</p></td>
+<td><p>Plot one sign of the year's categories as a horizontal bar ranking, highest absolute total first, and save it as a JPEG.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.print_fallback_highlight" title="babilonia.tools.categorize.print_fallback_highlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_fallback_highlight</span></code></a>(df_summary, ...)</p></td>
+<td><p>Print the fallback category's total and its share of total Saidas.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.run_categorize_phase" title="babilonia.tools.categorize.run_categorize_phase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_categorize_phase</span></code></a>(data_type, data_folder, ...)</p></td>
+<td><p>Categorize every matching T1 file, printing a per-file summary.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.run_report_phase" title="babilonia.tools.categorize.run_report_phase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_report_phase</span></code></a>(df_all, target_year, ...)</p></td>
+<td><p>Build, print, and export the category report for target_year.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.strip_accents" title="babilonia.tools.categorize.strip_accents"><code class="xref py py-obj docutils literal notranslate"><span class="pre">strip_accents</span></code></a>(text)</p></td>
+<td><p>Remove diacritics from a string (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;combustível&quot;</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;combustivel&quot;</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.validate_categories_dict" title="babilonia.tools.categorize.validate_categories_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_categories_dict</span></code></a>(dc_categories)</p></td>
+<td><p>Detect keywords that appear under more than one category.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.get_combined_arguments">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">get_combined_arguments</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#get_combined_arguments"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.get_combined_arguments" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.strip_accents">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">strip_accents</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#strip_accents"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.strip_accents" title="Link to this definition">#</a></dt>
+<dd><p>Remove diacritics from a string (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;combustível&quot;</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">&quot;combustivel&quot;</span></code>).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.normalize_text">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">normalize_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#normalize_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.normalize_text" title="Link to this definition">#</a></dt>
+<dd><p>Normalize text for matching: lowercase, accents stripped.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.load_categories_dict">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">load_categories_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dict_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#load_categories_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.load_categories_dict" title="Link to this definition">#</a></dt>
+<dd><p>Load the keyword dictionary from a <code class="docutils literal notranslate"><span class="pre">CATEGORIAS_*.json</span></code> file.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.validate_categories_dict">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">validate_categories_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dc_categories</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#validate_categories_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.validate_categories_dict" title="Link to this definition">#</a></dt>
+<dd><p>Detect keywords that appear under more than one category. Since the
+first matching category wins, a duplicated keyword is a silent
+ambiguity rather than an error – this only warns.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.build_search_text">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">build_search_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['Data',</span> <span class="pre">'Valor',</span> <span class="pre">'Categoria']</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#build_search_text"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.build_search_text" title="Link to this definition">#</a></dt>
+<dd><p>Concatenate every column of a row except the excluded ones.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.match_category">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">match_category</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">search_text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_categories</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#match_category"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.match_category" title="Link to this definition">#</a></dt>
+<dd><p>Return the first category (in dictionary order) whose keyword is
+contained in <code class="docutils literal notranslate"><span class="pre">search_text</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if nothing matches.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.categorize_dataframe">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">categorize_dataframe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_categories</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_category</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#categorize_dataframe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.categorize_dataframe" title="Link to this definition">#</a></dt>
+<dd><p>Apply the categorization rules to a single T1 dataframe.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of (updated Categoria list, stats dict, list of
+(search text, Valor) pairs for rows that fell back to
+<code class="docutils literal notranslate"><span class="pre">fallback_category</span></code>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.run_categorize_phase">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">run_categorize_phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_arg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dc_categories</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_category</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dry_run</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char_w</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#run_categorize_phase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.run_categorize_phase" title="Link to this definition">#</a></dt>
+<dd><p>Categorize every matching T1 file, printing a per-file summary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of (labeled dataframes, their file paths, aggregate stats)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.format_currency">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">format_currency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#format_currency"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.format_currency" title="Link to this definition">#</a></dt>
+<dd><p>Format a number as a right-aligned, sign-suffixed currency string.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.format_currency_columns">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">format_currency_columns</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#format_currency_columns"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.format_currency_columns" title="Link to this definition">#</a></dt>
+<dd><p>Return a copy of df with selected numeric columns formatted as strings.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.gather_report_data">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">gather_report_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ls_dfs_labeled</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ls_files_processed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#gather_report_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.gather_report_data" title="Link to this definition">#</a></dt>
+<dd><p>Assemble the full-history dataframe the report needs: the
+just-labeled data (in memory, whether or not it was written to
+disk) for files this run touched, plus the current on-disk data
+for every other T1 file the categorize phase’s <code class="docutils literal notranslate"><span class="pre">--year</span></code> scope
+excluded. This guarantees the report always sees full history for
+correct spillover-safe yearly bucketing, and reflects a dry run
+accurately.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Concatenated dataframe with Data as datetime and Valor as float</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>pandas.DataFrame or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.build_year_report">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">build_year_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_cash</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#build_year_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.build_year_report" title="Link to this definition">#</a></dt>
+<dd><p>Build the monthly panel and yearly category summary for one year
+using plain pandas groupby/pivot – a single aggregation pass per
+table, so a category with both inflow and outflow rows can’t
+produce a column collision or a double-counted total.</p>
+<p>The monthly panel always has exactly 12 rows (Jan-Dec of
+<code class="docutils literal notranslate"><span class="pre">target_year</span></code>); months with no data are zero-filled, not omitted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Dictionary with “Pannel” (monthly) and “Summary” (yearly)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.get_sorted_categories">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">get_sorted_categories</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_summary</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#get_sorted_categories"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.get_sorted_categories" title="Link to this definition">#</a></dt>
+<dd><p>Return the real categories (excluding ENTRADAS/SAIDAS), sorted by
+absolute total amount, descending.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.format_compact">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">format_compact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decimals</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#format_compact"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.format_compact" title="Link to this definition">#</a></dt>
+<dd><p>Format a value as a compact string, rounding to <code class="docutils literal notranslate"><span class="pre">K</span></code> (thousand) or
+<code class="docutils literal notranslate"><span class="pre">M</span></code> (million) once the magnitude is too big to annotate as-is.
+Local copy of <code class="docutils literal notranslate"><span class="pre">CashFlow.format_compact</span></code> – see module docstring for
+why this file doesn’t import <code class="docutils literal notranslate"><span class="pre">babilonia.accounting</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.load_category_plot_config">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">load_category_plot_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#load_category_plot_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.load_category_plot_config" title="Link to this definition">#</a></dt>
+<dd><p>Load plot style overrides from <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p>
+<p>Every key is optional, and so is the file itself: anything missing
+falls back to <code class="xref py py-data docutils literal notranslate"><span class="pre">CATEGORY_PLOT_DEFAULTS</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"figsize_mm"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"dpi"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"color_inflows"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tab:blue"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"color_outflows"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tab:red"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"background_color"</span><span class="p">:</span><span class="w"> </span><span class="s2">"#F7F7FB"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fontsize_title"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fontsize_annotation"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fontsize_ticks"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"bar_width_pct"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"top_n"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"ignore_categories"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">top_n</span></code> caps how many categories each plot ranks (Entradas and
+Saidas are ranked separately – see <a class="reference internal" href="#babilonia.tools.categorize.plot_category_ranking" title="babilonia.tools.categorize.plot_category_ranking"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_category_ranking()</span></code></a>);
+<code class="docutils literal notranslate"><span class="pre">null</span></code> shows every category instead. <code class="docutils literal notranslate"><span class="pre">ignore_categories</span></code> names
+categories (case-insensitive) to leave out of the ranking entirely,
+e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;outros&quot;]</span></code> to drop the fallback bucket.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Account folder where <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> is expected
+(the same folder the dictionary and reports live in).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">CATEGORY_PLOT_DEFAULTS</span></code> overridden by any keys present in
+the file, or an unmodified copy if the file is absent.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.plot_category_ranking">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">plot_category_ranking</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_summary</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flow</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#plot_category_ranking"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.plot_category_ranking" title="Link to this definition">#</a></dt>
+<dd><p>Plot one sign of the year’s categories as a horizontal bar ranking,
+highest absolute total first, and save it as a JPEG.</p>
+<p>Entradas and Saidas categories are plotted separately (<code class="docutils literal notranslate"><span class="pre">flow</span></code>)
+rather than sharing one axis – a single dominant category (income
+is typically far larger than any one expense category) would
+otherwise compress every other bar into an unreadable sliver on a
+shared linear scale. Bars always run left-to-right from 0 (bar
+length is the category’s <em>magnitude</em>, <code class="docutils literal notranslate"><span class="pre">.abs()</span></code>), in
+<code class="docutils literal notranslate"><span class="pre">color_inflows</span></code> for <code class="docutils literal notranslate"><span class="pre">flow=&quot;entradas&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">color_outflows</span></code> for
+<code class="docutils literal notranslate"><span class="pre">flow=&quot;saidas&quot;</span></code> – same convention as the cashflow plots – so
+both plots read as the same shape regardless of sign; the real sign
+is kept in each bar’s annotation instead (e.g. a Saidas bar still
+reads <code class="docutils literal notranslate"><span class="pre">&quot;-17.5K</span> <span class="pre">(6%)&quot;</span></code> even though it extends rightward like every
+other bar). The percentage in parentheses is that category’s share
+of total Entradas (the same <code class="docutils literal notranslate"><span class="pre">%</span> <span class="pre">Entradas</span></code> figure already in the
+yearly summary/report), rounded to a whole number. The canvas is a
+3:2 landscape (<code class="docutils literal notranslate"><span class="pre">figsize_mm</span></code>), but the bar <em>axes</em> themselves are
+kept square – the extra width beyond that square goes to a
+left-hand margin sized for the category name labels, however long
+they are. Any category named in <code class="docutils literal notranslate"><span class="pre">ignore_categories</span></code>
+(case-insensitive) is left out entirely.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df_summary</strong> (<em>pandas.DataFrame</em>) – Yearly category summary, as returned by
+<code class="docutils literal notranslate"><span class="pre">build_year_report()[&quot;Summary&quot;]</span></code>.</p></li>
+<li><p><strong>year</strong> (<em>int</em>) – Year being plotted, used only for the title.</p></li>
+<li><p><strong>flow</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;entradas&quot;</span></code> to rank net-inflow categories (Total &gt;=
+0), <code class="docutils literal notranslate"><span class="pre">&quot;saidas&quot;</span></code> for net-outflow ones (Total &lt; 0).</p></li>
+<li><p><strong>file_out</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Destination path for the <code class="docutils literal notranslate"><span class="pre">.jpg</span></code> file.</p></li>
+<li><p><strong>title</strong> (<em>str</em><em>, </em><em>optional</em>) – Optional leading title text (e.g. bank/account names);
+the flow, year and category count are always appended.</p></li>
+<li><p><strong>config</strong> (<em>dict</em><em>, </em><em>optional</em>) – Style overrides, as returned by
+<a class="reference internal" href="#babilonia.tools.categorize.load_category_plot_config" title="babilonia.tools.categorize.load_category_plot_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_category_plot_config()</span></code></a>. Missing keys fall back to
+<code class="xref py py-data docutils literal notranslate"><span class="pre">CATEGORY_PLOT_DEFAULTS</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <code class="docutils literal notranslate"><span class="pre">file_out</span></code> path, for logging by the caller.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str or pathlib.Path</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.print_fallback_highlight">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">print_fallback_highlight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_summary</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_category</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#print_fallback_highlight"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.print_fallback_highlight" title="Link to this definition">#</a></dt>
+<dd><p>Print the fallback category’s total and its share of total Saidas.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.run_report_phase">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">run_report_phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_all</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_year</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_arg_given</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fallback_category</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_n</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen_width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_cash</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bank</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">account</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">char_w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#run_report_phase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.run_report_phase" title="Link to this definition">#</a></dt>
+<dd><p>Build, print, and export the category report for target_year.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="babilonia.tools.categorize.main">
+<span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.main" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="babilonia.tools.cashflow.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">babilonia.tools.cashflow</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="babilonia.tools.report.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">babilonia.tools.report</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-year-argument">The <code class="docutils literal notranslate"><span class="pre">--year</span></code> argument</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#categorization-rules">Categorization rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#report">Report</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs">Outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plots">Plots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#script-examples">Script Examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.get_combined_arguments"><code class="docutils literal notranslate"><span class="pre">get_combined_arguments()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.strip_accents"><code class="docutils literal notranslate"><span class="pre">strip_accents()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.normalize_text"><code class="docutils literal notranslate"><span class="pre">normalize_text()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.load_categories_dict"><code class="docutils literal notranslate"><span class="pre">load_categories_dict()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.validate_categories_dict"><code class="docutils literal notranslate"><span class="pre">validate_categories_dict()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.build_search_text"><code class="docutils literal notranslate"><span class="pre">build_search_text()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.match_category"><code class="docutils literal notranslate"><span class="pre">match_category()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.categorize_dataframe"><code class="docutils literal notranslate"><span class="pre">categorize_dataframe()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.run_categorize_phase"><code class="docutils literal notranslate"><span class="pre">run_categorize_phase()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.format_currency"><code class="docutils literal notranslate"><span class="pre">format_currency()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.format_currency_columns"><code class="docutils literal notranslate"><span class="pre">format_currency_columns()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.gather_report_data"><code class="docutils literal notranslate"><span class="pre">gather_report_data()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.build_year_report"><code class="docutils literal notranslate"><span class="pre">build_year_report()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.get_sorted_categories"><code class="docutils literal notranslate"><span class="pre">get_sorted_categories()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.format_compact"><code class="docutils literal notranslate"><span class="pre">format_compact()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.load_category_plot_config"><code class="docutils literal notranslate"><span class="pre">load_category_plot_config()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.plot_category_ranking"><code class="docutils literal notranslate"><span class="pre">plot_category_ranking()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.print_fallback_highlight"><code class="docutils literal notranslate"><span class="pre">print_fallback_highlight()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.run_report_phase"><code class="docutils literal notranslate"><span class="pre">run_report_phase()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#babilonia.tools.categorize.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/generated/babilonia.tools.categorize.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, Iporã Possantti.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

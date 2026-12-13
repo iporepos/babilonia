@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>About &#8212; babilonia 0.0.1 documentation</title>
+    <title>About &#8212; babilonia documentation</title>
   
   
   
@@ -26,31 +26,31 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'about';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="author" title="About these documents" href="#" />
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Usage" href="usage.html" />
+    <link rel="next" title="User Guide" href="usage.html" />
     <link rel="prev" title="Babilonia" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia 0.0.1 documentation - Home"/>
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia 0.0.1 documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia documentation - Home"/>
   
   
 </a></div>
@@ -157,7 +157,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -286,7 +286,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -419,6 +419,28 @@
                   
   <section id="about">
 <span id="id1"></span><h1>About<a class="headerlink" href="#about" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">babilonia</span></code> is a Python library for handling accounting and personal
+finances in Brazil. It grew out of a practical need: bank statements,
+credit card invoices and service invoices (NFSe) arrive in formats that
+differ from bank to bank and change over time, and keeping track of
+cash flow across several accounts and years quickly turns into manual
+spreadsheet work. The library reads those documents as they are
+issued, converts them to one common table layout, and builds the
+summaries, reports and plots on top of that layout.</p>
+<p>Support is driven by real use, so it covers the institutions and
+documents its author deals with: Banco do Brasil checking, business,
+savings and CDB accounts, Nubank credit card invoices, and NFSe XML
+files from the national portal. New formats are added as parsers that
+inherit from the same base classes, which keeps everything after the
+parsing step unchanged.</p>
+<p>Column names in the data follow the Portuguese terms used by the banks
+themselves, such as <code class="docutils literal notranslate"><span class="pre">Data</span></code>, <code class="docutils literal notranslate"><span class="pre">Valor</span></code>, <code class="docutils literal notranslate"><span class="pre">Entradas</span></code> and <code class="docutils literal notranslate"><span class="pre">Saidas</span></code>.
+The cash flow tool can print its tables with English or Portuguese
+headers, set in its configuration file.</p>
+<p>The project is developed by Iporã Possantti and released under the
+GNU General Public License v3.0 or later. Source code, issues and
+releases are on <a class="reference external" href="https://github.com/iporepos/babilonia">GitHub</a>, and
+the package is published on <a class="reference external" href="https://pypi.org/project/babilonia/">PyPI</a>.</p>
 </section>
 
 
@@ -445,7 +467,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Usage</p>
+        <p class="prev-next-title">User Guide</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -482,8 +504,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -494,7 +516,7 @@
 
   <p class="copyright">
     
-      © Copyright 2025, Iporã Possantti.
+      © Copyright 2025-2026, Iporã Possantti.
       <br/>
     
   </p>
@@ -516,7 +538,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>babilonia.tools.core &#8212; babilonia 0.0.1 documentation</title>
+    <title>babilonia.tools.core &#8212; babilonia documentation</title>
   
   
   
@@ -26,25 +26,25 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'generated/babilonia.tools.core';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="author" title="About these documents" href="../about.html" />
@@ -125,8 +125,8 @@
     
     
     
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia 0.0.1 documentation - Home"/>
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia 0.0.1 documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia documentation - Home"/>
   
   
 </a></div>
@@ -157,7 +157,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -286,7 +286,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -365,9 +365,6 @@
 <li class="toctree-l1"><a class="reference internal" href="babilonia.html">babilonia</a></li>
 </ul>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="babilonia.root.html">babilonia.root</a></li>
-</ul>
-<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="babilonia.accounting.html">babilonia.accounting</a></li>
 </ul>
 <ul class="current nav bd-sidenav">
@@ -378,6 +375,9 @@
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="babilonia.tools.cashflow.html">babilonia.tools.cashflow</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="babilonia.tools.categorize.html">babilonia.tools.categorize</a></li>
 </ul>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="babilonia.tools.report.html">babilonia.tools.report</a></li>
@@ -463,7 +463,7 @@
 <td><p>Extracts the bank name from a formatted data type string.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.core.get_file_pattern_cashflow_daily" title="babilonia.tools.core.get_file_pattern_cashflow_daily"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_file_pattern_cashflow_daily</span></code></a>(data_type, ...)</p></td>
-<td><p></p></td>
+<td><p>Constructs a glob-style file path pattern for daily cash flow CSV files.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.core.get_file_pattern_statement_t0" title="babilonia.tools.core.get_file_pattern_statement_t0"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_file_pattern_statement_t0</span></code></a>(data_type, folder)</p></td>
 <td><p>Constructs a glob-style file path pattern for bank statement CSV files.</p></td>
@@ -675,7 +675,7 @@ display-formatted version of <code class="docutils literal notranslate"><span cl
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>A formatted raw string representing the file search pattern</p>
+<dd class="field-even"><p>The file search pattern, with the OS path separator</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>str</p>
@@ -690,7 +690,23 @@ display-formatted version of <code class="docutils literal notranslate"><span cl
 <dl class="py function">
 <dt class="sig sig-object py" id="babilonia.tools.core.get_file_pattern_cashflow_daily">
 <span class="sig-prename descclassname"><span class="pre">babilonia.tools.core.</span></span><span class="sig-name descname"><span class="pre">get_file_pattern_cashflow_daily</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/core.html#get_file_pattern_cashflow_daily"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.core.get_file_pattern_cashflow_daily" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<dd><p>Constructs a glob-style file path pattern for daily cash flow CSV files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data_type</strong> (<em>str</em>) – The string containing bank and account info separated by a hyphen</p></li>
+<li><p><strong>folder</strong> (<em>str</em>) – The base directory path where files are located</p></li>
+<li><p><strong>year</strong> (<em>int</em>) – [optional] The specific year to filter files. Default value = <code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The file search pattern, with the OS path separator</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="babilonia.tools.core.get_arguments">
@@ -798,8 +814,8 @@ display-formatted version of <code class="docutils literal notranslate"><span cl
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -810,7 +826,7 @@ display-formatted version of <code class="docutils literal notranslate"><span cl
 
   <p class="copyright">
     
-      © Copyright 2025, Iporã Possantti.
+      © Copyright 2025-2026, Iporã Possantti.
       <br/>
     
   </p>
@@ -832,7 +848,7 @@ display-formatted version of <code class="docutils literal notranslate"><span cl
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

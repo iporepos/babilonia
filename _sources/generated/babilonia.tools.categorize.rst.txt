@@ -1,0 +1,31 @@
+﻿babilonia.tools.categorize
+==========================
+
+.. automodule:: babilonia.tools.categorize
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      build_search_text
+      build_year_report
+      categorize_dataframe
+      format_compact
+      format_currency
+      format_currency_columns
+      gather_report_data
+      get_combined_arguments
+      get_sorted_categories
+      load_categories_dict
+      load_category_plot_config
+      main
+      match_category
+      normalize_text
+      plot_category_ranking
+      print_fallback_highlight
+      run_categorize_phase
+      run_report_phase
+      strip_accents
+      validate_categories_dict
+   

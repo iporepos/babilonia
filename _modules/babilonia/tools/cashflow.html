@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>babilonia.tools.cashflow &#8212; babilonia 0.0.1 documentation</title>
+    <title>babilonia.tools.cashflow &#8212; babilonia documentation</title>
   
   
   
@@ -25,25 +25,25 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/babilonia/tools/cashflow';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="author" title="About these documents" href="../../../about.html" />
@@ -122,8 +122,8 @@
     
     
     
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia 0.0.1 documentation - Home"/>
-    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia 0.0.1 documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-light" alt="babilonia documentation - Home"/>
+    <img src="https://github.com/iporepos/babilonia/blob/main/docs/figs/logo.png?raw=true" class="logo__image only-dark pst-js-only" alt="babilonia documentation - Home"/>
   
   
 </a></div>
@@ -154,7 +154,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -281,7 +281,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../usage.html">
-    Usage
+    User Guide
   </a>
 </li>
 
@@ -404,7 +404,6 @@
 <span class="c1"># Copyright (C) 2025 The Project Authors</span>
 <span class="c1"># See pyproject.toml for authors/maintainers.</span>
 <span class="c1"># See LICENSE for license details.</span>
-<span class="c1"># todo [docs] -- move the "Balance vs Levels" section to a docs page</span>
 <span class="sd">"""</span>
 <span class="sd">Aggregate and analyze cash flow from standardized bank statements.</span>
 
@@ -642,79 +641,14 @@
 <span class="sd">-----------------</span>
 
 <span class="sd">Optional, and off unless the account folder holds a ``levels.json``.</span>
-<span class="sd">Without that file, everything below is skipped and the run is exactly</span>
-<span class="sd">as described above -- ``SALDOS`` files, if any, are ignored.</span>
-
-<span class="sd">With it, the script also tracks the account's running balance against</span>
-<span class="sd">the levels in ``levels.json`` (its schema is documented in</span>
-<span class="sd">:meth:`babilonia.accounting.CashFlow.load_levels`). Since a balance</span>
-<span class="sd">needs more than movements, it reads observed balances from one</span>
-<span class="sd">``SALDOS`` file per year, in the year subfolder next to the statements:</span>
-
-<span class="sd">::</span>
-
-<span class="sd">    bb/                                 # Bank</span>
-<span class="sd">    └── cdb/                            # Bank account</span>
-<span class="sd">        ├── levels.json                 # turns this section on</span>
-<span class="sd">        ├── 2025/</span>
-<span class="sd">        │   ├── EXTRATO_BB_CDB_2025-12_T1.csv</span>
-<span class="sd">        │   └── SALDOS_BB_CDB_2025.csv</span>
-<span class="sd">        └── 2026/</span>
-<span class="sd">            ├── EXTRATO_BB_CDB_2026-01_T1.csv</span>
-<span class="sd">            ├── EXTRATO_BB_CDB_2026-02_T1.csv</span>
-<span class="sd">            └── SALDOS_BB_CDB_2026.csv</span>
-
-<span class="sd">A ``SALDOS`` file has the same layout as a T1 statement -- ``Data``,</span>
-<span class="sd">``Categoria``, ``Valor``, ``Descricao`` -- but each row is a balance,</span>
-<span class="sd">not a movement: ``Valor`` is the balance at the end of ``Data``.</span>
-<span class="sd">Typically one row per month, though any number works, and months can</span>
-<span class="sd">be missing:</span>
-
-<span class="sd">.. code-block:: text</span>
-
-<span class="sd">    Data;Categoria;Valor;Descricao</span>
-<span class="sd">    2026-01-31;Saldo;48210.55;saldo do extrato</span>
-<span class="sd">    2026-02-28;Saldo;47390.10;saldo do extrato</span>
-<span class="sd">    2026-03-31;Saldo;48020.87;saldo do extrato</span>
-
-<span class="sd">These are not the ``SALDOS_{BANK}_{ACCOUNT}.csv`` file read by</span>
-<span class="sd">:mod:`babilonia.tools.report`, which sits at the account root and holds</span>
-<span class="sd">one opening balance per year (``Year``, ``Value``). This script does not</span>
-<span class="sd">read ``SALDOS`` files at the account root.</span>
-
-<span class="sd">Observed balances anchor the series; the T1 flows fill in the months</span>
-<span class="sd">between them (see</span>
-<span class="sd">:meth:`babilonia.accounting.CashFlow.get_balance_panel`). This is what</span>
-<span class="sd">keeps the balance right for accounts whose statements miss movements</span>
-<span class="sd">the bank makes on its own, such as interest, fees or tax withheld. With</span>
-<span class="sd">a ``levels.json`` but no ``SALDOS`` files, the balance is built from the</span>
-<span class="sd">flows alone, starting at zero -- the script says so in the terminal.</span>
-<span class="sd">The reverse also works: with ``levels.json`` and ``SALDOS`` files but no</span>
-<span class="sd">T1 statements at all, the script skips everything else and builds the</span>
-<span class="sd">balance from the readings alone -- each month shows the latest observed</span>
-<span class="sd">balance, carried flat into months without one, and the flows panel stays</span>
-<span class="sd">empty.</span>
-
-<span class="sd">The full balance plot always covers the full history (``--year`` does</span>
-<span class="sd">not cut it: a balance is cumulative; it only picks the zoom year below),</span>
-<span class="sd">padded to whole calendar years like the monthly outputs: a run in June</span>
-<span class="sd">still spans January to December, with the months ahead left blank -- no</span>
-<span class="sd">balance, no flows, no status -- while the levels stay drawn to December.</span>
-<span class="sd">Written to the bank/account folder:</span>
-
-<span class="sd">::</span>
-
-<span class="sd">    bb/                                 # Bank</span>
-<span class="sd">    └── cdb/                            # Bank account</span>
-<span class="sd">        ├── CAIXA_BB_CDB_SALDO.csv      # monthly balance, levels, status</span>
-<span class="sd">        ├── CAIXA_BB_CDB_SALDO.jpg      # balance vs levels + flows, all years</span>
-<span class="sd">        └── CAIXA_BB_CDB_SALDO_2026.jpg # the same, zoomed on one year</span>
-
-<span class="sd">The one-year zoom exists because on a long series the latest months get</span>
-<span class="sd">squeezed at the right edge. It shows the latest year with a balance --</span>
-<span class="sd">the current year -- or the year given with ``--year``. It is a slice of</span>
-<span class="sd">the full series, so levels that depend on history (a peak, inflation</span>
-<span class="sd">growth) keep the same values as in the full plot.</span>
+<span class="sd">With it, the script also tracks the account's month-end balance against</span>
+<span class="sd">the levels in that file, anchored by observed balances from per-year</span>
+<span class="sd">``SALDOS_{BANK}_{ACCOUNT}_{YEAR}.csv`` files in the year subfolders, and</span>
+<span class="sd">writes ``CAIXA_{BANK}_{ACCOUNT}_SALDO.csv``/``.jpg`` plus a one-year</span>
+<span class="sd">zoom to the account folder. Without ``levels.json`` the run is exactly</span>
+<span class="sd">as described above and ``SALDOS`` files are ignored. The file schema,</span>
+<span class="sd">the ``SALDOS`` layout and the outputs are described in</span>
+<span class="sd">:ref:`Balance levels &lt;levels&gt;`.</span>
 
 <span class="sd">The script does not modify input files; all outputs are written as new</span>
 <span class="sd">CSV, ``.txt`` and ``.jpg`` files.</span>
@@ -1331,8 +1265,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1343,7 +1277,7 @@
 
   <p class="copyright">
     
-      © Copyright 2025, Iporã Possantti.
+      © Copyright 2025-2026, Iporã Possantti.
       <br/>
     
   </p>
@@ -1365,7 +1299,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
