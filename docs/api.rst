@@ -3,31 +3,21 @@
 API
 ############################################
 
-.. develop a small description for the API [CHANGE THIS]:
-
-Welcome to the API documentation for this project.
-
-
-.. remove this note after enter maintenance mode [CHANGE THIS]:
+This reference is generated from the docstrings in the source code.
+The :mod:`babilonia.accounting` module holds the library classes, and
+the ``babilonia.tools`` modules are the command-line scripts described
+in :ref:`Usage <usage>`, each one documenting its expected folder
+layout, outputs and options.
 
 .. warning::
 
     This API documentation is under active development
 
 
-.. list down here all modules that must be in the API [CHANGE THIS]:
-
-
 .. autosummary::
    :toctree: generated
 
    babilonia
-
-
-.. autosummary::
-   :toctree: generated
-
-   babilonia.root
 
 
 .. autosummary::
@@ -49,6 +39,11 @@ Welcome to the API documentation for this project.
    :toctree: generated
 
    babilonia.tools.cashflow
+
+.. autosummary::
+   :toctree: generated
+
+   babilonia.tools.categorize
 
 .. autosummary::
    :toctree: generated
