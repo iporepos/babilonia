@@ -96,6 +96,13 @@ Each level is a table in TOML, or an object in JSON, with these keys:
      - ``1.0``
      - Only with ``"peak"``. Multiplies the peak, so ``0.95`` tolerates
        a 5% drawdown.
+   * - ``color``
+     - string
+     - no
+     - by ``kind``
+     - Line color, any matplotlib color such as ``"tab:green"`` or
+       ``"#2E8B57"``. Without it, ``reference`` is gray, ``warning`` amber
+       and ``critical`` red.
    * - ``categories``
      - list of strings
      - with ``"contributions"``

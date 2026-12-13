@@ -32,6 +32,7 @@ import matplotlib.dates as mdates
 from matplotlib.ticker import FuncFormatter
 from matplotlib.gridspec import GridSpec
 from matplotlib.patches import Patch
+from matplotlib.colors import is_color_like
 
 # ... {develop}
 
@@ -1333,8 +1334,9 @@ class CashFlow(DataSet):
         The file is validated on load: a missing ``levels`` key, a level
         without a ``name`` or with a repeated one, an unknown ``kind`` or
         ``follow``, a level with neither ``value`` nor ``follow``, a
-        contributions level without ``categories`` or a rate without
-        ``from`` and ``rate`` raises ``ValueError``.
+        contributions level without ``categories``, a rate without
+        ``from`` and ``rate`` or a ``color`` matplotlib does not know
+        raises ``ValueError``.
 
         :param folder: Account folder where the levels file is expected.
         :type folder: str or pathlib.Path
@@ -1357,6 +1359,8 @@ class CashFlow(DataSet):
             names.append(name)
             if level.get("kind") not in LEVEL_KINDS:
                 raise ValueError(f"level {name!r}: kind must be one of {LEVEL_KINDS}")
+            if "color" in level and not is_color_like(level["color"]):
+                raise ValueError(f"level {name!r}: unknown color {level['color']!r}")
             follow = level.get("follow")
             if follow is not None and follow not in LEVEL_FOLLOWS:
                 raise ValueError(
@@ -1607,7 +1611,8 @@ class CashFlow(DataSet):
         Top panel: the end-of-month balance (``Saldo``) as a black step
         line. Each level is a dashed step line (so a growing or
         peak-following level reads month by month) -- gray for
-        ``reference``, amber for ``warning``, red for ``critical`` --
+        ``reference``, amber for ``warning``, red for ``critical``, unless
+        the level sets its own ``color`` --
         with its value at the line's right end written inside the plot
         (December, on a padded year). Level names are not drawn; the
         values and colors carry them, and the names live in
@@ -1733,7 +1738,7 @@ class CashFlow(DataSet):
         }
         for lv in ls_levels:
             col = f"Level_{lv['name']}"
-            color = level_color[lv["kind"]]
+            color = lv.get("color") or level_color[lv["kind"]]
             ax.step(
                 xs,
                 _step(series=panel[col]),

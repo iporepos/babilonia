@@ -787,6 +787,20 @@ class TestCashFlowBenchmark(unittest.TestCase):
         with self.assertRaises(ValueError):
             CashFlow.load_levels(folder=self.folder)
 
+    def test_rejects_unknown_color(self):
+        self._write_levels(level=self._level(growth_yearly=0.1, color="greenish"))
+        with self.assertRaises(ValueError):
+            CashFlow.load_levels(folder=self.folder)
+
+    def test_plot_with_level_color(self):
+        level = {"name": "goal", "value": 2000, "kind": "reference", "color": "#2E8B57"}
+        self._write_levels(level=level)
+        levels = CashFlow.load_levels(folder=self.folder)
+        panel = CashFlow.get_balance_panel(df=self.df, levels=levels)
+        file_out = self.folder / "balance_color.jpg"
+        CashFlow.plot_balance(panel=panel, file_out=file_out, levels=levels)
+        self.assertTrue(file_out.exists())
+
     def test_rejects_rate_without_from(self):
         self._write_levels(level=self._level(rates=[{"rate": 0.1}]))
         with self.assertRaises(ValueError):
