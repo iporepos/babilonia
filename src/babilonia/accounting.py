@@ -845,7 +845,16 @@ class CashFlow(DataSet):
     def format_currency(
         x: float,
     ):
-        # todo docstring
+        """
+        Format a value as a right-aligned currency string with a trailing sign.
+
+        :param x: Value to format.
+        :type x: float
+        :return: Absolute value with two decimals and thousands separators,
+            padded to 11 characters, followed by ``+`` or ``-``,
+            e.g. ``"   1,234.50 -"``.
+        :rtype: str
+        """
 
         value = float(x)
         sign = "+"
@@ -2411,7 +2420,19 @@ class BBCDB(DataSet):
         super().__init__(name=name, alias=alias)
 
     def load_data(self, file_data):
-        # todo docstring
+        """
+        Load and parse a Banco do Brasil CDB statement text file.
+
+        The file is split into accounts and then into sections
+        (``EXTRATO``, ``RENDIMENTOS``, ``SALDOS``, ``DEPOSITOS``), each parsed
+        into a typed :class:`pandas.DataFrame`.
+
+        :param file_data: Path to the statement text file.
+        :type file_data: str or pathlib.Path
+        :return: None. Result stored in ``self.data``, a dictionary keyed by
+            account and then by section name.
+        :rtype: None
+        """
         from io import StringIO
 
         # ------------------------------------------------------------------

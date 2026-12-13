@@ -970,7 +970,17 @@ class DataSet(MbaE):
     # todo [refactor] -- consider move to a utils.py module
     @staticmethod
     def dc2df(dc, name="main"):
-        # todo [docstring]
+        """
+        Convert a dictionary of records into a DataFrame, one row per key.
+
+        :param dc: Records keyed by name; every value is a dictionary of
+            fields, and the fields of the first record set the columns.
+        :type dc: dict
+        :param name: Name of the column that holds the record keys.
+        :type name: str
+        :return: Table with the key column followed by one column per field.
+        :rtype: pandas.DataFrame
+        """
         ls_main = list(dc.keys())
         dc_main = {}
         dc_main[name] = ls_main
@@ -1259,7 +1269,13 @@ class FileSys(DataSet):
 
 # todo [refactor] -- consider remove from plans lib
 class Note(MbaE):
-    # todo [docstring]
+    """
+    Markdown note with a YAML metadata header.
+
+    The note body is split by ``---`` lines into ``Head``, ``Body`` and
+    ``Tail`` parts, kept in ``self.data``; the header is kept in
+    ``self.metadata``.
+    """
 
     def __init__(self, name="MyNote", alias="Nt1"):
         # set attributes
@@ -1331,7 +1347,14 @@ class Note(MbaE):
 
     @staticmethod
     def remove_excessive_blank_lines(file_path):
-        # todo docstring
+        """
+        Collapse runs of blank lines in a text file into one, in place.
+
+        :param file_path: Path to the file.
+        :type file_path: str
+        :return: None
+        :rtype: None
+        """
         with open(file_path, "r", encoding="utf-8") as file:
             lines = file.readlines()
 
@@ -1424,7 +1447,14 @@ class Note(MbaE):
 
     @staticmethod
     def metadata_to_list(metadata_dict):
-        # todo docstring
+        """
+        Render metadata as YAML header lines, fenced by ``---``.
+
+        :param metadata_dict: Metadata fields; list values become YAML lists.
+        :type metadata_dict: dict
+        :return: Header lines, without line breaks.
+        :rtype: list
+        """
         ls_metadata = []
         ls_metadata.append("---")
         for e in metadata_dict:
@@ -1444,7 +1474,14 @@ class Note(MbaE):
 
     @staticmethod
     def data_to_list(data_dict):
-        # todo docstring
+        """
+        Join the note parts into lines, each part followed by a ``---`` separator.
+
+        :param data_dict: Note parts, each a list of lines.
+        :type data_dict: dict
+        :return: Lines, without line breaks.
+        :rtype: list
+        """
         ls_out = []
         for level in data_dict:
             ls_out = ls_out + data_dict[level][:]
@@ -1455,7 +1492,20 @@ class Note(MbaE):
 
     @staticmethod
     def parse_note(file_path):
-        # todo docstring
+        """
+        Read a note file into ``Head``, ``Body`` and ``Tail`` parts.
+
+        The YAML header is skipped. The parts are split by ``---`` lines:
+        with no separator everything is ``Body``, with one the text before
+        it is ``Head``, and with two or more ``Body`` runs from the first to
+        the last separator.
+
+        :param file_path: Path to the note file.
+        :type file_path: str
+        :return: Dictionary with ``"Head"``, ``"Body"`` and ``"Tail"`` lists
+            of stripped lines.
+        :rtype: dict
+        """
         with open(file_path, "r", encoding="utf-8") as file:
             lines = file.readlines()
 
