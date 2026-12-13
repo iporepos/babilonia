@@ -10,7 +10,7 @@
 https://pypi.org/project/babilonia/)
 
 <a logo>
-<img src="https://raw.githubusercontent.com/iporepos/babilonia/master/docs/figs/logo.png" height="130" width="130">
+<img src="https://raw.githubusercontent.com/iporepos/babilonia/main/docs/figs/logo.png" height="130" width="130">
 </a>
 
 ---
@@ -53,7 +53,7 @@ Input (`extrato_poupanca.csv` from Banco do Brasil):
 from babilonia.accounting import CashFlowBBPP
 
 cf = CashFlowBBPP()
-cf.load_data("./extrato_poupanca.csv")
+cf.load_data(file_data="./extrato_poupanca.csv")
 cf.standardize()
 print(cf.data)
 ```
@@ -77,7 +77,7 @@ Compute monthly and yearly summaries from a canonical cash flow file.
 from babilonia.accounting import CashFlow
 
 cf = CashFlow()
-cf.load_data("./caixa_diario.csv")
+cf.load_data(file_data="./caixa_diario.csv")
 
 dc = CashFlow.get_cashflow_report(df=cf.data, year=2025, initial_cash=5000.0)
 print(dc["Summary"])
@@ -107,7 +107,7 @@ Load and inspect a Nota Fiscal de Serviços Eletrônica from `nfse.gov.br`.
 from babilonia.accounting import NFSe
 
 nf = NFSe()
-nf.load_data("./nfse.xml")
+nf.load_data(file_data="./nfse.xml")
 print(nf.date)           # '2025-09-01'
 print(nf.emitter)        # '27543216700666 -- PRESTADOR LTDA'
 print(nf.taker)          # '07704429000666 (CNPJ) -- TOMADOR LTDA'
@@ -124,7 +124,7 @@ Aggregate a folder of NFSe XML files into a single catalog.
 from babilonia.accounting import NFSeColl
 
 coll = NFSeColl()
-coll.load_folder("./notas_fiscais/")
+coll.load_folder(folder="./notas_fiscais/")
 print(coll.catalog[["name", "Date", "ValorServico", "Prestador"]])
 ```
 
