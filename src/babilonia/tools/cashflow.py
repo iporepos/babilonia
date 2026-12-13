@@ -441,8 +441,10 @@ def run_balance_levels(
         for i, f in enumerate(ls_files, start=1):
             print(f"[{i:02d}] {f.name} -> LOADED")
 
+    # Categoria feeds contributions levels; absent on a SALDOS-only run
+    cols = [c for c in ("Data", "Valor", "Categoria") if c in df_flows.columns]
     panel = CashFlow.get_balance_panel(
-        df=df_flows[["Data", "Valor"]], levels=levels, saldos=df_saldos
+        df=df_flows[cols], levels=levels, saldos=df_saldos
     )
 
     # terminal: months with a balance only (the CSV keeps the whole-year

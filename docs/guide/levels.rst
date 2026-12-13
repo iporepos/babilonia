@@ -86,14 +86,29 @@ Each level is a table in TOML, or an object in JSON, with these keys:
      - string
      - no
      - --
-     - Only ``"peak"`` is accepted: the level ignores ``value`` and
-       tracks the balance's own running peak, so it only ever moves up.
+     - ``"peak"``: the level ignores ``value`` and tracks the balance's
+       own running peak, so it only ever moves up. ``"contributions"``:
+       the level is a benchmark built from the account's own deposits
+       and withdrawals, see :ref:`levels-benchmark`.
    * - ``fraction``
      - number
      - no
      - ``1.0``
-     - Only with ``follow``. Multiplies the peak, so ``0.95`` tolerates
+     - Only with ``"peak"``. Multiplies the peak, so ``0.95`` tolerates
        a 5% drawdown.
+   * - ``categories``
+     - list of strings
+     - with ``"contributions"``
+     - --
+     - The ``Categoria`` values that count as deposits and withdrawals,
+       matched without regard to case.
+   * - ``rates``
+     - list of tables
+     - no
+     - --
+     - Only with ``"contributions"``. Yearly rates, each with the date
+       it takes effect (``from``) and its value as a fraction
+       (``rate``). Without it, ``growth_yearly`` gives one fixed rate.
 
 The ``kind`` decides what happens when the balance falls below a level.
 A ``reference`` level is informative only, typically a target, and is
@@ -211,6 +226,85 @@ would tolerate a 5% drawdown instead:
                     {"name": "peak", "follow": "peak", "kind": "critical"}
                 ]
             }
+
+
+.. _levels-benchmark:
+
+Benchmark against a rate
+============================================
+
+For an investment the useful question is often not how much it holds
+but how it did against a reference rate, such as the Selic or the CDI.
+A level with ``follow`` set to ``"contributions"`` answers that. It
+starts from the account's opening balance, adds every movement whose
+``Categoria`` is listed in ``categories`` on its own date, and
+compounds the result daily at the yearly rate in force. The line shows
+what the same deposits and withdrawals would be worth had they earned
+that rate, so interest and other movements left out of ``categories``
+are exactly what the account is measured on.
+
+Rates can follow a schedule. Each entry of ``rates`` takes effect on
+its ``from`` date and holds until the next one, and the first entry
+also covers any earlier day, which is enough to replay a year of rate
+decisions. Compounding runs over calendar days, so a full year at a
+rate grows by exactly that rate, while the path within the year can
+differ slightly from an instrument that accrues on business days only.
+After the last month of data the line keeps compounding to December.
+
+The Selic target through 2026, with each decision taking effect the
+day after the meeting:
+
+.. tab-set::
+   :sync-group: format
+
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            [[levels]]
+            name = "selic"
+            follow = "contributions"
+            categories = ["aplicacao", "resgate"]
+            kind = "reference"
+            rates = [
+                { from = 2026-01-01, rate = 0.1500 },
+                { from = 2026-03-19, rate = 0.1475 },  # Copom decision 18 Mar
+                { from = 2026-04-30, rate = 0.1450 },  # Copom decision 29 Apr
+                { from = 2026-06-18, rate = 0.1425 },  # Copom decision 17 Jun
+                { from = 2026-08-06, rate = 0.1400 },  # Copom decision 5 Aug
+                { from = 2026-09-17, rate = 0.1375 },  # Copom decision 16 Sep
+            ]
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
+            {
+                "levels": [
+                    {
+                        "name": "selic",
+                        "follow": "contributions",
+                        "categories": ["aplicacao", "resgate"],
+                        "kind": "reference",
+                        "rates": [
+                            {"from": "2026-01-01", "rate": 0.1500},
+                            {"from": "2026-03-19", "rate": 0.1475},
+                            {"from": "2026-04-30", "rate": 0.1450},
+                            {"from": "2026-06-18", "rate": 0.1425},
+                            {"from": "2026-08-06", "rate": 0.1400},
+                            {"from": "2026-09-17", "rate": 0.1375}
+                        ]
+                    }
+                ]
+            }
+
+As a ``reference`` the benchmark only draws a line, plus a small
+section in the lower right of the plot with the benchmark, the balance
+and the gain or loss between them on the latest month. As a
+``warning`` or ``critical`` level it also flags every month in which the
+balance trails the benchmark.
 
 
 Observed balances
@@ -354,7 +448,8 @@ The plot draws the month-end balance as a black step line over the
 dashed levels, each labeled with its value, and shades every month in
 warning or critical status across both panels, so a bad period lines up
 with the flows that caused it. The badge above the frame sums up the
-latest month.
+latest month, and each benchmark level adds a section with its gain or
+loss.
 
 .. figure:: ../figs/balance_levels.jpg
    :width: 100%

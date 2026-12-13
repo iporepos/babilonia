@@ -587,6 +587,147 @@ class TestCashFlowBalanceLevels(unittest.TestCase):
         return None
 
 
+class TestCashFlowBenchmark(unittest.TestCase):
+    """
+    Contributions levels (``follow: "contributions"``): a benchmark fed by
+    the account's deposits and withdrawals, compounded daily at a yearly
+    rate or a schedule of rates. Small hand-checkable flows: a 1000
+    deposit on the first day, monthly interest the benchmark must ignore.
+    """
+
+    # Setup methods
+    # -------------------------------------------------------------------
+
+    def setUp(self):
+        """
+        Runs before each test method.
+        """
+        self.tmp = tempfile.TemporaryDirectory()
+        self.folder = Path(self.tmp.name)
+        self.df = self._flows(
+            rows=[
+                ("2026-01-01", 1000.0, "aplicacao"),
+                ("2026-01-31", 10.0, "rendimento"),
+                ("2026-02-28", 9.0, "rendimento"),
+            ]
+        )
+        return None
+
+    @staticmethod
+    def _flows(rows):
+        df = pd.DataFrame(rows, columns=["Data", "Valor", "Categoria"])
+        df["Data"] = pd.to_datetime(df["Data"])
+        return df
+
+    @staticmethod
+    def _level(**kwargs):
+        level = {
+            "name": "bench",
+            "kind": "reference",
+            "follow": "contributions",
+            "categories": ["aplicacao", "resgate"],
+        }
+        level.update(kwargs)
+        return level
+
+    def _bench(self, df, level):
+        panel = CashFlow.get_balance_panel(df=df, levels=[level])
+        return panel.set_index("Mes")["Level_bench"]
+
+    # Testing methods
+    # -------------------------------------------------------------------
+
+    def test_constant_rate(self):
+        bench = self._bench(df=self.df, level=self._level(growth_yearly=0.12))
+        # deposit on day 1, then 30 days of compounding; interest ignored
+        expected = 1000.0 * 1.12 ** (30 / 365)
+        self.assertAlmostEqual(bench["2026-01"], expected, places=6)
+
+    def test_rate_schedule(self):
+        rates = [
+            {"from": "2026-01-01", "rate": 0.12},
+            {"from": "2026-02-01", "rate": 0.0},
+        ]
+        bench = self._bench(df=self.df, level=self._level(rates=rates))
+        # the second rate is zero: February holds January's value
+        self.assertAlmostEqual(bench["2026-01"], 1000.0 * 1.12 ** (30 / 365), 6)
+        self.assertAlmostEqual(bench["2026-02"], bench["2026-01"], places=6)
+
+    def test_withdrawal_and_case(self):
+        df = self._flows(
+            rows=[
+                ("2026-01-01", 1000.0, "Aplicacao"),
+                ("2026-02-15", -400.0, "RESGATE"),
+            ]
+        )
+        bench = self._bench(df=df, level=self._level(growth_yearly=0.0))
+        self.assertAlmostEqual(bench["2026-01"], 1000.0, places=6)
+        self.assertAlmostEqual(bench["2026-02"], 600.0, places=6)
+
+    def test_padding(self):
+        df = self._flows(rows=[("2026-03-01", 1000.0, "aplicacao")])
+        bench = self._bench(df=df, level=self._level(growth_yearly=0.10))
+        # empty before the data, still compounding after it
+        self.assertTrue(bench[["2026-01", "2026-02"]].isna().all())
+        self.assertGreater(bench["2026-12"], bench["2026-03"])
+
+    def test_toml_dates(self):
+        text = (
+            "[[levels]]\n"
+            'name = "bench"\n'
+            'kind = "reference"\n'
+            'follow = "contributions"\n'
+            'categories = ["aplicacao"]\n'
+            "rates = [\n"
+            "    { from = 2026-01-01, rate = 0.12 },  # native TOML dates\n"
+            "    { from = 2026-02-01, rate = 0.0 },\n"
+            "]\n"
+        )
+        (self.folder / "levels.toml").write_text(text, encoding="utf-8")
+        rules = CashFlow.load_levels(folder=self.folder)
+        panel = CashFlow.get_balance_panel(df=self.df, levels=rules)
+        bench = panel.set_index("Mes")["Level_bench"]
+        self.assertAlmostEqual(bench["2026-02"], 1000.0 * 1.12 ** (30 / 365), 6)
+
+    def test_status_against_benchmark(self):
+        # as a warning, the balance trailing the benchmark flags the month
+        level = self._level(kind="warning", growth_yearly=0.50)
+        panel = CashFlow.get_balance_panel(df=self.df, levels=[level])
+        self.assertEqual(panel.set_index("Mes")["Status"]["2026-02"], "warning")
+
+    def test_plot_with_benchmark(self):
+        levels = {"levels": [self._level(growth_yearly=0.12)]}
+        panel = CashFlow.get_balance_panel(df=self.df, levels=levels)
+        file_out = self.folder / "balance_benchmark.jpg"
+        CashFlow.plot_balance(panel=panel, file_out=file_out, levels=levels)
+        self.assertTrue(file_out.exists())
+
+    def _write_levels(self, level):
+        with open(self.folder / "levels.json", "w", encoding="utf-8") as f:
+            json.dump({"levels": [level]}, f)
+
+    def test_rejects_missing_categories(self):
+        level = self._level()
+        del level["categories"]
+        self._write_levels(level=level)
+        with self.assertRaises(ValueError):
+            CashFlow.load_levels(folder=self.folder)
+
+    def test_rejects_rate_without_from(self):
+        self._write_levels(level=self._level(rates=[{"rate": 0.1}]))
+        with self.assertRaises(ValueError):
+            CashFlow.load_levels(folder=self.folder)
+
+    # Tear down methods
+    # -------------------------------------------------------------------
+    def tearDown(self):
+        """
+        Runs after each test method.
+        """
+        self.tmp.cleanup()
+        return None
+
+
 # ... {develop}
 
 # CLASSES -- Module-level

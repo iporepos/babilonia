@@ -89,6 +89,7 @@ PLOT_CONFIG_DEFAULTS = {
 # text label, so the plot never relies on color alone.
 LEVELS_NAME = "levels"
 LEVEL_KINDS = ("reference", "warning", "critical")
+LEVEL_FOLLOWS = ("peak", "contributions")
 # plot_balance labels every month up to this many months (3 years), and
 # only each January (with its year) beyond it
 BALANCE_YEAR_TICKS_AFTER = 36
@@ -1276,14 +1277,17 @@ class CashFlow(DataSet):
         The file holds a ``levels`` list (required) and an optional
         ``title``. Each level has a unique ``name``, a ``kind``
         (``reference``, ``warning`` or ``critical``) and either a fixed
-        ``value``, optionally with ``growth_yearly``, or ``follow: "peak"``
-        with an optional ``fraction``. The full schema, what each kind does
-        and worked examples are in :ref:`Balance levels <levels>`.
+        ``value``, optionally with ``growth_yearly``, ``follow: "peak"``
+        with an optional ``fraction``, or ``follow: "contributions"`` with
+        the ``categories`` to accumulate and optional ``rates``. The full
+        schema, what each kind does and worked examples are in
+        :ref:`Balance levels <levels>`.
 
         The file is validated on load: a missing ``levels`` key, a level
-        without a ``name`` or with a repeated one, an unknown ``kind``, a
-        ``follow`` other than ``"peak"`` or a level with neither ``value``
-        nor ``follow`` raises ``ValueError``.
+        without a ``name`` or with a repeated one, an unknown ``kind`` or
+        ``follow``, a level with neither ``value`` nor ``follow``, a
+        contributions level without ``categories`` or a rate without
+        ``from`` and ``rate`` raises ``ValueError``.
 
         :param folder: Account folder where the levels file is expected.
         :type folder: str or pathlib.Path
@@ -1306,12 +1310,23 @@ class CashFlow(DataSet):
             names.append(name)
             if level.get("kind") not in LEVEL_KINDS:
                 raise ValueError(f"level {name!r}: kind must be one of {LEVEL_KINDS}")
-            if level.get("follow", "peak") != "peak":
-                raise ValueError(f"level {name!r}: 'follow' can only be 'peak'")
-            if "value" not in level and level.get("follow") != "peak":
+            follow = level.get("follow")
+            if follow is not None and follow not in LEVEL_FOLLOWS:
                 raise ValueError(
-                    f"level {name!r}: needs a 'value' (or 'follow': 'peak')"
+                    f"level {name!r}: 'follow' must be one of {LEVEL_FOLLOWS}"
                 )
+            if "value" not in level and follow is None:
+                raise ValueError(f"level {name!r}: needs a 'value' (or a 'follow')")
+            if follow == "contributions":
+                if not level.get("categories"):
+                    raise ValueError(
+                        f"level {name!r}: 'contributions' needs a 'categories' list"
+                    )
+                for rate in level.get("rates", []):
+                    if "from" not in rate or "rate" not in rate:
+                        raise ValueError(
+                            f"level {name!r}: every rate needs 'from' and 'rate'"
+                        )
         return rules
 
     @staticmethod
@@ -1361,8 +1376,9 @@ class CashFlow(DataSet):
             ``NaN``, empty ``Saldo_Fonte`` and ``Status``. Fixed levels
             still have a value there (a target holds for the months
             ahead); a peak-following level is empty before the data and
-            holds its last value after it. With ``saldos``, "data" also
-            includes every observation date.
+            holds its last value after it; a contributions level is empty
+            before the data and keeps compounding after it. With
+            ``saldos``, "data" also includes every observation date.
         :rtype: pandas.DataFrame
         """
         df = CashFlow.enrich_time_index(df=df)
@@ -1428,6 +1444,10 @@ class CashFlow(DataSet):
                 # undefined before the data; holds its last value after it
                 peak = panel["Saldo"].cummax().clip(lower=opening).ffill()
                 panel[col] = peak * level.get("fraction", 1.0)
+            elif level.get("follow") == "contributions":
+                panel[col] = CashFlow._contribution_benchmark(
+                    df=df, level=level, opening=opening, start=first, months=full
+                )
             else:
                 growth = (1 + level.get("growth_yearly", 0.0)) ** (n_months / 12)
                 panel[col] = level["value"] * growth
@@ -1474,6 +1494,54 @@ class CashFlow(DataSet):
         return values
 
     @staticmethod
+    def _contribution_benchmark(df, level, opening, start, months):
+        """
+        Month-end values of a benchmark fed by the account's contributions.
+
+        Starts at ``opening`` on the first day of ``start``, adds the flows
+        whose ``Categoria`` is in ``level["categories"]`` (case-insensitive)
+        on their dates, and compounds daily over calendar days at the
+        yearly rate in force: the latest ``rates`` entry at or before the
+        day (the first entry also covers earlier days), or a constant
+        ``growth_yearly`` without ``rates``. Months before ``start`` are
+        ``NaN``.
+        """
+        # contributions by day
+        cats = {str(c).lower() for c in level["categories"]}
+        if df.empty or "Categoria" not in df.columns:
+            contrib = pd.Series(dtype=float)
+        else:
+            mask = df["Categoria"].astype(str).str.lower().isin(cats)
+            contrib = df[mask].groupby(df["Data"].dt.normalize())["Valor"].sum()
+
+        # yearly rate in force on each day
+        days = pd.date_range(start.start_time, months[-1].end_time.normalize())
+        schedule = sorted(
+            (pd.Timestamp(r["from"]), float(r["rate"])) for r in level.get("rates", [])
+        )
+        if not schedule:
+            schedule = [(days[0], float(level.get("growth_yearly", 0.0)))]
+        froms = pd.DatetimeIndex([d for d, _ in schedule])
+        pos = np.maximum(froms.searchsorted(days, side="right") - 1, 0)
+        daily = (1 + np.array([r for _, r in schedule])[pos]) ** (1 / 365)
+
+        # compound, then add the day's contributions
+        values = np.empty(len(days))
+        value = opening
+        for i, day in enumerate(days):
+            value = value * daily[i] + contrib.get(day, 0.0)
+            values[i] = value
+        series = pd.Series(values, index=days)
+
+        out = []
+        for period in months:
+            if period < start:
+                out.append(np.nan)
+            else:
+                out.append(float(series.asof(period.end_time.normalize())))
+        return out
+
+    @staticmethod
     def _level_list(levels):
         """Normalize ``levels`` (rules dict, list or ``None``) to a list."""
         if levels is None:
@@ -1506,6 +1574,12 @@ class CashFlow(DataSet):
         names the two colors and a badge on the left states the current
         status in words, so status never relies on color alone -- and
         neither ever covers the data.
+
+        Each benchmark level (``follow: "contributions"``) adds a boxed
+        section in the lower right of the top panel: the benchmark, the
+        balance and the gain or loss between them, in currency and
+        percent, on the latest month with a balance. The badge's
+        "% of" figure skips benchmarks, since the section covers them.
 
         Bottom panel: the monthly Entradas/Saidas as diverging bars, in
         the same colors as :meth:`plot_cashflow_bars`, on their own
@@ -1673,7 +1747,11 @@ class CashFlow(DataSet):
             last = panel.loc[panel["Saldo"].notna()].iloc[-1]
             st = style[last["Status"]]
             parts = [f"Now: {st['label']}", CashFlow.format_compact(x=last["Saldo"])]
-            refs = [lv for lv in ls_levels if lv["kind"] == "reference"]
+            refs = [
+                lv
+                for lv in ls_levels
+                if lv["kind"] == "reference" and lv.get("follow") != "contributions"
+            ]
             if refs:
                 ref_value = last[f"Level_{refs[0]['name']}"]
                 if ref_value:
@@ -1698,6 +1776,45 @@ class CashFlow(DataSet):
                     linewidth=0.6,
                 ),
             )
+
+        # benchmark section: gain or loss of the balance against each
+        # contributions level, in the lower right where a healthy balance
+        # rarely sits
+        benchmarks = [lv for lv in ls_levels if lv.get("follow") == "contributions"]
+        if benchmarks and panel["Saldo"].notna().any():
+            last = panel.loc[panel["Saldo"].notna()].iloc[-1]
+            lines = []
+            for lv in benchmarks:
+                bench = last[f"Level_{lv['name']}"]
+                if pd.isna(bench) or not bench:
+                    continue
+                gap = last["Saldo"] - bench
+                lines += [
+                    f"vs {lv['name']}, {last['Mes']}",
+                    f"{'benchmark':<10}{bench:>12,.2f}",
+                    f"{'balance':<10}{last['Saldo']:>12,.2f}",
+                    f"{'result':<10}{gap:>+12,.2f}  ({gap / bench:+.2%})",
+                ]
+            if lines:
+                ax.text(
+                    0.985,
+                    0.03,
+                    "\n".join(lines),
+                    transform=ax.transAxes,
+                    va="bottom",
+                    ha="right",
+                    multialignment="left",
+                    family="monospace",
+                    fontsize=fs_ann + 1,
+                    color="black",
+                    zorder=5,
+                    bbox=dict(
+                        boxstyle="round,pad=0.4",
+                        facecolor="white",
+                        edgecolor="0.6",
+                        linewidth=0.6,
+                    ),
+                )
 
         ax.yaxis.set_major_formatter(
             FuncFormatter(lambda val, pos: CashFlow.format_compact(x=val, decimals=0))
