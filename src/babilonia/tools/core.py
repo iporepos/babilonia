@@ -50,6 +50,7 @@ PARSERS = {
     "bb-pp": CashFlowBBPP,
     "bb-ccpj": CashFlowBBCCPJ,
     "bb-cdb": BBCDB,
+    "bb-cdbpj": BBCDB,
     "nubank-credito": CashFlowNUCredit,
 }
 
@@ -58,6 +59,7 @@ BANK_NAMES = {
     "bb-pp": "Banco do Brasil",
     "bb-ccpj": "Banco do Brasil",
     "bb-cdb": "Banco do Brasil",
+    "bb-cdbpj": "Banco do Brasil",
     "nubank-credito": "Nubank",
 }
 
@@ -66,6 +68,7 @@ ACCOUNT_NAMES = {
     "bb-pp": "Conta Poupança PF",
     "bb-ccpj": "Conta Corrente PJ",
     "bb-cdb": "Aplicação CDB",
+    "bb-cdbpj": "Aplicação CDB PJ",
     "nubank-credito": "Crédito",
 }
 
