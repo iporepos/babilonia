@@ -241,5 +241,6 @@ formatted yearly report to the terminal.
 Optional files in the account folder adjust how the tools behave: a
 ``cashflow.json`` or ``categorize.json`` sets the plot style and report
 language, and a ``levels.json`` makes ``cashflow`` also track the
-account balance against target or alert levels. Each tool's API page
-describes its inputs, outputs and options in full.
+account balance against target or alert levels, as described in
+:ref:`Balance levels <levels>`. Each tool's API page describes its
+inputs, outputs and options in full.

@@ -383,8 +383,8 @@ class CashFlow(DataSet):
         :open:
 
         Check the running balance against the levels in an optional
-        ``levels.json`` placed in the account folder (its schema is
-        documented in :meth:`load_levels`), and plot it.
+        ``levels.json`` placed in the account folder (see
+        :ref:`Balance levels <levels>`), and plot it.
 
         .. code-block:: python
 
@@ -1219,7 +1219,6 @@ class CashFlow(DataSet):
 
         return file_out
 
-    # todo [docs] -- move the file schema and examples to a docs page
     @staticmethod
     def load_levels(folder):
         """
@@ -1237,155 +1236,17 @@ class CashFlow(DataSet):
         marks every month ``"ok"`` and :meth:`plot_balance` draws the
         plain balance.
 
-        .. dropdown:: File structure
-            :open:
+        The file holds a ``levels`` list (required) and an optional
+        ``title``. Each level has a unique ``name``, a ``kind``
+        (``reference``, ``warning`` or ``critical``) and either a fixed
+        ``value``, optionally with ``growth_yearly``, or ``follow: "peak"``
+        with an optional ``fraction``. The full schema, what each kind does
+        and worked examples are in :ref:`Balance levels <levels>`.
 
-            The file is one JSON object with two keys:
-
-            .. list-table::
-               :widths: auto
-               :header-rows: 1
-
-               * - Key
-                 - Type
-                 - Required
-                 - Meaning
-               * - ``title``
-                 - string
-                 - no
-                 - Plot title. A ``title`` passed to :meth:`plot_balance`
-                   overrides it.
-               * - ``levels``
-                 - list of objects
-                 - yes
-                 - The levels, one object each, in any order and any
-                   number (one is fine). A file without this key raises
-                   ``ValueError``.
-
-            Each object in ``levels`` takes these keys:
-
-            .. list-table::
-               :widths: auto
-               :header-rows: 1
-
-               * - Key
-                 - Type
-                 - Required
-                 - Default
-                 - Meaning
-               * - ``name``
-                 - string
-                 - yes
-                 - --
-                 - Suffix of the panel column ``Level_<name>``. Must be
-                   unique.
-               * - ``kind``
-                 - string
-                 - yes
-                 - --
-                 - What crossing it means. One of ``"reference"``,
-                   ``"warning"``, ``"critical"`` (see below). Any other
-                   value raises ``ValueError``.
-               * - ``value``
-                 - number
-                 - yes, unless ``follow`` is set
-                 - --
-                 - The level, in currency units (e.g. ``30000``).
-               * - ``growth_yearly``
-                 - number
-                 - no
-                 - ``0``
-                 - Compound yearly growth applied to ``value`` from the
-                   first month with data, as a fraction: ``0.045`` raises
-                   the level 4.5% a year (e.g. to keep it indexed to
-                   inflation).
-               * - ``follow``
-                 - string
-                 - no
-                 - --
-                 - ``"peak"``: ignore ``value`` and use the balance's own
-                   running peak instead -- a level that only ever moves
-                   up, for a balance that must never shrink. Any other
-                   value raises ``ValueError``.
-               * - ``fraction``
-                 - number
-                 - no
-                 - ``1.0``
-                 - Only with ``follow``. Multiplies the peak:
-                   ``0.95`` tolerates a 5% drawdown from the peak.
-
-        .. dropdown:: Level kinds
-            :open:
-
-            .. list-table::
-               :widths: auto
-               :header-rows: 1
-
-               * - ``kind``
-                 - Balance below it
-                 - Drawn as
-               * - ``"reference"``
-                 - Nothing happens -- the line is informative only
-                   (e.g. a target).
-                 - Dashed gray line.
-               * - ``"warning"``
-                 - The month's status becomes ``"warning"``.
-                 - Dashed amber line; the month gets an amber band.
-               * - ``"critical"``
-                 - The month's status becomes ``"critical"``.
-                 - Dashed red line; the month gets a red band.
-
-            When several levels are crossed in the same month, the worst
-            kind wins: ``critical`` over ``warning`` over ``ok``.
-
-        .. dropdown:: Example -- a reserve with a target and two thresholds
-            :open:
-
-            Aim at 30K, warn below 27K, treat anything under 15K as
-            critical:
-
-            .. code-block:: json
-
-                {
-                    "title": "Reserve",
-                    "levels": [
-                        {"name": "target", "value": 30000, "kind": "reference"},
-                        {"name": "alert", "value": 27000, "kind": "warning"},
-                        {"name": "minimum", "value": 15000, "kind": "critical"}
-                    ]
-                }
-
-        .. dropdown:: Example -- a single floor, indexed to inflation
-
-            One critical line starting at 10K and growing 4.5% a year:
-
-            .. code-block:: json
-
-                {
-                    "levels": [
-                        {
-                            "name": "floor",
-                            "value": 10000,
-                            "kind": "critical",
-                            "growth_yearly": 0.045
-                        }
-                    ]
-                }
-
-        .. dropdown:: Example -- a balance that must never shrink
-
-            No fixed value: the level is the balance's own running peak,
-            so any month below a previous high is critical. Add
-            ``"fraction": 0.95`` to tolerate a 5% drawdown instead.
-
-            .. code-block:: json
-
-                {
-                    "title": "Long-term portfolio",
-                    "levels": [
-                        {"name": "peak", "follow": "peak", "kind": "critical"}
-                    ]
-                }
+        The file is validated on load: a missing ``levels`` key, a level
+        without a ``name`` or with a repeated one, an unknown ``kind``, a
+        ``follow`` other than ``"peak"`` or a level with neither ``value``
+        nor ``follow`` raises ``ValueError``.
 
         :param folder: Account folder where ``levels.json`` is expected.
         :type folder: str or pathlib.Path

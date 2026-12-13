@@ -3,7 +3,6 @@
 # Copyright (C) 2025 The Project Authors
 # See pyproject.toml for authors/maintainers.
 # See LICENSE for license details.
-# todo [docs] -- move the "Balance vs Levels" section to a docs page
 """
 Aggregate and analyze cash flow from standardized bank statements.
 
@@ -241,79 +240,14 @@ Balance vs Levels
 -----------------
 
 Optional, and off unless the account folder holds a ``levels.json``.
-Without that file, everything below is skipped and the run is exactly
-as described above -- ``SALDOS`` files, if any, are ignored.
-
-With it, the script also tracks the account's running balance against
-the levels in ``levels.json`` (its schema is documented in
-:meth:`babilonia.accounting.CashFlow.load_levels`). Since a balance
-needs more than movements, it reads observed balances from one
-``SALDOS`` file per year, in the year subfolder next to the statements:
-
-::
-
-    bb/                                 # Bank
-    └── cdb/                            # Bank account
-        ├── levels.json                 # turns this section on
-        ├── 2025/
-        │   ├── EXTRATO_BB_CDB_2025-12_T1.csv
-        │   └── SALDOS_BB_CDB_2025.csv
-        └── 2026/
-            ├── EXTRATO_BB_CDB_2026-01_T1.csv
-            ├── EXTRATO_BB_CDB_2026-02_T1.csv
-            └── SALDOS_BB_CDB_2026.csv
-
-A ``SALDOS`` file has the same layout as a T1 statement -- ``Data``,
-``Categoria``, ``Valor``, ``Descricao`` -- but each row is a balance,
-not a movement: ``Valor`` is the balance at the end of ``Data``.
-Typically one row per month, though any number works, and months can
-be missing:
-
-.. code-block:: text
-
-    Data;Categoria;Valor;Descricao
-    2026-01-31;Saldo;48210.55;saldo do extrato
-    2026-02-28;Saldo;47390.10;saldo do extrato
-    2026-03-31;Saldo;48020.87;saldo do extrato
-
-These are not the ``SALDOS_{BANK}_{ACCOUNT}.csv`` file read by
-:mod:`babilonia.tools.report`, which sits at the account root and holds
-one opening balance per year (``Year``, ``Value``). This script does not
-read ``SALDOS`` files at the account root.
-
-Observed balances anchor the series; the T1 flows fill in the months
-between them (see
-:meth:`babilonia.accounting.CashFlow.get_balance_panel`). This is what
-keeps the balance right for accounts whose statements miss movements
-the bank makes on its own, such as interest, fees or tax withheld. With
-a ``levels.json`` but no ``SALDOS`` files, the balance is built from the
-flows alone, starting at zero -- the script says so in the terminal.
-The reverse also works: with ``levels.json`` and ``SALDOS`` files but no
-T1 statements at all, the script skips everything else and builds the
-balance from the readings alone -- each month shows the latest observed
-balance, carried flat into months without one, and the flows panel stays
-empty.
-
-The full balance plot always covers the full history (``--year`` does
-not cut it: a balance is cumulative; it only picks the zoom year below),
-padded to whole calendar years like the monthly outputs: a run in June
-still spans January to December, with the months ahead left blank -- no
-balance, no flows, no status -- while the levels stay drawn to December.
-Written to the bank/account folder:
-
-::
-
-    bb/                                 # Bank
-    └── cdb/                            # Bank account
-        ├── CAIXA_BB_CDB_SALDO.csv      # monthly balance, levels, status
-        ├── CAIXA_BB_CDB_SALDO.jpg      # balance vs levels + flows, all years
-        └── CAIXA_BB_CDB_SALDO_2026.jpg # the same, zoomed on one year
-
-The one-year zoom exists because on a long series the latest months get
-squeezed at the right edge. It shows the latest year with a balance --
-the current year -- or the year given with ``--year``. It is a slice of
-the full series, so levels that depend on history (a peak, inflation
-growth) keep the same values as in the full plot.
+With it, the script also tracks the account's month-end balance against
+the levels in that file, anchored by observed balances from per-year
+``SALDOS_{BANK}_{ACCOUNT}_{YEAR}.csv`` files in the year subfolders, and
+writes ``CAIXA_{BANK}_{ACCOUNT}_SALDO.csv``/``.jpg`` plus a one-year
+zoom to the account folder. Without ``levels.json`` the run is exactly
+as described above and ``SALDOS`` files are ignored. The file schema,
+the ``SALDOS`` layout and the outputs are described in
+:ref:`Balance levels <levels>`.
 
 The script does not modify input files; all outputs are written as new
 CSV, ``.txt`` and ``.jpg`` files.

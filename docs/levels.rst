@@ -1,0 +1,220 @@
+.. _levels:
+
+Balance levels
+#######################################################################
+
+Cash flow tables tell you what came in and went out, but often the
+question is whether an account holds enough: an emergency reserve that
+should stay above a target, an investment that must never fall below
+a floor, a portfolio that should not shrink from its peak. Balance
+levels answer that. You describe the lines that matter in a small
+``levels.json`` file, and the account's month-end balance is checked
+against them, giving each month a status and a plot that shows when
+the balance was in trouble.
+
+The feature is off unless the account folder holds a ``levels.json``.
+Without it, :mod:`babilonia.tools.cashflow` runs exactly as described
+in :ref:`Usage <usage>`.
+
+
+The levels file
+***********************************************************************
+
+``levels.json`` sits in the account folder, next to ``cashflow.json``.
+The two files have different jobs: ``cashflow.json`` only changes how
+plots look, while ``levels.json`` defines what the balance means. It
+holds one JSON object with a list of levels and an optional plot title:
+
+.. list-table::
+   :widths: auto
+   :header-rows: 1
+
+   * - Key
+     - Type
+     - Required
+     - Meaning
+   * - ``title``
+     - string
+     - no
+     - Plot title. A ``title`` passed to
+       :meth:`~babilonia.accounting.CashFlow.plot_balance` overrides it.
+   * - ``levels``
+     - list of objects
+     - yes
+     - The levels, in any order and any number. A file without this key
+       raises ``ValueError``.
+
+Each level is an object with these keys:
+
+.. list-table::
+   :widths: auto
+   :header-rows: 1
+
+   * - Key
+     - Type
+     - Required
+     - Default
+     - Meaning
+   * - ``name``
+     - string
+     - yes
+     - --
+     - Unique name, used as the suffix of the panel column
+       ``Level_<name>``.
+   * - ``kind``
+     - string
+     - yes
+     - --
+     - What crossing it means: ``"reference"``, ``"warning"`` or
+       ``"critical"``.
+   * - ``value``
+     - number
+     - yes, unless ``follow`` is set
+     - --
+     - The level in currency units, e.g. ``30000``.
+   * - ``growth_yearly``
+     - number
+     - no
+     - ``0``
+     - Compound yearly growth applied to ``value`` from the first month
+       with data, as a fraction. ``0.045`` raises the level 4.5% a year,
+       which keeps it indexed to inflation.
+   * - ``follow``
+     - string
+     - no
+     - --
+     - Only ``"peak"`` is accepted: the level ignores ``value`` and
+       tracks the balance's own running peak, so it only ever moves up.
+   * - ``fraction``
+     - number
+     - no
+     - ``1.0``
+     - Only with ``follow``. Multiplies the peak, so ``0.95`` tolerates
+       a 5% drawdown.
+
+The ``kind`` decides what happens when the balance falls below a level.
+A ``reference`` level is informative only, typically a target, and is
+drawn as a dashed gray line. Falling below a ``warning`` or
+``critical`` level gives the month that status and marks it with an
+amber or red band across the plot. When several levels are crossed in
+the same month, the worst kind wins, and a month that crosses none is
+``ok``.
+
+Examples
+============================================
+
+A reserve that aims at 30K, warns below 27K and treats anything under
+15K as critical:
+
+.. code-block:: json
+
+    {
+        "title": "Reserve",
+        "levels": [
+            {"name": "target", "value": 30000, "kind": "reference"},
+            {"name": "alert", "value": 27000, "kind": "warning"},
+            {"name": "minimum", "value": 15000, "kind": "critical"}
+        ]
+    }
+
+A single floor of 10K that grows 4.5% a year:
+
+.. code-block:: json
+
+    {
+        "levels": [
+            {
+                "name": "floor",
+                "value": 10000,
+                "kind": "critical",
+                "growth_yearly": 0.045
+            }
+        ]
+    }
+
+A portfolio that must never shrink. There is no fixed value: any month
+below a previous high is critical, and adding ``"fraction": 0.95``
+would tolerate a 5% drawdown instead:
+
+.. code-block:: json
+
+    {
+        "title": "Long-term portfolio",
+        "levels": [
+            {"name": "peak", "follow": "peak", "kind": "critical"}
+        ]
+    }
+
+
+Observed balances
+***********************************************************************
+
+A balance needs more than movements. Statements often miss what the
+bank does on its own, such as interest, fees or tax withheld on an
+investment, so adding up the flows alone drifts away from the real
+balance. To anchor the series, the tool reads observed balances from
+one ``SALDOS`` file per year, kept in the year subfolder next to the
+statements:
+
+::
+
+    bb/
+    └── cdb/
+        ├── levels.json                 # turns the feature on
+        ├── 2025/
+        │   ├── EXTRATO_BB_CDB_2025-12_T1.csv
+        │   └── SALDOS_BB_CDB_2025.csv
+        └── 2026/
+            ├── EXTRATO_BB_CDB_2026-01_T1.csv
+            └── SALDOS_BB_CDB_2026.csv
+
+A ``SALDOS`` file has the same columns as a T1 statement, but each row
+is a balance rather than a movement: ``Valor`` is the balance at the
+end of ``Data``. One row per month is typical, though any number works
+and months can be missing:
+
+.. code-block:: text
+
+    Data;Categoria;Valor;Descricao
+    2026-01-31;Saldo;48210.55;saldo do extrato
+    2026-02-28;Saldo;47390.10;saldo do extrato
+    2026-03-31;Saldo;48020.87;saldo do extrato
+
+Observed balances anchor the series and the T1 flows fill in the months
+between them. With a ``levels.json`` but no ``SALDOS`` files, the
+balance is built from the flows alone, starting at zero, and the tool
+says so in the terminal. The reverse also works: with ``SALDOS`` files
+and no statements at all, each month shows the latest observed balance
+and the flows panel stays empty.
+
+These per-year files are not the ``SALDOS_{BANK}_{ACCOUNT}.csv`` read
+by :mod:`babilonia.tools.report`, which sits at the account root and
+holds one opening balance per year.
+
+
+Outputs
+***********************************************************************
+
+The run writes three extra files to the account folder:
+
+::
+
+    bb/
+    └── cdb/
+        ├── CAIXA_BB_CDB_SALDO.csv      # monthly balance, levels, status
+        ├── CAIXA_BB_CDB_SALDO.jpg      # balance vs levels + flows, all years
+        └── CAIXA_BB_CDB_SALDO_2026.jpg # the same, zoomed on one year
+
+The full plot always covers the whole history, since a balance is
+cumulative, and is padded to whole calendar years: months ahead of the
+data are left blank while the levels stay drawn to December. On a long
+series the latest months get squeezed at the right edge, so a second
+plot zooms on one year, the latest with a balance or the one given with
+``--year``. The zoom is a slice of the full series, so levels that
+depend on history, such as a peak or inflation growth, keep the same
+values in both plots.
+
+The same machinery is available from Python through
+:meth:`~babilonia.accounting.CashFlow.load_levels`,
+:meth:`~babilonia.accounting.CashFlow.get_balance_panel` and
+:meth:`~babilonia.accounting.CashFlow.plot_balance`.
