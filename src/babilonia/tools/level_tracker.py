@@ -14,7 +14,8 @@ account, the balances stacked into the total, every account on the same
 scale with its own levels, and a table of month-end balances.
 
 The page has no external resources: charts are inline SVG, so it opens
-offline and can be kept as a monthly record.
+offline and can be kept as a monthly record. A ``light`` or ``dark``
+theme colors both the page and its charts.
 
 Config File
 -----------
@@ -32,6 +33,7 @@ file. ``label`` and ``color`` are optional.
 
             title = "Reserves"
             output = "RESERVES.html"   # optional, next to the config
+            theme = "dark"             # optional: "light" (default) or "dark"
 
             [[accounts]]
             label = "CDB PJ"
@@ -52,6 +54,7 @@ file. ``label`` and ``color`` are optional.
             {
                 "title": "Reserves",
                 "output": "RESERVES.html",
+                "theme": "dark",
                 "accounts": [
                     {"label": "CDB PJ", "folder": "bb/cdbpj", "type": "bb-cdbpj"},
                     {"label": "CDB DI", "folder": "bb/cdbdi", "type": "bb-cdbdi",
@@ -130,6 +133,25 @@ LEVEL_KIND_COLORS = {
 MM_PER_INCH = 25.4
 # small multiples wrap to a new row past this many panels
 PANELS_PER_ROW = 4
+# page and chart colors; status and account colors are shared by both
+THEMES = {
+    "light": {
+        "bg": "#ffffff",
+        "fg": "#1f2328",
+        "muted": "#656d76",
+        "line": "#d0d7de",
+        "card": "#f6f8fa",
+        "reference": "#555555",
+    },
+    "dark": {
+        "bg": "#0d1117",
+        "fg": "#e6edf3",
+        "muted": "#8d96a0",
+        "line": "#30363d",
+        "card": "#161b22",
+        "reference": "#9aa4ae",
+    },
+}
 
 
 # FUNCTIONS
@@ -158,6 +180,9 @@ def load_tracker_config(file_config):
             config = json.load(f)
     if not config.get("accounts"):
         raise ValueError(f"{file_config} needs an 'accounts' list")
+    config.setdefault("theme", "light")
+    if config["theme"] not in THEMES:
+        raise ValueError(f"theme must be one of {tuple(THEMES)}")
     for i, acc in enumerate(config["accounts"]):
         for key in ("folder", "type"):
             if key not in acc:
@@ -326,6 +351,22 @@ def _svg(fig):
     return svg[svg.index("<svg") :]
 
 
+def _chart_rc(theme):
+    """Matplotlib settings that put a chart on the page's theme."""
+    t = THEMES[theme]
+    return {
+        "figure.facecolor": t["bg"],
+        "axes.facecolor": t["bg"],
+        "savefig.facecolor": t["bg"],
+        "axes.edgecolor": t["muted"],
+        "text.color": t["fg"],
+        "axes.labelcolor": t["fg"],
+        "xtick.color": t["muted"],
+        "ytick.color": t["muted"],
+        "legend.labelcolor": t["fg"],
+    }
+
+
 def _month_axis(ax, months, fontsize=7):
     """
     Month letters with the year under each January (or the first), or,
@@ -350,7 +391,7 @@ def _month_axis(ax, months, fontsize=7):
     ax.set_xlim(-0.5, len(months) - 0.5)
 
 
-def plot_stacked(table, accounts, covered):
+def plot_stacked(table, accounts, covered, theme="light"):
     """
     Balances stacked into the total, with the summed goal and benchmarks.
 
@@ -364,10 +405,25 @@ def plot_stacked(table, accounts, covered):
     :param covered: Labels covered by each total, from
         :func:`combine_panels`.
     :type covered: dict
+    :param theme: ``"light"`` or ``"dark"``, see :data:`THEMES`.
+    :type theme: str
     :return: Inline SVG.
     :rtype: str
     """
-    fig, ax = plt.subplots(figsize=(180 / MM_PER_INCH, 85 / MM_PER_INCH))
+    with plt.rc_context(rc=_chart_rc(theme=theme)):
+        fig, ax = plt.subplots(figsize=(180 / MM_PER_INCH, 85 / MM_PER_INCH))
+        return _draw_stacked(
+            fig=fig,
+            ax=ax,
+            table=table,
+            accounts=accounts,
+            covered=covered,
+            reference=THEMES[theme]["reference"],
+        )
+
+
+def _draw_stacked(fig, ax, table, accounts, covered, reference):
+    """Body of :func:`plot_stacked`, drawn under the theme's settings."""
     x = np.arange(len(table))
     ax.stackplot(
         x,
@@ -385,7 +441,7 @@ def plot_stacked(table, accounts, covered):
             x,
             table[col],
             where="mid",
-            color=LEVEL_STATUS_STYLE["ok"]["color"] if is_goal else "#555555",
+            color=LEVEL_STATUS_STYLE["ok"]["color"] if is_goal else reference,
             linestyle="--",
             linewidth=1,
             label="Goal" if is_goal else col[len("Bench_") :],
@@ -409,7 +465,7 @@ def plot_stacked(table, accounts, covered):
     return _svg(fig=fig)
 
 
-def plot_accounts(table, accounts):
+def plot_accounts(table, accounts, theme="light"):
     """
     One panel per account, all on the same y-scale, each with its levels.
 
@@ -420,9 +476,18 @@ def plot_accounts(table, accounts):
     :param accounts: Accounts with ``label``, ``color``, ``panel`` and
         ``levels``.
     :type accounts: list
+    :param theme: ``"light"`` or ``"dark"``, see :data:`THEMES`.
+    :type theme: str
     :return: Inline SVG.
     :rtype: str
     """
+    with plt.rc_context(rc=_chart_rc(theme=theme)):
+        return _draw_accounts(table=table, accounts=accounts, theme=theme)
+
+
+def _draw_accounts(table, accounts, theme):
+    """Body of :func:`plot_accounts`, drawn under the theme's settings."""
+    kind_colors = {**LEVEL_KIND_COLORS, "reference": THEMES[theme]["reference"]}
     n = len(accounts)
     ncols = min(n, PANELS_PER_ROW)
     nrows = -(-n // ncols)
@@ -439,7 +504,7 @@ def plot_accounts(table, accounts):
     for ax, acc in zip(flat, accounts):
         p = acc["panel"].set_index("Mes").reindex(months)
         for lv in CashFlow._level_list(levels=acc["levels"]):
-            color = lv.get("color") or LEVEL_KIND_COLORS[lv["kind"]]
+            color = lv.get("color") or kind_colors[lv["kind"]]
             ax.step(
                 x,
                 p[f"Level_{lv['name']}"],
@@ -468,8 +533,6 @@ def plot_accounts(table, accounts):
 # =======================================================================
 
 CSS = """
-:root { --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --bg: #ffffff;
-        --card: #f6f8fa; }
 body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg);
        background: var(--bg); max-width: 980px; margin: 24px auto; padding: 0 16px; }
 h1 { font-size: 1.4rem; margin: 0 0 4px; }
@@ -492,6 +555,16 @@ td.total, th.total { font-weight: 600; }
 """
 
 
+def _css(theme):
+    """Page CSS: the theme's colors as variables, then the static rules."""
+    t = THEMES[theme]
+    root = (
+        f":root {{ color-scheme: {theme}; --fg: {t['fg']}; --muted: {t['muted']};"
+        f" --line: {t['line']}; --bg: {t['bg']}; --card: {t['card']}; }}"
+    )
+    return root + CSS
+
+
 def _money(value):
     """Full currency value, e.g. ``"178,091.96"``."""
     return f"{value:,.2f}"
@@ -502,7 +575,7 @@ def _signed(value):
     return f"{value:+,.2f}"
 
 
-def build_html(title, table, covered, accounts, summaries):
+def build_html(title, table, covered, accounts, summaries, theme="light"):
     """
     The whole page, as one HTML string.
 
@@ -518,6 +591,8 @@ def build_html(title, table, covered, accounts, summaries):
     :type accounts: list
     :param summaries: Output of :func:`summarize_account`, per account.
     :type summaries: list
+    :param theme: ``"light"`` or ``"dark"``, see :data:`THEMES`.
+    :type theme: str
     :return: HTML document.
     :rtype: str
     """
@@ -581,16 +656,16 @@ def build_html(title, table, covered, accounts, summaries):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title><style>{CSS}</style></head>
+<title>{esc(title)}</title><style>{_css(theme=theme)}</style></head>
 <body>
 <h1>{esc(title)}</h1>
 <div class="muted">as of {month} &middot; gross balances (capital + interest)</div>
 <div class="headline">{''.join(parts)}</div>
 <div class="cards">{''.join(cards)}</div>
 <h2>Total</h2>
-<div class="chart">{plot_stacked(table=table, accounts=accounts, covered=covered)}</div>
+<div class="chart">{plot_stacked(table=table, accounts=accounts, covered=covered, theme=theme)}</div>
 <h2>Accounts, same scale</h2>
-<div class="chart">{plot_accounts(table=table, accounts=accounts)}</div>
+<div class="chart">{plot_accounts(table=table, accounts=accounts, theme=theme)}</div>
 <h2>Month-end balances</h2>
 <table><tr><th>Month</th>{head}<th class="total">Total</th></tr>{rows}</table>
 </body></html>
@@ -601,12 +676,15 @@ def get_tracker_arguments():
     """
     Parse the command line.
 
-    :return: Arguments with ``config`` and ``output``.
+    :return: Arguments with ``config``, ``output`` and ``theme``.
     :rtype: argparse.Namespace
     """
     parser = argparse.ArgumentParser(description="Track balances against levels.")
     parser.add_argument("-c", "--config", required=True, help="TOML or JSON file.")
     parser.add_argument("-o", "--output", default=None, help="HTML file to write.")
+    parser.add_argument(
+        "--theme", default=None, choices=tuple(THEMES), help="Overrides the config."
+    )
     return parser.parse_args()
 
 
@@ -629,6 +707,7 @@ def main():
         covered=covered,
         accounts=accounts,
         summaries=summaries,
+        theme=args.theme or config["theme"],
     )
 
     if args.output:

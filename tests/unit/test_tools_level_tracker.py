@@ -37,6 +37,7 @@ import pandas as pd
 # =======================================================================
 from babilonia.accounting import CashFlow
 from babilonia.tools.level_tracker import (
+    THEMES,
     build_html,
     combine_panels,
     load_tracker_config,
@@ -135,6 +136,31 @@ class TestLevelTracker(unittest.TestCase):
         self.assertEqual(page.count("<svg"), 2)
         # A ends in March, B in April: only A is behind
         self.assertEqual(page.count("behind the others"), 1)
+
+    def test_html_dark(self):
+        table, covered = combine_panels(accounts=self.accounts)
+        summaries = [summarize_account(account=a) for a in self.accounts]
+        page = build_html(
+            title="T",
+            table=table,
+            covered=covered,
+            accounts=self.accounts,
+            summaries=summaries,
+            theme="dark",
+        )
+        bg = THEMES["dark"]["bg"]
+        self.assertIn(f"--bg: {bg}", page)  # page
+        self.assertGreaterEqual(page.lower().count(f"fill: {bg}"), 2)  # charts
+        self.assertNotIn(THEMES["light"]["bg"], page)
+
+    def test_config_rejects_unknown_theme(self):
+        file_config = self.folder / "tracker.json"
+        file_config.write_text(
+            '{"theme": "sepia", "accounts": [{"folder": "x", "type": "bb-cdbdi"}]}',
+            encoding="utf-8",
+        )
+        with self.assertRaises(ValueError):
+            load_tracker_config(file_config=file_config)
 
     def test_config_toml(self):
         text = (

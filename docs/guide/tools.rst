@@ -124,7 +124,8 @@ scale with its own levels, and a table of month-end balances.
     python -m babilonia.tools.level_tracker --config reserves.toml
 
 The page has no external resources, so it opens offline and can be kept
-as a monthly record. Totals stop at the latest month every account has a
+as a monthly record. Setting ``theme = "dark"`` in the config, or passing
+``--theme dark``, gives the page and its charts a dark palette. Totals stop at the latest month every account has a
 balance for, so an account that is behind holds the total back rather
 than silently dropping out of it. Goals and benchmarks add up across
 accounts, compared only with the balances of the accounts that have
