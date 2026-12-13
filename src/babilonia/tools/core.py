@@ -269,7 +269,7 @@ def get_file_pattern_statement_t0(data_type, folder, year=None):
     :type folder: str
     :param year: [optional] The specific year to filter files. Default value = ``None``
     :type year: int
-    :return: A formatted raw string representing the file search pattern
+    :return: The file search pattern, with the OS path separator
     :rtype: str
 
     .. note::
@@ -279,13 +279,27 @@ def get_file_pattern_statement_t0(data_type, folder, year=None):
     """
     if year is None:
         year = "*"
-    return rf"{folder}\{year}\EXTRATO_{get_bank(data_type).upper()}_{get_account(data_type).upper()}_*_T0.csv"
+    file_name = f"EXTRATO_{get_bank(data_type).upper()}_{get_account(data_type).upper()}_*_T0.csv"
+    return str(Path(folder) / str(year) / file_name)
 
 
 def get_file_pattern_cashflow_daily(data_type, folder, year=None):
+    """
+    Constructs a glob-style file path pattern for daily cash flow CSV files.
+
+    :param data_type: The string containing bank and account info separated by a hyphen
+    :type data_type: str
+    :param folder: The base directory path where files are located
+    :type folder: str
+    :param year: [optional] The specific year to filter files. Default value = ``None``
+    :type year: int
+    :return: The file search pattern, with the OS path separator
+    :rtype: str
+    """
     if year is None:
         year = "*"
-    return rf"{folder}\{year}\CAIXA_{get_bank(data_type).upper()}_{get_account(data_type).upper()}_*_DIARIO.csv"
+    file_name = f"CAIXA_{get_bank(data_type).upper()}_{get_account(data_type).upper()}_*_DIARIO.csv"
+    return str(Path(folder) / str(year) / file_name)
 
 
 def get_arguments():
