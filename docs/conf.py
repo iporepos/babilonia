@@ -47,9 +47,10 @@ sys.path.insert(0, os.path.abspath("../src"))  # <-- [CHECK THIS] src layout
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "babilonia"
-copyright = "2025, Iporã Possantti"
+copyright = "2025-2026, Iporã Possantti"
 author = "Iporã Possantti"
-release = "0.0.1"
+# version comes from git tags (setuptools-scm); CI checkout has no tags
+release = ""
 
 
 # GENERAL CONFIGS
@@ -139,6 +140,7 @@ External (requires installation):
   
 """
 html_theme = "pydata_sphinx_theme"  # <-- [CHECK THIS] it might be not installed. use built-in 'classic' in case
+html_title = f"{project} documentation"
 html_static_path = ["_static"]
 
 # set as light mode the default (recommended)
