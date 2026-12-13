@@ -288,6 +288,52 @@ class TestCashFlowBalanceLevels(unittest.TestCase):
     def test_load_levels_missing_file(self):
         self.assertIsNone(CashFlow.load_levels(folder=self.folder))
 
+    def test_load_levels_toml_file(self):
+        # same rules as self.rules, with comments TOML allows
+        text = (
+            'title = "Synthetic reserve"\n'
+            "\n"
+            "[[levels]]\n"
+            'name = "target"\n'
+            "value = 30000\n"
+            'kind = "reference"  # aim\n'
+            "\n"
+            "[[levels]]\n"
+            'name = "alert"\n'
+            "value = 27000\n"
+            'kind = "warning"\n'
+            "\n"
+            "# never below this\n"
+            "[[levels]]\n"
+            'name = "minimum"\n'
+            "value = 15000\n"
+            'kind = "critical"\n'
+        )
+        (self.folder / "levels.toml").write_text(text, encoding="utf-8")
+        rules = CashFlow.load_levels(folder=self.folder)
+        self.assertEqual(rules, self.rules)
+
+    def test_load_levels_toml_read_first(self):
+        other = {"title": "From JSON", "levels": self.rules["levels"]}
+        with open(self.folder / "levels.json", "w", encoding="utf-8") as f:
+            json.dump(other, f)
+        text = (
+            'title = "From TOML"\n[[levels]]\nname = "x"\nvalue = 1\nkind = "warning"\n'
+        )
+        (self.folder / "levels.toml").write_text(text, encoding="utf-8")
+        rules = CashFlow.load_levels(folder=self.folder)
+        self.assertEqual(rules["title"], "From TOML")
+
+    def test_load_plot_config_toml(self):
+        text = "dpi = 130  # lighter files\n" 'language = "pt-br"\n'
+        (self.folder / "cashflow.toml").write_text(text, encoding="utf-8")
+        config = CashFlow.load_plot_config(folder=self.folder)
+        self.assertEqual(config["dpi"], 130)
+        self.assertEqual(config["language"], "pt-br")
+        # keys left out keep their defaults, None included
+        self.assertIsNone(config["hist_bin_size"])
+        self.assertEqual(config["bar_width_pct"], 60)
+
     def test_load_levels_file(self):
         with open(self.folder / "levels.json", "w", encoding="utf-8") as f:
             json.dump(self.rules, f)

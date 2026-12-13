@@ -96,7 +96,7 @@ license-files = ["LICENSE"] # <-- [CHECK THIS] license file in your project root
 # SPECS
 # =======================================================================
 # Minimum required Python version
-requires-python = ">=3.10"  # <-- [CHECK THIS] Python 3.10 or higher
+requires-python = ">=3.11"  # <-- [CHECK THIS] Python 3.11 or higher (tomllib)
 
 # DEPENDENCIES
 # =======================================================================

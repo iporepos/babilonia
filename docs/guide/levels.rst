@@ -8,11 +8,11 @@ question is whether an account holds enough: an emergency reserve that
 should stay above a target, an investment that must never fall below
 a floor, a portfolio that should not shrink from its peak. Balance
 levels answer that. You describe the lines that matter in a small
-``levels.json`` file, and the account's month-end balance is checked
+levels file, and the account's month-end balance is checked
 against them, giving each month a status and a plot that shows when
 the balance was in trouble.
 
-The feature is off unless the account folder holds a ``levels.json``.
+The feature is off unless the account folder holds a levels file.
 Without it, :mod:`babilonia.tools.cashflow` runs exactly as described
 in :ref:`Command-line tools <tools>`.
 
@@ -20,10 +20,13 @@ in :ref:`Command-line tools <tools>`.
 The levels file
 ***********************************************************************
 
-``levels.json`` sits in the account folder, next to ``cashflow.json``.
-The two files have different jobs: ``cashflow.json`` only changes how
-plots look, while ``levels.json`` defines what the balance means. It
-holds one JSON object with a list of levels and an optional plot title:
+The levels file sits in the account folder, next to the ``cashflow``
+config. The two files have different jobs: the ``cashflow`` config only
+changes how plots look, while the levels file defines what the balance
+means. It can be written as ``levels.toml`` or ``levels.json``. TOML is
+the better choice, since it takes comments to record why each level is
+set where it is, and it is read first when both files exist. Either way
+it holds a list of levels and an optional plot title:
 
 .. list-table::
    :widths: auto
@@ -44,7 +47,7 @@ holds one JSON object with a list of levels and an optional plot title:
      - The levels, in any order and any number. A file without this key
        raises ``ValueError``.
 
-Each level is an object with these keys:
+Each level is a table in TOML, or an object in JSON, with these keys:
 
 .. list-table::
    :widths: auto
@@ -106,44 +109,108 @@ Examples
 A reserve that aims at 30K, warns below 27K and treats anything under
 15K as critical:
 
-.. code-block:: json
+.. tab-set::
+   :sync-group: format
 
-    {
-        "title": "Reserve",
-        "levels": [
-            {"name": "target", "value": 30000, "kind": "reference"},
-            {"name": "alert", "value": 27000, "kind": "warning"},
-            {"name": "minimum", "value": 15000, "kind": "critical"}
-        ]
-    }
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            title = "Reserve"
+
+            [[levels]]
+            name = "target"
+            value = 30000
+            kind = "reference"
+
+            [[levels]]
+            name = "alert"
+            value = 27000
+            kind = "warning"
+
+            [[levels]]
+            name = "minimum"
+            value = 15000       # three months of fixed costs
+            kind = "critical"
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
+            {
+                "title": "Reserve",
+                "levels": [
+                    {"name": "target", "value": 30000, "kind": "reference"},
+                    {"name": "alert", "value": 27000, "kind": "warning"},
+                    {"name": "minimum", "value": 15000, "kind": "critical"}
+                ]
+            }
 
 A single floor of 10K that grows 4.5% a year:
 
-.. code-block:: json
+.. tab-set::
+   :sync-group: format
 
-    {
-        "levels": [
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            [[levels]]
+            name = "floor"
+            value = 10000
+            kind = "critical"
+            growth_yearly = 0.045   # about the yearly inflation target
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
             {
-                "name": "floor",
-                "value": 10000,
-                "kind": "critical",
-                "growth_yearly": 0.045
+                "levels": [
+                    {
+                        "name": "floor",
+                        "value": 10000,
+                        "kind": "critical",
+                        "growth_yearly": 0.045
+                    }
+                ]
             }
-        ]
-    }
 
 A portfolio that must never shrink. There is no fixed value: any month
-below a previous high is critical, and adding ``"fraction": 0.95``
+below a previous high is critical, and setting ``fraction`` to ``0.95``
 would tolerate a 5% drawdown instead:
 
-.. code-block:: json
+.. tab-set::
+   :sync-group: format
 
-    {
-        "title": "Long-term portfolio",
-        "levels": [
-            {"name": "peak", "follow": "peak", "kind": "critical"}
-        ]
-    }
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            title = "Long-term portfolio"
+
+            [[levels]]
+            name = "peak"
+            follow = "peak"
+            kind = "critical"
+            # fraction = 0.95   # tolerate a 5% drawdown
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
+            {
+                "title": "Long-term portfolio",
+                "levels": [
+                    {"name": "peak", "follow": "peak", "kind": "critical"}
+                ]
+            }
 
 
 Observed balances
@@ -160,7 +227,7 @@ statements:
 
     bb/
     └── cdb/
-        ├── levels.json                 # turns the feature on
+        ├── levels.toml                 # turns the feature on
         ├── 2025/
         │   ├── EXTRATO_BB_CDB_2025-12_T1.csv
         │   └── SALDOS_BB_CDB_2025.csv
@@ -181,7 +248,7 @@ and months can be missing:
     2026-03-31;Saldo;48020.87;saldo do extrato
 
 Observed balances anchor the series and the T1 flows fill in the months
-between them. With a ``levels.json`` but no ``SALDOS`` files, the
+between them. With a levels file but no ``SALDOS`` files, the
 balance is built from the flows alone, starting at zero, and the tool
 says so in the terminal. The reverse also works: with ``SALDOS`` files
 and no statements at all, each month shows the latest observed balance

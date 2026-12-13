@@ -65,7 +65,7 @@ TABELA_IRRF_2025 = [
 MM_PER_INCH = 25.4
 
 # every tunable part of plot_cashflow_bars(), plus the tool's report
-# language, all overridable via cashflow.json (see CashFlow.load_plot_config)
+# language, all overridable via cashflow.toml/.json (see CashFlow.load_plot_config)
 # -- figsize in mm, converted to inches for matplotlib at plot time
 PLOT_CONFIG_DEFAULTS = {
     "figsize_mm": [150, 80],
@@ -87,7 +87,7 @@ PLOT_CONFIG_DEFAULTS = {
 # style of each level kind in CashFlow.plot_balance. Status colors are
 # reserved for state (never reused for a series) and always ship with a
 # text label, so the plot never relies on color alone.
-LEVELS_FILE = "levels.json"
+LEVELS_NAME = "levels"
 LEVEL_KINDS = ("reference", "warning", "critical")
 # plot_balance labels every month up to this many months (3 years), and
 # only each January (with its year) beyond it
@@ -383,21 +383,21 @@ class CashFlow(DataSet):
         :open:
 
         Check the running balance against the levels in an optional
-        ``levels.json`` placed in the account folder (see
+        ``levels.toml`` (or ``.json``) placed in the account folder (see
         :ref:`Balance levels <levels>`), and plot it.
 
         .. code-block:: python
 
             from babilonia.accounting import CashFlow
 
-            # account folder: holds the data and, optionally, levels.json
+            # account folder: holds the data and, optionally, levels.toml
             folder = "path/to/account"  # [change this]
 
             # load data
             cf = CashFlow()
             cf.load_data(file_data=f"{folder}/file.csv")  # [change this]
 
-            # load the level rules (None if there is no levels.json)
+            # load the level rules (None if there is no levels file)
             levels = CashFlow.load_levels(folder=folder)
 
             # monthly balance + one Level_<name> column per level + Status
@@ -901,44 +901,71 @@ class CashFlow(DataSet):
     @staticmethod
     def load_plot_config(folder):
         """
-        Load tool config overrides from ``cashflow.json`` in ``folder``.
+        Load tool config overrides from ``cashflow.toml`` (or
+        ``cashflow.json``) in ``folder``.
 
         Every key is optional, and so is the file itself: anything missing
-        falls back to :data:`PLOT_CONFIG_DEFAULTS`. Figure size, bar
+        falls back to :data:`PLOT_CONFIG_DEFAULTS`. TOML is read first
+        when both exist. Figure size, bar
         colors, bar width, background color, histogram panel size/bins/
         color and font sizes are the tunable surface for
         :meth:`plot_cashflow_bars`; ``language`` controls the printed
         table headers in ``cashflow.py`` (see its ``COLUMN_LABELS``) --
         currently ``"en"`` (default) or ``"pt-br"``.
 
-        .. code-block:: json
+        .. tab-set::
+            :sync-group: format
 
-            {
-                "figsize_mm": [150, 80],
-                "dpi": 300,
-                "color_inflows": "tab:blue",
-                "color_outflows": "tab:red",
-                "background_color": "#F7F7FB",
-                "language": "en",
-                "fontsize_title": 10,
-                "fontsize_annotation": 5,
-                "fontsize_ticks": 8,
-                "bar_width_pct": 60,
-                "hist_width_pct": 33,
-                "hist_bin_size": null,
-                "color_hist": null
-            }
+            .. tab-item:: TOML
+                :sync: toml
 
-        ``color_hist`` is ``null`` by default, meaning the histogram
-        panel keeps the main panel's inflow/outflow color split; set it
-        to a single color (e.g. ``"tab:gray"``) to use that for both
-        sides of the histogram instead. ``hist_bin_size`` is also
-        ``null`` by default, meaning the bin width is computed from the
-        data itself via :meth:`compute_optimal_bin_size` (Scott's rule)
-        rather than fixed; set it to a number to use a fixed
-        currency-wide bin instead.
+                .. code-block:: toml
 
-        :param folder: Bank/account folder where ``cashflow.json`` is
+                    figsize_mm = [150, 80]
+                    dpi = 300
+                    color_inflows = "tab:blue"
+                    color_outflows = "tab:red"
+                    background_color = "#F7F7FB"
+                    language = "en"            # or "pt-br"
+                    fontsize_title = 10
+                    fontsize_annotation = 5
+                    fontsize_ticks = 8
+                    bar_width_pct = 60
+                    hist_width_pct = 33
+                    # hist_bin_size = 10000    # omit for Scott's rule
+                    # color_hist = "tab:gray"  # omit to keep the colors split
+
+            .. tab-item:: JSON
+                :sync: json
+
+                .. code-block:: json
+
+                    {
+                        "figsize_mm": [150, 80],
+                        "dpi": 300,
+                        "color_inflows": "tab:blue",
+                        "color_outflows": "tab:red",
+                        "background_color": "#F7F7FB",
+                        "language": "en",
+                        "fontsize_title": 10,
+                        "fontsize_annotation": 5,
+                        "fontsize_ticks": 8,
+                        "bar_width_pct": 60,
+                        "hist_width_pct": 33,
+                        "hist_bin_size": null,
+                        "color_hist": null
+                    }
+
+        ``color_hist`` is unset by default (``null`` in JSON; left out in
+        TOML, which has no null), meaning the histogram panel keeps the
+        main panel's inflow/outflow color split; set it to a single color
+        (e.g. ``"tab:gray"``) to use that for both sides of the histogram
+        instead. ``hist_bin_size`` is also unset by default, meaning the
+        bin width is computed from the data itself via
+        :meth:`compute_optimal_bin_size` (Scott's rule) rather than fixed;
+        set it to a number to use a fixed currency-wide bin instead.
+
+        :param folder: Bank/account folder where the config file is
             expected (the same folder the plots are written to).
         :type folder: str or pathlib.Path
         :return: ``PLOT_CONFIG_DEFAULTS`` overridden by any keys present
@@ -947,10 +974,9 @@ class CashFlow(DataSet):
         """
         config = PLOT_CONFIG_DEFAULTS.copy()
 
-        file_config = Path(folder) / "cashflow.json"
-        if file_config.exists():
-            with open(file_config, "r", encoding="utf-8") as f:
-                config.update(json.load(f))
+        overrides, _ = load_config(folder=folder, name="cashflow")
+        if overrides is not None:
+            config.update(overrides)
 
         return config
 
@@ -1231,15 +1257,17 @@ class CashFlow(DataSet):
     @staticmethod
     def load_levels(folder):
         """
-        Load balance level rules from ``levels.json`` in ``folder``.
+        Load balance level rules from ``levels.toml`` (or ``levels.json``)
+        in ``folder``.
 
         A *level* is a horizontal line the account's running balance is
         checked against, month by month -- a target to aim at, a
         threshold that should not be crossed, a floor that must never be
-        broken. ``levels.json`` lists them. It sits in the account
-        folder, next to ``cashflow.json``, but the two files have
-        different jobs: ``cashflow.json`` only changes how plots *look*;
-        ``levels.json`` defines what the balance *means*.
+        broken. The levels file lists them. It sits in the account
+        folder, next to the ``cashflow`` config, but the two files have
+        different jobs: the ``cashflow`` config only changes how plots
+        *look*; the levels file defines what the balance *means*. TOML is
+        read first when both formats exist.
 
         The file is optional. Without it, :meth:`get_balance_panel`
         marks every month ``"ok"`` and :meth:`plot_balance` draws the
@@ -1257,16 +1285,14 @@ class CashFlow(DataSet):
         ``follow`` other than ``"peak"`` or a level with neither ``value``
         nor ``follow`` raises ``ValueError``.
 
-        :param folder: Account folder where ``levels.json`` is expected.
+        :param folder: Account folder where the levels file is expected.
         :type folder: str or pathlib.Path
         :return: The parsed rules, or ``None`` if the file is absent.
         :rtype: dict or None
         """
-        file_levels = Path(folder) / LEVELS_FILE
-        if not file_levels.exists():
+        rules, file_levels = load_config(folder=folder, name=LEVELS_NAME)
+        if rules is None:
             return None
-        with open(file_levels, "r", encoding="utf-8") as f:
-            rules = json.load(f)
         # a typo here would otherwise read as "no levels": every month ok
         if "levels" not in rules:
             raise ValueError(f"{file_levels} needs a 'levels' list")
@@ -1470,7 +1496,7 @@ class CashFlow(DataSet):
         with its value at the line's right end written inside the plot
         (December, on a padded year). Level names are not drawn; the
         values and colors carry them, and the names live in
-        ``levels.json``.
+        the levels file.
 
         Trouble is shown by period, not by point: every month in
         ``warning`` status gets a vertical amber band, every month in

@@ -139,7 +139,7 @@ Outputs
     {bank}/                             # Bank
     └── {account}/                      # Bank account
         ├── CATEGORIAS_{BANK}_{ACCOUNT}.json    # keyword dictionary (input)
-        ├── categorize.json                     # optional, see Plots below
+        ├── categorize.toml                     # optional (or .json), see Plots below
         ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_ENTRADAS.jpg
         ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_SAIDAS.jpg
         └── {year}/
@@ -170,8 +170,8 @@ several category plots.
 Figure size, bar colors/width, how many categories to rank per plot
 (``top_n``), categories to leave out entirely (``ignore_categories``),
 background color and font sizes are read from an optional
-``categorize.json`` in the account folder -- same pattern as
-``cashflow.py``'s ``cashflow.json``, reimplemented self-contained here
+``categorize.toml`` (or ``.json``) in the account folder -- same pattern
+as ``cashflow.py``'s ``cashflow`` config, reimplemented self-contained here
 (see the module docstring's "no dependency on babilonia.accounting"
 note above). See :func:`load_category_plot_config` for the full key
 list and a sample file; anything missing, or the file itself, falls
@@ -228,6 +228,7 @@ from matplotlib.ticker import FuncFormatter
 
 # Project-level imports
 # =======================================================================
+from babilonia.root import load_config
 from babilonia.tools.core import *
 
 # ... {develop}
@@ -256,9 +257,9 @@ SUMMARY_AGGREGATE_ROWS = {"ENTRADAS", "SAIDAS"}
 MM_PER_INCH = 25.4
 
 # Every tunable part of plot_category_ranking(), overridable via a
-# categorize.json sidecar in the account folder (see
+# categorize.toml/.json sidecar in the account folder (see
 # load_category_plot_config) -- same pattern as cashflow.py's
-# cashflow.json/PLOT_CONFIG_DEFAULTS, reimplemented self-contained here
+# cashflow config/PLOT_CONFIG_DEFAULTS, reimplemented self-contained here
 # rather than imported, per this module's no-accounting-dependency design.
 CATEGORY_PLOT_DEFAULTS = {
     "figsize_mm": [150, 100],  # 3:2 landscape
@@ -790,34 +791,60 @@ def format_compact(x, decimals=1):
 
 def load_category_plot_config(folder):
     """
-    Load plot style overrides from ``categorize.json`` in ``folder``.
+    Load plot style overrides from ``categorize.toml`` (or
+    ``categorize.json``) in ``folder``.
 
     Every key is optional, and so is the file itself: anything missing
-    falls back to :data:`CATEGORY_PLOT_DEFAULTS`.
+    falls back to :data:`CATEGORY_PLOT_DEFAULTS`. TOML is read first when
+    both exist.
 
-    .. code-block:: json
+    .. tab-set::
+        :sync-group: format
 
-        {
-            "figsize_mm": [150, 100],
-            "dpi": 300,
-            "color_inflows": "tab:blue",
-            "color_outflows": "tab:red",
-            "background_color": "#F7F7FB",
-            "fontsize_title": 10,
-            "fontsize_annotation": 5,
-            "fontsize_ticks": 8,
-            "bar_width_pct": 60,
-            "top_n": 15,
-            "ignore_categories": []
-        }
+        .. tab-item:: TOML
+            :sync: toml
+
+            .. code-block:: toml
+
+                figsize_mm = [150, 100]
+                dpi = 300
+                color_inflows = "tab:blue"
+                color_outflows = "tab:red"
+                background_color = "#F7F7FB"
+                fontsize_title = 10
+                fontsize_annotation = 5
+                fontsize_ticks = 8
+                bar_width_pct = 60
+                top_n = 15               # 0 ranks every category
+                ignore_categories = []   # e.g. ["outros"]
+
+        .. tab-item:: JSON
+            :sync: json
+
+            .. code-block:: json
+
+                {
+                    "figsize_mm": [150, 100],
+                    "dpi": 300,
+                    "color_inflows": "tab:blue",
+                    "color_outflows": "tab:red",
+                    "background_color": "#F7F7FB",
+                    "fontsize_title": 10,
+                    "fontsize_annotation": 5,
+                    "fontsize_ticks": 8,
+                    "bar_width_pct": 60,
+                    "top_n": 15,
+                    "ignore_categories": []
+                }
 
     ``top_n`` caps how many categories each plot ranks (Entradas and
     Saidas are ranked separately -- see :func:`plot_category_ranking`);
-    ``null`` shows every category instead. ``ignore_categories`` names
-    categories (case-insensitive) to leave out of the ranking entirely,
-    e.g. ``["outros"]`` to drop the fallback bucket.
+    ``0`` (or ``null`` in JSON) shows every category instead.
+    ``ignore_categories`` names categories (case-insensitive) to leave out
+    of the ranking entirely, e.g. ``["outros"]`` to drop the fallback
+    bucket.
 
-    :param folder: Account folder where ``categorize.json`` is expected
+    :param folder: Account folder where the config file is expected
         (the same folder the dictionary and reports live in).
     :type folder: str or pathlib.Path
     :return: ``CATEGORY_PLOT_DEFAULTS`` overridden by any keys present in
@@ -826,10 +853,9 @@ def load_category_plot_config(folder):
     """
     config = CATEGORY_PLOT_DEFAULTS.copy()
 
-    file_config = Path(folder) / "categorize.json"
-    if file_config.exists():
-        with open(file_config, "r", encoding="utf-8") as f:
-            config.update(json.load(f))
+    overrides, _ = load_config(folder=folder, name="categorize")
+    if overrides is not None:
+        config.update(overrides)
 
     return config
 

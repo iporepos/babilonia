@@ -108,7 +108,7 @@ The input data is expected to follow a simple hierarchical layout:
 
     bb/                                 # Bank
     └── cc/                             # Bank account
-        ├── cashflow.json                  # optional, see Plots below
+        ├── cashflow.toml                  # optional (or .json), see Config File
         ├── 2022/
         │   ├── EXTRATO_BB_CC_2022-01_T1.csv
         │   └── EXTRATO_BB_CC_2022-02_T1.csv
@@ -193,7 +193,7 @@ Data Levels
   across several years) and only a January tick per year, labeled
   with that year's number -- no per-month letters. Its histogram bin
   size always comes from Scott's rule on its own (larger) series,
-  regardless of any fixed ``hist_bin_size`` set in ``cashflow.json``
+  regardless of any fixed ``hist_bin_size`` set in the config file
   for the per-year plots -- the LT series is a different sample and
   keeps its own bin width. A daily plot is not produced for now -- it added
   little over the monthly one -- though the underlying
@@ -205,27 +205,54 @@ Config File
 -----------
 
 Plot style and the report language are both read from an optional
-``cashflow.json`` sitting in the bank/account folder (next to the
-plots). Every key is optional, and so is the file itself: anything
-missing falls back to :data:`babilonia.accounting.PLOT_CONFIG_DEFAULTS`.
+``cashflow.toml`` (or ``cashflow.json``) sitting in the bank/account
+folder (next to the plots). TOML is read first when both exist, and is
+the better choice since it takes comments. Every key is optional, and so
+is the file itself: anything missing falls back to
+:data:`babilonia.accounting.PLOT_CONFIG_DEFAULTS`.
 
-.. code-block:: json
+.. tab-set::
+    :sync-group: format
 
-    {
-        "figsize_mm": [150, 80],
-        "dpi": 300,
-        "color_inflows": "tab:blue",
-        "color_outflows": "tab:red",
-        "background_color": "#F7F7FB",
-        "language": "en",
-        "fontsize_title": 10,
-        "fontsize_annotation": 5,
-        "fontsize_ticks": 8,
-        "bar_width_pct": 60,
-        "hist_width_pct": 33,
-        "hist_bin_size": null,
-        "color_hist": null
-    }
+    .. tab-item:: TOML
+        :sync: toml
+
+        .. code-block:: toml
+
+            figsize_mm = [150, 80]
+            dpi = 300
+            color_inflows = "tab:blue"
+            color_outflows = "tab:red"
+            background_color = "#F7F7FB"
+            language = "en"            # or "pt-br"
+            fontsize_title = 10
+            fontsize_annotation = 5
+            fontsize_ticks = 8
+            bar_width_pct = 60
+            hist_width_pct = 33
+            # hist_bin_size = 10000    # omit for Scott's rule
+            # color_hist = "tab:gray"  # omit to keep the colors split
+
+    .. tab-item:: JSON
+        :sync: json
+
+        .. code-block:: json
+
+            {
+                "figsize_mm": [150, 80],
+                "dpi": 300,
+                "color_inflows": "tab:blue",
+                "color_outflows": "tab:red",
+                "background_color": "#F7F7FB",
+                "language": "en",
+                "fontsize_title": 10,
+                "fontsize_annotation": 5,
+                "fontsize_ticks": 8,
+                "bar_width_pct": 60,
+                "hist_width_pct": 33,
+                "hist_bin_size": null,
+                "color_hist": null
+            }
 
 ``language`` controls the printed table headers (terminal + ``.txt``
 report: ``Ano`` -> ``Year``, ``Entradas`` -> ``Inflows``, etc. -- see
@@ -239,12 +266,13 @@ may be added later. Every other key tunes :meth:`plot_cashflow_bars()
 Balance vs Levels
 -----------------
 
-Optional, and off unless the account folder holds a ``levels.json``.
+Optional, and off unless the account folder holds a ``levels.toml``
+(or ``levels.json``).
 With it, the script also tracks the account's month-end balance against
 the levels in that file, anchored by observed balances from per-year
 ``SALDOS_{BANK}_{ACCOUNT}_{YEAR}.csv`` files in the year subfolders, and
 writes ``CAIXA_{BANK}_{ACCOUNT}_SALDO.csv``/``.jpg`` plus a one-year
-zoom to the account folder. Without ``levels.json`` the run is exactly
+zoom to the account folder. Without a levels file the run is exactly
 as described above and ``SALDOS`` files are ignored. The file schema,
 the ``SALDOS`` layout and the outputs are described in
 :ref:`Balance levels <levels>`.
@@ -400,7 +428,7 @@ def run_balance_levels(
     name_base = f"CAIXA_{bank}_{account}"
 
     print()
-    print(" Balance vs levels (levels.json found)")
+    print(" Balance vs levels (levels file found)")
     print("-" * char_w)
 
     df_saldos, ls_files = load_saldos(folder=folder, data_type=data_type)
@@ -579,7 +607,7 @@ def main():
     years_available = sorted(df_all["__Ano"].unique())
     years_to_process = [str(year_arg)] if year_arg is not None else years_available
 
-    # Tool config, optionally overridden by a cashflow.json sitting next to
+    # Tool config, optionally overridden by a cashflow.toml/.json next to
     # the plots (figure size, bar colors, background color, font sizes,
     # report language); falls back to PLOT_CONFIG_DEFAULTS if the file is
     # absent.
@@ -628,7 +656,7 @@ def main():
     total_processed += 1
     print(f"  Output : {file_plot}")
 
-    # Balance vs levels -- only when the account folder has a levels.json.
+    # Balance vs levels -- only when the account folder has a levels file.
     # Full history (a balance is cumulative; --year only picks the zoom),
     # anchored on the per-year SALDOS files when there are any.
     # ------------------------------------------------------------------

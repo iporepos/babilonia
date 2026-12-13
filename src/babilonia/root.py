@@ -20,6 +20,7 @@ inherit these primitives rather than Python builtins directly.
 # =======================================================================
 import glob, re
 import os, copy, shutil, datetime, pprint
+import json, tomllib
 from pathlib import Path
 
 # ... {develop}
@@ -39,6 +40,31 @@ import matplotlib.pyplot as plt
 
 # FUNCTIONS
 # ***********************************************************************
+
+
+def load_config(folder, name):
+    """
+    Load the config file ``name`` from ``folder``, written in TOML or JSON.
+
+    ``<name>.toml`` is read when present, ``<name>.json`` otherwise.
+
+    :param folder: Folder where the config file is expected.
+    :type folder: str or pathlib.Path
+    :param name: File name without extension, e.g. ``"levels"``.
+    :type name: str
+    :return: The parsed content and the file it came from, or
+        ``(None, None)`` when neither file exists.
+    :rtype: tuple
+    """
+    file_toml = Path(folder) / f"{name}.toml"
+    if file_toml.exists():
+        with open(file_toml, "rb") as f:
+            return tomllib.load(f), file_toml
+    file_json = Path(folder) / f"{name}.json"
+    if file_json.exists():
+        with open(file_json, "r", encoding="utf-8") as f:
+            return json.load(f), file_json
+    return None, None
 
 
 # CLASSES
