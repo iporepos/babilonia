@@ -5,9 +5,9 @@ It includes instructions for setting up the development environment, cloning the
 repository, installing the project in development mode, running tests, 
 and building the documentation.
 
- To ensure that new features and changes adhere to project standards, 
- maintain quality, and keep the documentation up to date, 
- contributors are required to follow:
+To ensure that new features and changes adhere to project standards, 
+maintain quality, and keep the documentation up to date, 
+contributors are required to follow:
 
 * Style-consistent formatting;
 * Documentation-oriented practices;
@@ -17,7 +17,7 @@ and building the documentation.
 ## Minimal Workflow
 
 This is a quick guide for a development protocol. 
-Hence, some important but obvious steps are ommited. 
+Hence, some important but obvious steps are omitted. 
 See more details in the sections below.
 
 ### Setup
@@ -62,13 +62,13 @@ python -m dev.docs --open
 python -m dev.tests
 ```
 
-12. If previous step passed, stage and commit;
+11. If previous step passed, stage and commit;
 
 ```bash
 git add .
 git commit -m "Message"
 ```
-15. If appropriate, tag and publish.
+12. If appropriate, tag and publish.
 
 ```bash
 git tag -a vX.Y.Z -m "Release X.Y.Z (message)"
@@ -88,8 +88,7 @@ Of course, Git must be set as the version control system
 Alternatively, clone via terminal:
 
 ```bash
-# [CHANGE THIS] set username, repository and (optional) branch
-git clone https://github.com/{username}/{repository}.git
+git clone https://github.com/iporepos/babilonia.git
 ``` 
 
 ## Installing as a developer
@@ -106,7 +105,6 @@ Of course, you need Python installed in your system
 Move to the repo root folder:
 
 ```bash
-# [CHANGE THIS] set your own actual local path 
 cd ./path/to/babilonia
 ```
 
@@ -133,7 +131,7 @@ dependencies in editable mode `-e` (including `dev` and `docs` dependencies with
 ```bash
 python -m pip install -e .[dev,docs]
 ```
-This will install all dependecies needed both for
+This will install all dependencies needed both for
 developing and documentation.
 
 ---
@@ -146,7 +144,7 @@ is hosted in ``github``.
 
 ### Versioning cycle
 
-Before and after a development session, a health practice is to run:
+Before and after a development session, a healthy practice is to run:
 
 ```bash
 git status
@@ -166,7 +164,7 @@ Repeat the cycle until if feels ready to publish to the remote host.
 
 ### Publishing
 
-Before publishing, a health practice is to check the tags available:
+Before publishing, a healthy practice is to check the tags available:
 
 ```bash
 git tag
@@ -276,12 +274,12 @@ Output:
 
 ```
 dist/
-  yourpkg-0.1.0.tar.gz
-  yourpkg-0.1.0-py3-none-any.whl
+  babilonia-X.Y.Z.tar.gz
+  babilonia-X.Y.Z-py3-none-any.whl
 ```
 > these are the packages in the repo. This folder is ignored by git.
 
-4. Validade build
+4. Validate build
 ```bash
 twine check dist/*
 ```
@@ -295,7 +293,7 @@ Use the token from TestPyPI
 6. Check test package under a clear environment
 
 ```bash
-python -m pip install --index-url https://test.pypi.org/simple --extra-index-url https://pypi.org/simple <yourpkg>==Z.Y.X
+python -m pip install --index-url https://test.pypi.org/simple --extra-index-url https://pypi.org/simple babilonia==X.Y.Z
 ```
 
 7. Publish on PyPI:
@@ -305,12 +303,12 @@ twine upload dist/*
 
 8. Check package installation in a clear environment
 ```bash
-python -m pip install <yourpkg>
+python -m pip install babilonia
 ```
 
-### Continous distribution
+### Continuous distribution
 
-An automated system is set for continous distribution via GitHub Actions.
+An automated system is set for continuous distribution via GitHub Actions.
 The workflow file lives in ``.github/workflows/dist.yaml`` and 
 is only triggered by a new tag being pushed.
 
@@ -409,19 +407,17 @@ For benchmarks (run this locally)
 ```bash
 python -m dev.tests --which "bcmk"
 ```
-For all tests:
-For benchmarks (run this locally)
+For all tests (run this locally):
 ```bash
 python -m dev.tests --all
 ```
 
 ```{seealso}
-See more in [unittest library](https://docs.python.org/3/library/doctest.html) for details on unit tests.
+See more in [unittest library](https://docs.python.org/3/library/unittest.html) for details on unit tests.
 ```
 
 ```{note}
 Example tests can be included in unit tests with their own testing script.
-A template for this is provided in ``/tests/test_doctest.py``.
 ```
 
 ### Benchmark tests
@@ -439,7 +435,7 @@ Once enabled, just run the unit tests as usual.
 Enabling benchmarks on Unix:
 
 ```bash
-RUN_BENCHMARKS=1
+export RUN_BENCHMARKS=1
 ```
 
 Enabling benchmarks on Windows:
@@ -455,7 +451,7 @@ Large benchmark tests are exceptionally large tests. The same logic applies:
 Enabling large benchmark tests on Unix:
 
 ```bash
-RUN_BENCHMARKS_XXL=1
+export RUN_BENCHMARKS_XXL=1
 ```
 
 Enabling large benchmark tests on Windows:
