@@ -466,7 +466,7 @@
 <span class="n">MM_PER_INCH</span> <span class="o">=</span> <span class="mf">25.4</span>
 
 <span class="c1"># every tunable part of plot_cashflow_bars(), plus the tool's report</span>
-<span class="c1"># language, all overridable via cashflow.json (see CashFlow.load_plot_config)</span>
+<span class="c1"># language, all overridable via cashflow.toml/.json (see CashFlow.load_plot_config)</span>
 <span class="c1"># -- figsize in mm, converted to inches for matplotlib at plot time</span>
 <span class="n">PLOT_CONFIG_DEFAULTS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"figsize_mm"</span><span class="p">:</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">80</span><span class="p">],</span>
@@ -488,8 +488,9 @@
 <span class="c1"># style of each level kind in CashFlow.plot_balance. Status colors are</span>
 <span class="c1"># reserved for state (never reused for a series) and always ship with a</span>
 <span class="c1"># text label, so the plot never relies on color alone.</span>
-<span class="n">LEVELS_FILE</span> <span class="o">=</span> <span class="s2">"levels.json"</span>
+<span class="n">LEVELS_NAME</span> <span class="o">=</span> <span class="s2">"levels"</span>
 <span class="n">LEVEL_KINDS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"reference"</span><span class="p">,</span> <span class="s2">"warning"</span><span class="p">,</span> <span class="s2">"critical"</span><span class="p">)</span>
+<span class="n">LEVEL_FOLLOWS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"peak"</span><span class="p">,</span> <span class="s2">"contributions"</span><span class="p">)</span>
 <span class="c1"># plot_balance labels every month up to this many months (3 years), and</span>
 <span class="c1"># only each January (with its year) beyond it</span>
 <span class="n">BALANCE_YEAR_TICKS_AFTER</span> <span class="o">=</span> <span class="mi">36</span>
@@ -810,21 +811,21 @@
 <span class="sd">        :open:</span>
 
 <span class="sd">        Check the running balance against the levels in an optional</span>
-<span class="sd">        ``levels.json`` placed in the account folder (see</span>
+<span class="sd">        ``levels.toml`` (or ``.json``) placed in the account folder (see</span>
 <span class="sd">        :ref:`Balance levels &lt;levels&gt;`), and plot it.</span>
 
 <span class="sd">        .. code-block:: python</span>
 
 <span class="sd">            from babilonia.accounting import CashFlow</span>
 
-<span class="sd">            # account folder: holds the data and, optionally, levels.json</span>
+<span class="sd">            # account folder: holds the data and, optionally, levels.toml</span>
 <span class="sd">            folder = "path/to/account"  # [change this]</span>
 
 <span class="sd">            # load data</span>
 <span class="sd">            cf = CashFlow()</span>
 <span class="sd">            cf.load_data(file_data=f"{folder}/file.csv")  # [change this]</span>
 
-<span class="sd">            # load the level rules (None if there is no levels.json)</span>
+<span class="sd">            # load the level rules (None if there is no levels file)</span>
 <span class="sd">            levels = CashFlow.load_levels(folder=folder)</span>
 
 <span class="sd">            # monthly balance + one Level_&lt;name&gt; column per level + Status</span>
@@ -1369,44 +1370,71 @@
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">load_plot_config</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Load tool config overrides from ``cashflow.json`` in ``folder``.</span>
+<span class="sd">        Load tool config overrides from ``cashflow.toml`` (or</span>
+<span class="sd">        ``cashflow.json``) in ``folder``.</span>
 
 <span class="sd">        Every key is optional, and so is the file itself: anything missing</span>
-<span class="sd">        falls back to :data:`PLOT_CONFIG_DEFAULTS`. Figure size, bar</span>
+<span class="sd">        falls back to :data:`PLOT_CONFIG_DEFAULTS`. TOML is read first</span>
+<span class="sd">        when both exist. Figure size, bar</span>
 <span class="sd">        colors, bar width, background color, histogram panel size/bins/</span>
 <span class="sd">        color and font sizes are the tunable surface for</span>
 <span class="sd">        :meth:`plot_cashflow_bars`; ``language`` controls the printed</span>
 <span class="sd">        table headers in ``cashflow.py`` (see its ``COLUMN_LABELS``) --</span>
 <span class="sd">        currently ``"en"`` (default) or ``"pt-br"``.</span>
 
-<span class="sd">        .. code-block:: json</span>
+<span class="sd">        .. tab-set::</span>
+<span class="sd">            :sync-group: format</span>
 
-<span class="sd">            {</span>
-<span class="sd">                "figsize_mm": [150, 80],</span>
-<span class="sd">                "dpi": 300,</span>
-<span class="sd">                "color_inflows": "tab:blue",</span>
-<span class="sd">                "color_outflows": "tab:red",</span>
-<span class="sd">                "background_color": "#F7F7FB",</span>
-<span class="sd">                "language": "en",</span>
-<span class="sd">                "fontsize_title": 10,</span>
-<span class="sd">                "fontsize_annotation": 5,</span>
-<span class="sd">                "fontsize_ticks": 8,</span>
-<span class="sd">                "bar_width_pct": 60,</span>
-<span class="sd">                "hist_width_pct": 33,</span>
-<span class="sd">                "hist_bin_size": null,</span>
-<span class="sd">                "color_hist": null</span>
-<span class="sd">            }</span>
+<span class="sd">            .. tab-item:: TOML</span>
+<span class="sd">                :sync: toml</span>
 
-<span class="sd">        ``color_hist`` is ``null`` by default, meaning the histogram</span>
-<span class="sd">        panel keeps the main panel's inflow/outflow color split; set it</span>
-<span class="sd">        to a single color (e.g. ``"tab:gray"``) to use that for both</span>
-<span class="sd">        sides of the histogram instead. ``hist_bin_size`` is also</span>
-<span class="sd">        ``null`` by default, meaning the bin width is computed from the</span>
-<span class="sd">        data itself via :meth:`compute_optimal_bin_size` (Scott's rule)</span>
-<span class="sd">        rather than fixed; set it to a number to use a fixed</span>
-<span class="sd">        currency-wide bin instead.</span>
+<span class="sd">                .. code-block:: toml</span>
 
-<span class="sd">        :param folder: Bank/account folder where ``cashflow.json`` is</span>
+<span class="sd">                    figsize_mm = [150, 80]</span>
+<span class="sd">                    dpi = 300</span>
+<span class="sd">                    color_inflows = "tab:blue"</span>
+<span class="sd">                    color_outflows = "tab:red"</span>
+<span class="sd">                    background_color = "#F7F7FB"</span>
+<span class="sd">                    language = "en"            # or "pt-br"</span>
+<span class="sd">                    fontsize_title = 10</span>
+<span class="sd">                    fontsize_annotation = 5</span>
+<span class="sd">                    fontsize_ticks = 8</span>
+<span class="sd">                    bar_width_pct = 60</span>
+<span class="sd">                    hist_width_pct = 33</span>
+<span class="sd">                    # hist_bin_size = 10000    # omit for Scott's rule</span>
+<span class="sd">                    # color_hist = "tab:gray"  # omit to keep the colors split</span>
+
+<span class="sd">            .. tab-item:: JSON</span>
+<span class="sd">                :sync: json</span>
+
+<span class="sd">                .. code-block:: json</span>
+
+<span class="sd">                    {</span>
+<span class="sd">                        "figsize_mm": [150, 80],</span>
+<span class="sd">                        "dpi": 300,</span>
+<span class="sd">                        "color_inflows": "tab:blue",</span>
+<span class="sd">                        "color_outflows": "tab:red",</span>
+<span class="sd">                        "background_color": "#F7F7FB",</span>
+<span class="sd">                        "language": "en",</span>
+<span class="sd">                        "fontsize_title": 10,</span>
+<span class="sd">                        "fontsize_annotation": 5,</span>
+<span class="sd">                        "fontsize_ticks": 8,</span>
+<span class="sd">                        "bar_width_pct": 60,</span>
+<span class="sd">                        "hist_width_pct": 33,</span>
+<span class="sd">                        "hist_bin_size": null,</span>
+<span class="sd">                        "color_hist": null</span>
+<span class="sd">                    }</span>
+
+<span class="sd">        ``color_hist`` is unset by default (``null`` in JSON; left out in</span>
+<span class="sd">        TOML, which has no null), meaning the histogram panel keeps the</span>
+<span class="sd">        main panel's inflow/outflow color split; set it to a single color</span>
+<span class="sd">        (e.g. ``"tab:gray"``) to use that for both sides of the histogram</span>
+<span class="sd">        instead. ``hist_bin_size`` is also unset by default, meaning the</span>
+<span class="sd">        bin width is computed from the data itself via</span>
+<span class="sd">        :meth:`compute_optimal_bin_size` (Scott's rule) rather than fixed;</span>
+<span class="sd">        set it to a number to use a fixed currency-wide bin instead.</span>
+
+<span class="sd">        :param folder: Bank/account folder where the config file is</span>
 <span class="sd">            expected (the same folder the plots are written to).</span>
 <span class="sd">        :type folder: str or pathlib.Path</span>
 <span class="sd">        :return: ``PLOT_CONFIG_DEFAULTS`` overridden by any keys present</span>
@@ -1415,10 +1443,9 @@
 <span class="sd">        """</span>
         <span class="n">config</span> <span class="o">=</span> <span class="n">PLOT_CONFIG_DEFAULTS</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-        <span class="n">file_config</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"cashflow.json"</span>
-        <span class="k">if</span> <span class="n">file_config</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_config</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-                <span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+        <span class="n">overrides</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">load_config</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="n">folder</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"cashflow"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">overrides</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">overrides</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">config</span></div>
 
@@ -1708,15 +1735,17 @@
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">load_levels</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Load balance level rules from ``levels.json`` in ``folder``.</span>
+<span class="sd">        Load balance level rules from ``levels.toml`` (or ``levels.json``)</span>
+<span class="sd">        in ``folder``.</span>
 
 <span class="sd">        A *level* is a horizontal line the account's running balance is</span>
 <span class="sd">        checked against, month by month -- a target to aim at, a</span>
 <span class="sd">        threshold that should not be crossed, a floor that must never be</span>
-<span class="sd">        broken. ``levels.json`` lists them. It sits in the account</span>
-<span class="sd">        folder, next to ``cashflow.json``, but the two files have</span>
-<span class="sd">        different jobs: ``cashflow.json`` only changes how plots *look*;</span>
-<span class="sd">        ``levels.json`` defines what the balance *means*.</span>
+<span class="sd">        broken. The levels file lists them. It sits in the account</span>
+<span class="sd">        folder, next to the ``cashflow`` config, but the two files have</span>
+<span class="sd">        different jobs: the ``cashflow`` config only changes how plots</span>
+<span class="sd">        *look*; the levels file defines what the balance *means*. TOML is</span>
+<span class="sd">        read first when both formats exist.</span>
 
 <span class="sd">        The file is optional. Without it, :meth:`get_balance_panel`</span>
 <span class="sd">        marks every month ``"ok"`` and :meth:`plot_balance` draws the</span>
@@ -1725,25 +1754,26 @@
 <span class="sd">        The file holds a ``levels`` list (required) and an optional</span>
 <span class="sd">        ``title``. Each level has a unique ``name``, a ``kind``</span>
 <span class="sd">        (``reference``, ``warning`` or ``critical``) and either a fixed</span>
-<span class="sd">        ``value``, optionally with ``growth_yearly``, or ``follow: "peak"``</span>
-<span class="sd">        with an optional ``fraction``. The full schema, what each kind does</span>
-<span class="sd">        and worked examples are in :ref:`Balance levels &lt;levels&gt;`.</span>
+<span class="sd">        ``value``, optionally with ``growth_yearly``, ``follow: "peak"``</span>
+<span class="sd">        with an optional ``fraction``, or ``follow: "contributions"`` with</span>
+<span class="sd">        the ``categories`` to accumulate and optional ``rates``. The full</span>
+<span class="sd">        schema, what each kind does and worked examples are in</span>
+<span class="sd">        :ref:`Balance levels &lt;levels&gt;`.</span>
 
 <span class="sd">        The file is validated on load: a missing ``levels`` key, a level</span>
-<span class="sd">        without a ``name`` or with a repeated one, an unknown ``kind``, a</span>
-<span class="sd">        ``follow`` other than ``"peak"`` or a level with neither ``value``</span>
-<span class="sd">        nor ``follow`` raises ``ValueError``.</span>
+<span class="sd">        without a ``name`` or with a repeated one, an unknown ``kind`` or</span>
+<span class="sd">        ``follow``, a level with neither ``value`` nor ``follow``, a</span>
+<span class="sd">        contributions level without ``categories`` or a rate without</span>
+<span class="sd">        ``from`` and ``rate`` raises ``ValueError``.</span>
 
-<span class="sd">        :param folder: Account folder where ``levels.json`` is expected.</span>
+<span class="sd">        :param folder: Account folder where the levels file is expected.</span>
 <span class="sd">        :type folder: str or pathlib.Path</span>
 <span class="sd">        :return: The parsed rules, or ``None`` if the file is absent.</span>
 <span class="sd">        :rtype: dict or None</span>
 <span class="sd">        """</span>
-        <span class="n">file_levels</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="n">LEVELS_FILE</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">file_levels</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">rules</span><span class="p">,</span> <span class="n">file_levels</span> <span class="o">=</span> <span class="n">load_config</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="n">folder</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">LEVELS_NAME</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rules</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_levels</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">rules</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
         <span class="c1"># a typo here would otherwise read as "no levels": every month ok</span>
         <span class="k">if</span> <span class="s2">"levels"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">file_levels</span><span class="si">}</span><span class="s2"> needs a 'levels' list"</span><span class="p">)</span>
@@ -1757,12 +1787,23 @@
             <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">LEVEL_KINDS</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: kind must be one of </span><span class="si">{</span><span class="n">LEVEL_KINDS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"follow"</span><span class="p">,</span> <span class="s2">"peak"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"peak"</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: 'follow' can only be 'peak'"</span><span class="p">)</span>
-            <span class="k">if</span> <span class="s2">"value"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">level</span> <span class="ow">and</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"follow"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"peak"</span><span class="p">:</span>
+            <span class="n">follow</span> <span class="o">=</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"follow"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">follow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">follow</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">LEVEL_FOLLOWS</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: needs a 'value' (or 'follow': 'peak')"</span>
+                    <span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: 'follow' must be one of </span><span class="si">{</span><span class="n">LEVEL_FOLLOWS</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"value"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">level</span> <span class="ow">and</span> <span class="n">follow</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: needs a 'value' (or a 'follow')"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">follow</span> <span class="o">==</span> <span class="s2">"contributions"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"categories"</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: 'contributions' needs a 'categories' list"</span>
+                    <span class="p">)</span>
+                <span class="k">for</span> <span class="n">rate</span> <span class="ow">in</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rates"</span><span class="p">,</span> <span class="p">[]):</span>
+                    <span class="k">if</span> <span class="s2">"from"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">rate</span> <span class="ow">or</span> <span class="s2">"rate"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">rate</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">"level </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: every rate needs 'from' and 'rate'"</span>
+                        <span class="p">)</span>
         <span class="k">return</span> <span class="n">rules</span></div>
 
 
@@ -1815,8 +1856,9 @@
 <span class="sd">            ``NaN``, empty ``Saldo_Fonte`` and ``Status``. Fixed levels</span>
 <span class="sd">            still have a value there (a target holds for the months</span>
 <span class="sd">            ahead); a peak-following level is empty before the data and</span>
-<span class="sd">            holds its last value after it. With ``saldos``, "data" also</span>
-<span class="sd">            includes every observation date.</span>
+<span class="sd">            holds its last value after it; a contributions level is empty</span>
+<span class="sd">            before the data and keeps compounding after it. With</span>
+<span class="sd">            ``saldos``, "data" also includes every observation date.</span>
 <span class="sd">        :rtype: pandas.DataFrame</span>
 <span class="sd">        """</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">enrich_time_index</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
@@ -1882,6 +1924,10 @@
                 <span class="c1"># undefined before the data; holds its last value after it</span>
                 <span class="n">peak</span> <span class="o">=</span> <span class="n">panel</span><span class="p">[</span><span class="s2">"Saldo"</span><span class="p">]</span><span class="o">.</span><span class="n">cummax</span><span class="p">()</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="n">opening</span><span class="p">)</span><span class="o">.</span><span class="n">ffill</span><span class="p">()</span>
                 <span class="n">panel</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">peak</span> <span class="o">*</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fraction"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"follow"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"contributions"</span><span class="p">:</span>
+                <span class="n">panel</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">_contribution_benchmark</span><span class="p">(</span>
+                    <span class="n">df</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">opening</span><span class="o">=</span><span class="n">opening</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">first</span><span class="p">,</span> <span class="n">months</span><span class="o">=</span><span class="n">full</span>
+                <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">growth</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"growth_yearly"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="o">**</span> <span class="p">(</span><span class="n">n_months</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
                 <span class="n">panel</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">level</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]</span> <span class="o">*</span> <span class="n">growth</span>
@@ -1929,6 +1975,54 @@
         <span class="k">return</span> <span class="n">values</span>
 
     <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_contribution_benchmark</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">opening</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">months</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Month-end values of a benchmark fed by the account's contributions.</span>
+
+<span class="sd">        Starts at ``opening`` on the first day of ``start``, adds the flows</span>
+<span class="sd">        whose ``Categoria`` is in ``level["categories"]`` (case-insensitive)</span>
+<span class="sd">        on their dates, and compounds daily over calendar days at the</span>
+<span class="sd">        yearly rate in force: the latest ``rates`` entry at or before the</span>
+<span class="sd">        day (the first entry also covers earlier days), or a constant</span>
+<span class="sd">        ``growth_yearly`` without ``rates``. Months before ``start`` are</span>
+<span class="sd">        ``NaN``.</span>
+<span class="sd">        """</span>
+        <span class="c1"># contributions by day</span>
+        <span class="n">cats</span> <span class="o">=</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">level</span><span class="p">[</span><span class="s2">"categories"</span><span class="p">]}</span>
+        <span class="k">if</span> <span class="n">df</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="s2">"Categoria"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">contrib</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">mask</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Categoria"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cats</span><span class="p">)</span>
+            <span class="n">contrib</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Data"</span><span class="p">]</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">normalize</span><span class="p">())[</span><span class="s2">"Valor"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+        <span class="c1"># yearly rate in force on each day</span>
+        <span class="n">days</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span> <span class="n">months</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">end_time</span><span class="o">.</span><span class="n">normalize</span><span class="p">())</span>
+        <span class="n">schedule</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"from"</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"rate"</span><span class="p">]))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rates"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">schedule</span><span class="p">:</span>
+            <span class="n">schedule</span> <span class="o">=</span> <span class="p">[(</span><span class="n">days</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">float</span><span class="p">(</span><span class="n">level</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"growth_yearly"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)))]</span>
+        <span class="n">froms</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">([</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">schedule</span><span class="p">])</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">froms</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">daily</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">r</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">schedule</span><span class="p">])[</span><span class="n">pos</span><span class="p">])</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">365</span><span class="p">)</span>
+
+        <span class="c1"># compound, then add the day's contributions</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">days</span><span class="p">))</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">opening</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">day</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">days</span><span class="p">):</span>
+            <span class="n">value</span> <span class="o">=</span> <span class="n">value</span> <span class="o">*</span> <span class="n">daily</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">contrib</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+        <span class="n">series</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">days</span><span class="p">)</span>
+
+        <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">period</span> <span class="ow">in</span> <span class="n">months</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">period</span> <span class="o">&lt;</span> <span class="n">start</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">asof</span><span class="p">(</span><span class="n">period</span><span class="o">.</span><span class="n">end_time</span><span class="o">.</span><span class="n">normalize</span><span class="p">())))</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_level_list</span><span class="p">(</span><span class="n">levels</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Normalize ``levels`` (rules dict, list or ``None``) to a list."""</span>
         <span class="k">if</span> <span class="n">levels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -1953,7 +2047,7 @@
 <span class="sd">        with its value at the line's right end written inside the plot</span>
 <span class="sd">        (December, on a padded year). Level names are not drawn; the</span>
 <span class="sd">        values and colors carry them, and the names live in</span>
-<span class="sd">        ``levels.json``.</span>
+<span class="sd">        the levels file.</span>
 
 <span class="sd">        Trouble is shown by period, not by point: every month in</span>
 <span class="sd">        ``warning`` status gets a vertical amber band, every month in</span>
@@ -1963,6 +2057,12 @@
 <span class="sd">        names the two colors and a badge on the left states the current</span>
 <span class="sd">        status in words, so status never relies on color alone -- and</span>
 <span class="sd">        neither ever covers the data.</span>
+
+<span class="sd">        Each benchmark level (``follow: "contributions"``) adds a boxed</span>
+<span class="sd">        section in the lower right of the top panel: the benchmark, the</span>
+<span class="sd">        balance and the gain or loss between them, in currency and</span>
+<span class="sd">        percent, on the latest month with a balance. The badge's</span>
+<span class="sd">        "% of" figure skips benchmarks, since the section covers them.</span>
 
 <span class="sd">        Bottom panel: the monthly Entradas/Saidas as diverging bars, in</span>
 <span class="sd">        the same colors as :meth:`plot_cashflow_bars`, on their own</span>
@@ -2130,7 +2230,11 @@
             <span class="n">last</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">panel</span><span class="p">[</span><span class="s2">"Saldo"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
             <span class="n">st</span> <span class="o">=</span> <span class="n">style</span><span class="p">[</span><span class="n">last</span><span class="p">[</span><span class="s2">"Status"</span><span class="p">]]</span>
             <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"Now: </span><span class="si">{</span><span class="n">st</span><span class="p">[</span><span class="s1">'label'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">format_compact</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">last</span><span class="p">[</span><span class="s2">"Saldo"</span><span class="p">])]</span>
-            <span class="n">refs</span> <span class="o">=</span> <span class="p">[</span><span class="n">lv</span> <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">ls_levels</span> <span class="k">if</span> <span class="n">lv</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"reference"</span><span class="p">]</span>
+            <span class="n">refs</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">lv</span>
+                <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">ls_levels</span>
+                <span class="k">if</span> <span class="n">lv</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"reference"</span> <span class="ow">and</span> <span class="n">lv</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"follow"</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"contributions"</span>
+            <span class="p">]</span>
             <span class="k">if</span> <span class="n">refs</span><span class="p">:</span>
                 <span class="n">ref_value</span> <span class="o">=</span> <span class="n">last</span><span class="p">[</span><span class="sa">f</span><span class="s2">"Level_</span><span class="si">{</span><span class="n">refs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">ref_value</span><span class="p">:</span>
@@ -2155,6 +2259,45 @@
                     <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
                 <span class="p">),</span>
             <span class="p">)</span>
+
+        <span class="c1"># benchmark section: gain or loss of the balance against each</span>
+        <span class="c1"># contributions level, in the lower right where a healthy balance</span>
+        <span class="c1"># rarely sits</span>
+        <span class="n">benchmarks</span> <span class="o">=</span> <span class="p">[</span><span class="n">lv</span> <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">ls_levels</span> <span class="k">if</span> <span class="n">lv</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"follow"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"contributions"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">benchmarks</span> <span class="ow">and</span> <span class="n">panel</span><span class="p">[</span><span class="s2">"Saldo"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="n">last</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">panel</span><span class="p">[</span><span class="s2">"Saldo"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">lines</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">lv</span> <span class="ow">in</span> <span class="n">benchmarks</span><span class="p">:</span>
+                <span class="n">bench</span> <span class="o">=</span> <span class="n">last</span><span class="p">[</span><span class="sa">f</span><span class="s2">"Level_</span><span class="si">{</span><span class="n">lv</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+                <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">bench</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">bench</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">gap</span> <span class="o">=</span> <span class="n">last</span><span class="p">[</span><span class="s2">"Saldo"</span><span class="p">]</span> <span class="o">-</span> <span class="n">bench</span>
+                <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span>
+                    <span class="sa">f</span><span class="s2">"vs </span><span class="si">{</span><span class="n">lv</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">last</span><span class="p">[</span><span class="s1">'Mes'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'benchmark'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="n">bench</span><span class="si">:</span><span class="s2">&gt;12,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'balance'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="n">last</span><span class="p">[</span><span class="s1">'Saldo'</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;12,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'result'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="n">gap</span><span class="si">:</span><span class="s2">&gt;+12,.2f</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">gap</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bench</span><span class="si">:</span><span class="s2">+.2%</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+                <span class="p">]</span>
+            <span class="k">if</span> <span class="n">lines</span><span class="p">:</span>
+                <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+                    <span class="mf">0.985</span><span class="p">,</span>
+                    <span class="mf">0.03</span><span class="p">,</span>
+                    <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span>
+                    <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span>
+                    <span class="n">va</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span>
+                    <span class="n">ha</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span>
+                    <span class="n">multialignment</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+                    <span class="n">family</span><span class="o">=</span><span class="s2">"monospace"</span><span class="p">,</span>
+                    <span class="n">fontsize</span><span class="o">=</span><span class="n">fs_ann</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span>
+                    <span class="n">zorder</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                    <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span>
+                        <span class="n">boxstyle</span><span class="o">=</span><span class="s2">"round,pad=0.4"</span><span class="p">,</span>
+                        <span class="n">facecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+                        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"0.6"</span><span class="p">,</span>
+                        <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+                    <span class="p">),</span>
+                <span class="p">)</span>
 
         <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span>
             <span class="n">FuncFormatter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">val</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">format_compact</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">val</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>

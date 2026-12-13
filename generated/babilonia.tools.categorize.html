@@ -569,7 +569,7 @@ report you’d get if you dropped the flag.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{bank}/                             # Bank
 └── {account}/                      # Bank account
     ├── CATEGORIAS_{BANK}_{ACCOUNT}.json    # keyword dictionary (input)
-    ├── categorize.json                     # optional, see Plots below
+    ├── categorize.toml                     # optional (or .json), see Plots below
     ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_ENTRADAS.jpg
     ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_SAIDAS.jpg
     └── {year}/
@@ -600,8 +600,8 @@ several category plots.</p>
 <p>Figure size, bar colors/width, how many categories to rank per plot
 (<code class="docutils literal notranslate"><span class="pre">top_n</span></code>), categories to leave out entirely (<code class="docutils literal notranslate"><span class="pre">ignore_categories</span></code>),
 background color and font sizes are read from an optional
-<code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> in the account folder – same pattern as
-<code class="docutils literal notranslate"><span class="pre">cashflow.py</span></code>’s <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>, reimplemented self-contained here
+<code class="docutils literal notranslate"><span class="pre">categorize.toml</span></code> (or <code class="docutils literal notranslate"><span class="pre">.json</span></code>) in the account folder – same pattern
+as <code class="docutils literal notranslate"><span class="pre">cashflow.py</span></code>’s <code class="docutils literal notranslate"><span class="pre">cashflow</span></code> config, reimplemented self-contained here
 (see the module docstring’s “no dependency on babilonia.accounting”
 note above). See <a class="reference internal" href="#babilonia.tools.categorize.load_category_plot_config" title="babilonia.tools.categorize.load_category_plot_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_category_plot_config()</span></code></a> for the full key
 list and a sample file; anything missing, or the file itself, falls
@@ -662,7 +662,7 @@ python<span class="w"> </span><span class="s2">"</span><span class="nv">$SCRIPT<
 <td><p>Load the keyword dictionary from a <code class="docutils literal notranslate"><span class="pre">CATEGORIAS_*.json</span></code> file.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#babilonia.tools.categorize.load_category_plot_config" title="babilonia.tools.categorize.load_category_plot_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_category_plot_config</span></code></a>(folder)</p></td>
-<td><p>Load plot style overrides from <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p></td>
+<td><p>Load plot style overrides from <code class="docutils literal notranslate"><span class="pre">categorize.toml</span></code> (or <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code>) in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#babilonia.tools.categorize.main" title="babilonia.tools.categorize.main"><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code></a>()</p></td>
 <td><p></p></td>
@@ -839,9 +839,32 @@ why this file doesn’t import <code class="docutils literal notranslate"><span 
 <dl class="py function">
 <dt class="sig sig-object py" id="babilonia.tools.categorize.load_category_plot_config">
 <span class="sig-prename descclassname"><span class="pre">babilonia.tools.categorize.</span></span><span class="sig-name descname"><span class="pre">load_category_plot_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/tools/categorize.html#load_category_plot_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.tools.categorize.load_category_plot_config" title="Link to this definition">#</a></dt>
-<dd><p>Load plot style overrides from <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p>
+<dd><p>Load plot style overrides from <code class="docutils literal notranslate"><span class="pre">categorize.toml</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">categorize.json</span></code>) in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p>
 <p>Every key is optional, and so is the file itself: anything missing
-falls back to <code class="xref py py-data docutils literal notranslate"><span class="pre">CATEGORY_PLOT_DEFAULTS</span></code>.</p>
+falls back to <code class="xref py py-data docutils literal notranslate"><span class="pre">CATEGORY_PLOT_DEFAULTS</span></code>. TOML is read first when
+both exist.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="format" data-sync-id="toml" for="sd-tab-item-0">
+TOML</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">figsize_mm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">]</span>
+<span class="n">dpi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span>
+<span class="n">color_inflows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tab:blue"</span>
+<span class="n">color_outflows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tab:red"</span>
+<span class="n">background_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#F7F7FB"</span>
+<span class="n">fontsize_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="n">fontsize_annotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="n">fontsize_ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="n">bar_width_pct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
+<span class="n">top_n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="w">               </span><span class="c1"># 0 ranks every category</span>
+<span class="n">ignore_categories</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w">   </span><span class="c1"># e.g. ["outros"]</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="format" data-sync-id="json" for="sd-tab-item-1">
+JSON</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"figsize_mm"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"dpi"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
@@ -857,14 +880,17 @@ falls back to <code class="xref py py-data docutils literal notranslate"><span c
 <span class="p">}</span>
 </pre></div>
 </div>
+</div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">top_n</span></code> caps how many categories each plot ranks (Entradas and
 Saidas are ranked separately – see <a class="reference internal" href="#babilonia.tools.categorize.plot_category_ranking" title="babilonia.tools.categorize.plot_category_ranking"><code class="xref py py-func docutils literal notranslate"><span class="pre">plot_category_ranking()</span></code></a>);
-<code class="docutils literal notranslate"><span class="pre">null</span></code> shows every category instead. <code class="docutils literal notranslate"><span class="pre">ignore_categories</span></code> names
-categories (case-insensitive) to leave out of the ranking entirely,
-e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;outros&quot;]</span></code> to drop the fallback bucket.</p>
+<code class="docutils literal notranslate"><span class="pre">0</span></code> (or <code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON) shows every category instead.
+<code class="docutils literal notranslate"><span class="pre">ignore_categories</span></code> names categories (case-insensitive) to leave out
+of the ranking entirely, e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;outros&quot;]</span></code> to drop the fallback
+bucket.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Account folder where <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> is expected
+<dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Account folder where the config file is expected
 (the same folder the dictionary and reports live in).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

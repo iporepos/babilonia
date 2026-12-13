@@ -8,11 +8,11 @@ question is whether an account holds enough: an emergency reserve that
 should stay above a target, an investment that must never fall below
 a floor, a portfolio that should not shrink from its peak. Balance
 levels answer that. You describe the lines that matter in a small
-``levels.json`` file, and the account's month-end balance is checked
+levels file, and the account's month-end balance is checked
 against them, giving each month a status and a plot that shows when
 the balance was in trouble.
 
-The feature is off unless the account folder holds a ``levels.json``.
+The feature is off unless the account folder holds a levels file.
 Without it, :mod:`babilonia.tools.cashflow` runs exactly as described
 in :ref:`Command-line tools <tools>`.
 
@@ -20,10 +20,13 @@ in :ref:`Command-line tools <tools>`.
 The levels file
 ***********************************************************************
 
-``levels.json`` sits in the account folder, next to ``cashflow.json``.
-The two files have different jobs: ``cashflow.json`` only changes how
-plots look, while ``levels.json`` defines what the balance means. It
-holds one JSON object with a list of levels and an optional plot title:
+The levels file sits in the account folder, next to the ``cashflow``
+config. The two files have different jobs: the ``cashflow`` config only
+changes how plots look, while the levels file defines what the balance
+means. It can be written as ``levels.toml`` or ``levels.json``. TOML is
+the better choice, since it takes comments to record why each level is
+set where it is, and it is read first when both files exist. Either way
+it holds a list of levels and an optional plot title:
 
 .. list-table::
    :widths: auto
@@ -44,7 +47,7 @@ holds one JSON object with a list of levels and an optional plot title:
      - The levels, in any order and any number. A file without this key
        raises ``ValueError``.
 
-Each level is an object with these keys:
+Each level is a table in TOML, or an object in JSON, with these keys:
 
 .. list-table::
    :widths: auto
@@ -83,14 +86,29 @@ Each level is an object with these keys:
      - string
      - no
      - --
-     - Only ``"peak"`` is accepted: the level ignores ``value`` and
-       tracks the balance's own running peak, so it only ever moves up.
+     - ``"peak"``: the level ignores ``value`` and tracks the balance's
+       own running peak, so it only ever moves up. ``"contributions"``:
+       the level is a benchmark built from the account's own deposits
+       and withdrawals, see :ref:`levels-benchmark`.
    * - ``fraction``
      - number
      - no
      - ``1.0``
-     - Only with ``follow``. Multiplies the peak, so ``0.95`` tolerates
+     - Only with ``"peak"``. Multiplies the peak, so ``0.95`` tolerates
        a 5% drawdown.
+   * - ``categories``
+     - list of strings
+     - with ``"contributions"``
+     - --
+     - The ``Categoria`` values that count as deposits and withdrawals,
+       matched without regard to case.
+   * - ``rates``
+     - list of tables
+     - no
+     - --
+     - Only with ``"contributions"``. Yearly rates, each with the date
+       it takes effect (``from``) and its value as a fraction
+       (``rate``). Without it, ``growth_yearly`` gives one fixed rate.
 
 The ``kind`` decides what happens when the balance falls below a level.
 A ``reference`` level is informative only, typically a target, and is
@@ -106,44 +124,187 @@ Examples
 A reserve that aims at 30K, warns below 27K and treats anything under
 15K as critical:
 
-.. code-block:: json
+.. tab-set::
+   :sync-group: format
 
-    {
-        "title": "Reserve",
-        "levels": [
-            {"name": "target", "value": 30000, "kind": "reference"},
-            {"name": "alert", "value": 27000, "kind": "warning"},
-            {"name": "minimum", "value": 15000, "kind": "critical"}
-        ]
-    }
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            title = "Reserve"
+
+            [[levels]]
+            name = "target"
+            value = 30000
+            kind = "reference"
+
+            [[levels]]
+            name = "alert"
+            value = 27000
+            kind = "warning"
+
+            [[levels]]
+            name = "minimum"
+            value = 15000       # three months of fixed costs
+            kind = "critical"
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
+            {
+                "title": "Reserve",
+                "levels": [
+                    {"name": "target", "value": 30000, "kind": "reference"},
+                    {"name": "alert", "value": 27000, "kind": "warning"},
+                    {"name": "minimum", "value": 15000, "kind": "critical"}
+                ]
+            }
 
 A single floor of 10K that grows 4.5% a year:
 
-.. code-block:: json
+.. tab-set::
+   :sync-group: format
 
-    {
-        "levels": [
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            [[levels]]
+            name = "floor"
+            value = 10000
+            kind = "critical"
+            growth_yearly = 0.045   # about the yearly inflation target
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
             {
-                "name": "floor",
-                "value": 10000,
-                "kind": "critical",
-                "growth_yearly": 0.045
+                "levels": [
+                    {
+                        "name": "floor",
+                        "value": 10000,
+                        "kind": "critical",
+                        "growth_yearly": 0.045
+                    }
+                ]
             }
-        ]
-    }
 
 A portfolio that must never shrink. There is no fixed value: any month
-below a previous high is critical, and adding ``"fraction": 0.95``
+below a previous high is critical, and setting ``fraction`` to ``0.95``
 would tolerate a 5% drawdown instead:
 
-.. code-block:: json
+.. tab-set::
+   :sync-group: format
 
-    {
-        "title": "Long-term portfolio",
-        "levels": [
-            {"name": "peak", "follow": "peak", "kind": "critical"}
-        ]
-    }
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            title = "Long-term portfolio"
+
+            [[levels]]
+            name = "peak"
+            follow = "peak"
+            kind = "critical"
+            # fraction = 0.95   # tolerate a 5% drawdown
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
+            {
+                "title": "Long-term portfolio",
+                "levels": [
+                    {"name": "peak", "follow": "peak", "kind": "critical"}
+                ]
+            }
+
+
+.. _levels-benchmark:
+
+Benchmark against a rate
+============================================
+
+For an investment the useful question is often not how much it holds
+but how it did against a reference rate, such as the Selic or the CDI.
+A level with ``follow`` set to ``"contributions"`` answers that. It
+starts from the account's opening balance, adds every movement whose
+``Categoria`` is listed in ``categories`` on its own date, and
+compounds the result daily at the yearly rate in force. The line shows
+what the same deposits and withdrawals would be worth had they earned
+that rate, so interest and other movements left out of ``categories``
+are exactly what the account is measured on.
+
+Rates can follow a schedule. Each entry of ``rates`` takes effect on
+its ``from`` date and holds until the next one, and the first entry
+also covers any earlier day, which is enough to replay a year of rate
+decisions. Compounding runs over calendar days, so a full year at a
+rate grows by exactly that rate, while the path within the year can
+differ slightly from an instrument that accrues on business days only.
+After the last month of data the line keeps compounding to December.
+
+The Selic target through 2026, with each decision taking effect the
+day after the meeting:
+
+.. tab-set::
+   :sync-group: format
+
+   .. tab-item:: TOML
+      :sync: toml
+
+      .. code-block:: toml
+
+            [[levels]]
+            name = "selic"
+            follow = "contributions"
+            categories = ["aplicacao", "resgate"]
+            kind = "reference"
+            rates = [
+                { from = 2026-01-01, rate = 0.1500 },
+                { from = 2026-03-19, rate = 0.1475 },  # Copom decision 18 Mar
+                { from = 2026-04-30, rate = 0.1450 },  # Copom decision 29 Apr
+                { from = 2026-06-18, rate = 0.1425 },  # Copom decision 17 Jun
+                { from = 2026-08-06, rate = 0.1400 },  # Copom decision 5 Aug
+                { from = 2026-09-17, rate = 0.1375 },  # Copom decision 16 Sep
+            ]
+
+   .. tab-item:: JSON
+      :sync: json
+
+      .. code-block:: json
+
+            {
+                "levels": [
+                    {
+                        "name": "selic",
+                        "follow": "contributions",
+                        "categories": ["aplicacao", "resgate"],
+                        "kind": "reference",
+                        "rates": [
+                            {"from": "2026-01-01", "rate": 0.1500},
+                            {"from": "2026-03-19", "rate": 0.1475},
+                            {"from": "2026-04-30", "rate": 0.1450},
+                            {"from": "2026-06-18", "rate": 0.1425},
+                            {"from": "2026-08-06", "rate": 0.1400},
+                            {"from": "2026-09-17", "rate": 0.1375}
+                        ]
+                    }
+                ]
+            }
+
+As a ``reference`` the benchmark only draws a line, plus a small
+section in the lower right of the plot with the benchmark, the balance
+and the gain or loss between them on the latest month. As a
+``warning`` or ``critical`` level it also flags every month in which the
+balance trails the benchmark.
 
 
 Observed balances
@@ -160,7 +321,7 @@ statements:
 
     bb/
     └── cdb/
-        ├── levels.json                 # turns the feature on
+        ├── levels.toml                 # turns the feature on
         ├── 2025/
         │   ├── EXTRATO_BB_CDB_2025-12_T1.csv
         │   └── SALDOS_BB_CDB_2025.csv
@@ -181,7 +342,7 @@ and months can be missing:
     2026-03-31;Saldo;48020.87;saldo do extrato
 
 Observed balances anchor the series and the T1 flows fill in the months
-between them. With a ``levels.json`` but no ``SALDOS`` files, the
+between them. With a levels file but no ``SALDOS`` files, the
 balance is built from the flows alone, starting at zero, and the tool
 says so in the terminal. The reverse also works: with ``SALDOS`` files
 and no statements at all, each month shows the latest observed balance
@@ -287,7 +448,8 @@ The plot draws the month-end balance as a black step line over the
 dashed levels, each labeled with its value, and shades every month in
 warning or critical status across both panels, so a bad period lines up
 with the flows that caused it. The badge above the frame sums up the
-latest month.
+latest month, and each benchmark level adds a section with its gain or
+loss.
 
 .. figure:: ../figs/balance_levels.jpg
    :width: 100%

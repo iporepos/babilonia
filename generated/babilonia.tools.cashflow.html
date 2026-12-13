@@ -532,7 +532,7 @@ python<span class="w"> </span><span class="s2">"</span><span class="nv">$SCRIPT<
 <p>The input data is expected to follow a simple hierarchical layout:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>bb/                                 # Bank
 └── cc/                             # Bank account
-    ├── cashflow.json                  # optional, see Plots below
+    ├── cashflow.toml                  # optional (or .json), see Config File
     ├── 2022/
     │   ├── EXTRATO_BB_CC_2022-01_T1.csv
     │   └── EXTRATO_BB_CC_2022-02_T1.csv
@@ -612,7 +612,7 @@ using the same y-scale, with annotations dropped (too many bars
 across several years) and only a January tick per year, labeled
 with that year’s number – no per-month letters. Its histogram bin
 size always comes from Scott’s rule on its own (larger) series,
-regardless of any fixed <code class="docutils literal notranslate"><span class="pre">hist_bin_size</span></code> set in <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>
+regardless of any fixed <code class="docutils literal notranslate"><span class="pre">hist_bin_size</span></code> set in the config file
 for the per-year plots – the LT series is a different sample and
 keeps its own bin width. A daily plot is not produced for now – it added
 little over the monthly one – though the underlying
@@ -623,9 +623,34 @@ little over the monthly one – though the underlying
 <section id="config-file">
 <h2>Config File<a class="headerlink" href="#config-file" title="Link to this heading">#</a></h2>
 <p>Plot style and the report language are both read from an optional
-<code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code> sitting in the bank/account folder (next to the
-plots). Every key is optional, and so is the file itself: anything
-missing falls back to <code class="xref py py-data docutils literal notranslate"><span class="pre">babilonia.accounting.PLOT_CONFIG_DEFAULTS</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">cashflow.toml</span></code> (or <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>) sitting in the bank/account
+folder (next to the plots). TOML is read first when both exist, and is
+the better choice since it takes comments. Every key is optional, and so
+is the file itself: anything missing falls back to
+<code class="xref py py-data docutils literal notranslate"><span class="pre">babilonia.accounting.PLOT_CONFIG_DEFAULTS</span></code>.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="format" data-sync-id="toml" for="sd-tab-item-0">
+TOML</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">figsize_mm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">]</span>
+<span class="n">dpi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span>
+<span class="n">color_inflows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tab:blue"</span>
+<span class="n">color_outflows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tab:red"</span>
+<span class="n">background_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#F7F7FB"</span>
+<span class="n">language</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"en"</span><span class="w">            </span><span class="c1"># or "pt-br"</span>
+<span class="n">fontsize_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="n">fontsize_annotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="n">fontsize_ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="n">bar_width_pct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
+<span class="n">hist_width_pct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">33</span>
+<span class="c1"># hist_bin_size = 10000    # omit for Scott's rule</span>
+<span class="c1"># color_hist = "tab:gray"  # omit to keep the colors split</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="format" data-sync-id="json" for="sd-tab-item-1">
+JSON</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"figsize_mm"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"dpi"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
@@ -643,6 +668,8 @@ missing falls back to <code class="xref py py-data docutils literal notranslate"
 <span class="p">}</span>
 </pre></div>
 </div>
+</div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">language</span></code> controls the printed table headers (terminal + <code class="docutils literal notranslate"><span class="pre">.txt</span></code>
 report: <code class="docutils literal notranslate"><span class="pre">Ano</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Year</span></code>, <code class="docutils literal notranslate"><span class="pre">Entradas</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">Inflows</span></code>, etc. – see
 <code class="docutils literal notranslate"><span class="pre">COLUMN_LABELS</span></code> in this module) and the balance source shown in the
@@ -653,12 +680,13 @@ may be added later. Every other key tunes <a class="reference internal" href="ba
 </section>
 <section id="balance-vs-levels">
 <h2>Balance vs Levels<a class="headerlink" href="#balance-vs-levels" title="Link to this heading">#</a></h2>
-<p>Optional, and off unless the account folder holds a <code class="docutils literal notranslate"><span class="pre">levels.json</span></code>.
+<p>Optional, and off unless the account folder holds a <code class="docutils literal notranslate"><span class="pre">levels.toml</span></code>
+(or <code class="docutils literal notranslate"><span class="pre">levels.json</span></code>).
 With it, the script also tracks the account’s month-end balance against
 the levels in that file, anchored by observed balances from per-year
 <code class="docutils literal notranslate"><span class="pre">SALDOS_{BANK}_{ACCOUNT}_{YEAR}.csv</span></code> files in the year subfolders, and
 writes <code class="docutils literal notranslate"><span class="pre">CAIXA_{BANK}_{ACCOUNT}_SALDO.csv</span></code>/<code class="docutils literal notranslate"><span class="pre">.jpg</span></code> plus a one-year
-zoom to the account folder. Without <code class="docutils literal notranslate"><span class="pre">levels.json</span></code> the run is exactly
+zoom to the account folder. Without a levels file the run is exactly
 as described above and <code class="docutils literal notranslate"><span class="pre">SALDOS</span></code> files are ignored. The file schema,
 the <code class="docutils literal notranslate"><span class="pre">SALDOS</span></code> layout and the outputs are described in
 <a class="reference internal" href="../guide/levels.html#levels"><span class="std std-ref">Balance levels</span></a>.</p>

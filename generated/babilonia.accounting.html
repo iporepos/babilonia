@@ -573,18 +573,18 @@ Expected to be incremented downstream.</p>
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code-square" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.97 5.72a.75.75 0 1 1 1.06 1.06L5.81 8l1.22 1.22a.75.75 0 1 1-1.06 1.06L4.22 8.53a.75.75 0 0 1 0-1.06zm3 0a.75.75 0 0 1 1.06 0l1.75 1.75a.75.75 0 0 1 0 1.06l-1.75 1.75a.75.75 0 1 1-1.06-1.06L10.19 8 8.97 6.78a.75.75 0 0 1 0-1.06"></path><path fill-rule="evenodd" d="M13.25 1c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25V2.75C1 1.784 1.784 1 2.75 1zM2.75 2.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25z"></path></svg></span><span class="sd-summary-text">Balance vs Levels Example</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <p class="sd-card-text">Check the running balance against the levels in an optional
-<code class="docutils literal notranslate"><span class="pre">levels.json</span></code> placed in the account folder (see
+<code class="docutils literal notranslate"><span class="pre">levels.toml</span></code> (or <code class="docutils literal notranslate"><span class="pre">.json</span></code>) placed in the account folder (see
 <a class="reference internal" href="../guide/levels.html#levels"><span class="std std-ref">Balance levels</span></a>), and plot it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">babilonia.accounting</span><span class="w"> </span><span class="kn">import</span> <span class="n">CashFlow</span>
 
-<span class="c1"># account folder: holds the data and, optionally, levels.json</span>
+<span class="c1"># account folder: holds the data and, optionally, levels.toml</span>
 <span class="n">folder</span> <span class="o">=</span> <span class="s2">"path/to/account"</span>  <span class="c1"># [change this]</span>
 
 <span class="c1"># load data</span>
 <span class="n">cf</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="p">()</span>
 <span class="n">cf</span><span class="o">.</span><span class="n">load_data</span><span class="p">(</span><span class="n">file_data</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2">/file.csv"</span><span class="p">)</span>  <span class="c1"># [change this]</span>
 
-<span class="c1"># load the level rules (None if there is no levels.json)</span>
+<span class="c1"># load the level rules (None if there is no levels file)</span>
 <span class="n">levels</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">load_levels</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="n">folder</span><span class="p">)</span>
 
 <span class="c1"># monthly balance + one Level_&lt;name&gt; column per level + Status</span>
@@ -862,14 +862,39 @@ e.g. <code class="docutils literal notranslate"><span class="pre">&quot;</span>&
 <dl class="py method">
 <dt class="sig sig-object py" id="babilonia.accounting.CashFlow.load_plot_config">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_plot_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/accounting.html#CashFlow.load_plot_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.accounting.CashFlow.load_plot_config" title="Link to this definition">#</a></dt>
-<dd><p>Load tool config overrides from <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code> in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p>
+<dd><p>Load tool config overrides from <code class="docutils literal notranslate"><span class="pre">cashflow.toml</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>) in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p>
 <p>Every key is optional, and so is the file itself: anything missing
-falls back to <code class="xref py py-data docutils literal notranslate"><span class="pre">PLOT_CONFIG_DEFAULTS</span></code>. Figure size, bar
+falls back to <code class="xref py py-data docutils literal notranslate"><span class="pre">PLOT_CONFIG_DEFAULTS</span></code>. TOML is read first
+when both exist. Figure size, bar
 colors, bar width, background color, histogram panel size/bins/
 color and font sizes are the tunable surface for
 <a class="reference internal" href="#babilonia.accounting.CashFlow.plot_cashflow_bars" title="babilonia.accounting.CashFlow.plot_cashflow_bars"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot_cashflow_bars()</span></code></a>; <code class="docutils literal notranslate"><span class="pre">language</span></code> controls the printed
 table headers in <code class="docutils literal notranslate"><span class="pre">cashflow.py</span></code> (see its <code class="docutils literal notranslate"><span class="pre">COLUMN_LABELS</span></code>) –
 currently <code class="docutils literal notranslate"><span class="pre">&quot;en&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;pt-br&quot;</span></code>.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="format" data-sync-id="toml" for="sd-tab-item-0">
+TOML</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">figsize_mm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">]</span>
+<span class="n">dpi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span>
+<span class="n">color_inflows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tab:blue"</span>
+<span class="n">color_outflows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tab:red"</span>
+<span class="n">background_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#F7F7FB"</span>
+<span class="n">language</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"en"</span><span class="w">            </span><span class="c1"># or "pt-br"</span>
+<span class="n">fontsize_title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="n">fontsize_annotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="n">fontsize_ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+<span class="n">bar_width_pct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
+<span class="n">hist_width_pct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">33</span>
+<span class="c1"># hist_bin_size = 10000    # omit for Scott's rule</span>
+<span class="c1"># color_hist = "tab:gray"  # omit to keep the colors split</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="format" data-sync-id="json" for="sd-tab-item-1">
+JSON</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"figsize_mm"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="mi">80</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"dpi"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
@@ -887,17 +912,19 @@ currently <code class="docutils literal notranslate"><span class="pre">&quot;en&
 <span class="p">}</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">color_hist</span></code> is <code class="docutils literal notranslate"><span class="pre">null</span></code> by default, meaning the histogram
-panel keeps the main panel’s inflow/outflow color split; set it
-to a single color (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;tab:gray&quot;</span></code>) to use that for both
-sides of the histogram instead. <code class="docutils literal notranslate"><span class="pre">hist_bin_size</span></code> is also
-<code class="docutils literal notranslate"><span class="pre">null</span></code> by default, meaning the bin width is computed from the
-data itself via <a class="reference internal" href="#babilonia.accounting.CashFlow.compute_optimal_bin_size" title="babilonia.accounting.CashFlow.compute_optimal_bin_size"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_optimal_bin_size()</span></code></a> (Scott’s rule)
-rather than fixed; set it to a number to use a fixed
-currency-wide bin instead.</p>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">color_hist</span></code> is unset by default (<code class="docutils literal notranslate"><span class="pre">null</span></code> in JSON; left out in
+TOML, which has no null), meaning the histogram panel keeps the
+main panel’s inflow/outflow color split; set it to a single color
+(e.g. <code class="docutils literal notranslate"><span class="pre">&quot;tab:gray&quot;</span></code>) to use that for both sides of the histogram
+instead. <code class="docutils literal notranslate"><span class="pre">hist_bin_size</span></code> is also unset by default, meaning the
+bin width is computed from the data itself via
+<a class="reference internal" href="#babilonia.accounting.CashFlow.compute_optimal_bin_size" title="babilonia.accounting.CashFlow.compute_optimal_bin_size"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_optimal_bin_size()</span></code></a> (Scott’s rule) rather than fixed;
+set it to a number to use a fixed currency-wide bin instead.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Bank/account folder where <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code> is
+<dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Bank/account folder where the config file is
 expected (the same folder the plots are written to).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1012,30 +1039,35 @@ does not clip any bar.</p></li>
 <dl class="py method">
 <dt class="sig sig-object py" id="babilonia.accounting.CashFlow.load_levels">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_levels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/babilonia/accounting.html#CashFlow.load_levels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#babilonia.accounting.CashFlow.load_levels" title="Link to this definition">#</a></dt>
-<dd><p>Load balance level rules from <code class="docutils literal notranslate"><span class="pre">levels.json</span></code> in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p>
+<dd><p>Load balance level rules from <code class="docutils literal notranslate"><span class="pre">levels.toml</span></code> (or <code class="docutils literal notranslate"><span class="pre">levels.json</span></code>)
+in <code class="docutils literal notranslate"><span class="pre">folder</span></code>.</p>
 <p>A <em>level</em> is a horizontal line the account’s running balance is
 checked against, month by month – a target to aim at, a
 threshold that should not be crossed, a floor that must never be
-broken. <code class="docutils literal notranslate"><span class="pre">levels.json</span></code> lists them. It sits in the account
-folder, next to <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>, but the two files have
-different jobs: <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code> only changes how plots <em>look</em>;
-<code class="docutils literal notranslate"><span class="pre">levels.json</span></code> defines what the balance <em>means</em>.</p>
+broken. The levels file lists them. It sits in the account
+folder, next to the <code class="docutils literal notranslate"><span class="pre">cashflow</span></code> config, but the two files have
+different jobs: the <code class="docutils literal notranslate"><span class="pre">cashflow</span></code> config only changes how plots
+<em>look</em>; the levels file defines what the balance <em>means</em>. TOML is
+read first when both formats exist.</p>
 <p>The file is optional. Without it, <a class="reference internal" href="#babilonia.accounting.CashFlow.get_balance_panel" title="babilonia.accounting.CashFlow.get_balance_panel"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_balance_panel()</span></code></a>
 marks every month <code class="docutils literal notranslate"><span class="pre">&quot;ok&quot;</span></code> and <a class="reference internal" href="#babilonia.accounting.CashFlow.plot_balance" title="babilonia.accounting.CashFlow.plot_balance"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot_balance()</span></code></a> draws the
 plain balance.</p>
 <p>The file holds a <code class="docutils literal notranslate"><span class="pre">levels</span></code> list (required) and an optional
 <code class="docutils literal notranslate"><span class="pre">title</span></code>. Each level has a unique <code class="docutils literal notranslate"><span class="pre">name</span></code>, a <code class="docutils literal notranslate"><span class="pre">kind</span></code>
 (<code class="docutils literal notranslate"><span class="pre">reference</span></code>, <code class="docutils literal notranslate"><span class="pre">warning</span></code> or <code class="docutils literal notranslate"><span class="pre">critical</span></code>) and either a fixed
-<code class="docutils literal notranslate"><span class="pre">value</span></code>, optionally with <code class="docutils literal notranslate"><span class="pre">growth_yearly</span></code>, or <code class="docutils literal notranslate"><span class="pre">follow:</span> <span class="pre">&quot;peak&quot;</span></code>
-with an optional <code class="docutils literal notranslate"><span class="pre">fraction</span></code>. The full schema, what each kind does
-and worked examples are in <a class="reference internal" href="../guide/levels.html#levels"><span class="std std-ref">Balance levels</span></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">value</span></code>, optionally with <code class="docutils literal notranslate"><span class="pre">growth_yearly</span></code>, <code class="docutils literal notranslate"><span class="pre">follow:</span> <span class="pre">&quot;peak&quot;</span></code>
+with an optional <code class="docutils literal notranslate"><span class="pre">fraction</span></code>, or <code class="docutils literal notranslate"><span class="pre">follow:</span> <span class="pre">&quot;contributions&quot;</span></code> with
+the <code class="docutils literal notranslate"><span class="pre">categories</span></code> to accumulate and optional <code class="docutils literal notranslate"><span class="pre">rates</span></code>. The full
+schema, what each kind does and worked examples are in
+<a class="reference internal" href="../guide/levels.html#levels"><span class="std std-ref">Balance levels</span></a>.</p>
 <p>The file is validated on load: a missing <code class="docutils literal notranslate"><span class="pre">levels</span></code> key, a level
-without a <code class="docutils literal notranslate"><span class="pre">name</span></code> or with a repeated one, an unknown <code class="docutils literal notranslate"><span class="pre">kind</span></code>, a
-<code class="docutils literal notranslate"><span class="pre">follow</span></code> other than <code class="docutils literal notranslate"><span class="pre">&quot;peak&quot;</span></code> or a level with neither <code class="docutils literal notranslate"><span class="pre">value</span></code>
-nor <code class="docutils literal notranslate"><span class="pre">follow</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+without a <code class="docutils literal notranslate"><span class="pre">name</span></code> or with a repeated one, an unknown <code class="docutils literal notranslate"><span class="pre">kind</span></code> or
+<code class="docutils literal notranslate"><span class="pre">follow</span></code>, a level with neither <code class="docutils literal notranslate"><span class="pre">value</span></code> nor <code class="docutils literal notranslate"><span class="pre">follow</span></code>, a
+contributions level without <code class="docutils literal notranslate"><span class="pre">categories</span></code> or a rate without
+<code class="docutils literal notranslate"><span class="pre">from</span></code> and <code class="docutils literal notranslate"><span class="pre">rate</span></code> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Account folder where <code class="docutils literal notranslate"><span class="pre">levels.json</span></code> is expected.</p>
+<dd class="field-odd"><p><strong>folder</strong> (<em>str</em><em> or </em><em>pathlib.Path</em>) – Account folder where the levels file is expected.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The parsed rules, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the file is absent.</p>
@@ -1094,8 +1126,9 @@ rest of the current year) are padding: zero flows, <code class="docutils literal
 <code class="docutils literal notranslate"><span class="pre">NaN</span></code>, empty <code class="docutils literal notranslate"><span class="pre">Saldo_Fonte</span></code> and <code class="docutils literal notranslate"><span class="pre">Status</span></code>. Fixed levels
 still have a value there (a target holds for the months
 ahead); a peak-following level is empty before the data and
-holds its last value after it. With <code class="docutils literal notranslate"><span class="pre">saldos</span></code>, “data” also
-includes every observation date.</p>
+holds its last value after it; a contributions level is empty
+before the data and keeps compounding after it. With
+<code class="docutils literal notranslate"><span class="pre">saldos</span></code>, “data” also includes every observation date.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>pandas.DataFrame</p>
@@ -1114,7 +1147,7 @@ peak-following level reads month by month) – gray for
 with its value at the line’s right end written inside the plot
 (December, on a padded year). Level names are not drawn; the
 values and colors carry them, and the names live in
-<code class="docutils literal notranslate"><span class="pre">levels.json</span></code>.</p>
+the levels file.</p>
 <p>Trouble is shown by period, not by point: every month in
 <code class="docutils literal notranslate"><span class="pre">warning</span></code> status gets a vertical amber band, every month in
 <code class="docutils literal notranslate"><span class="pre">critical</span></code> a vertical red band, across both panels – so a
@@ -1123,6 +1156,11 @@ flows that caused it. Above the frame, a small key on the right
 names the two colors and a badge on the left states the current
 status in words, so status never relies on color alone – and
 neither ever covers the data.</p>
+<p>Each benchmark level (<code class="docutils literal notranslate"><span class="pre">follow:</span> <span class="pre">&quot;contributions&quot;</span></code>) adds a boxed
+section in the lower right of the top panel: the benchmark, the
+balance and the gain or loss between them, in currency and
+percent, on the latest month with a balance. The badge’s
+“% of” figure skips benchmarks, since the section covers them.</p>
 <p>Bottom panel: the monthly Entradas/Saidas as diverging bars, in
 the same colors as <a class="reference internal" href="#babilonia.accounting.CashFlow.plot_cashflow_bars" title="babilonia.accounting.CashFlow.plot_cashflow_bars"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot_cashflow_bars()</span></code></a>, on their own
 y-axis – flows and the balance they produce never share a

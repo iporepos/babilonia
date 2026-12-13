@@ -432,18 +432,21 @@ question is whether an account holds enough: an emergency reserve that
 should stay above a target, an investment that must never fall below
 a floor, a portfolio that should not shrink from its peak. Balance
 levels answer that. You describe the lines that matter in a small
-<code class="docutils literal notranslate"><span class="pre">levels.json</span></code> file, and the account’s month-end balance is checked
+levels file, and the account’s month-end balance is checked
 against them, giving each month a status and a plot that shows when
 the balance was in trouble.</p>
-<p>The feature is off unless the account folder holds a <code class="docutils literal notranslate"><span class="pre">levels.json</span></code>.
+<p>The feature is off unless the account folder holds a levels file.
 Without it, <a class="reference internal" href="../generated/babilonia.tools.cashflow.html#module-babilonia.tools.cashflow" title="babilonia.tools.cashflow"><code class="xref py py-mod docutils literal notranslate"><span class="pre">babilonia.tools.cashflow</span></code></a> runs exactly as described
 in <a class="reference internal" href="tools.html#tools"><span class="std std-ref">Command-line tools</span></a>.</p>
 <section id="the-levels-file">
 <h2>The levels file<a class="headerlink" href="#the-levels-file" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">levels.json</span></code> sits in the account folder, next to <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>.
-The two files have different jobs: <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code> only changes how
-plots look, while <code class="docutils literal notranslate"><span class="pre">levels.json</span></code> defines what the balance means. It
-holds one JSON object with a list of levels and an optional plot title:</p>
+<p>The levels file sits in the account folder, next to the <code class="docutils literal notranslate"><span class="pre">cashflow</span></code>
+config. The two files have different jobs: the <code class="docutils literal notranslate"><span class="pre">cashflow</span></code> config only
+changes how plots look, while the levels file defines what the balance
+means. It can be written as <code class="docutils literal notranslate"><span class="pre">levels.toml</span></code> or <code class="docutils literal notranslate"><span class="pre">levels.json</span></code>. TOML is
+the better choice, since it takes comments to record why each level is
+set where it is, and it is read first when both files exist. Either way
+it holds a list of levels and an optional plot title:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -468,7 +471,7 @@ raises <code class="docutils literal notranslate"><span class="pre">ValueError</
 </tbody>
 </table>
 </div>
-<p>Each level is an object with these keys:</p>
+<p>Each level is a table in TOML, or an object in JSON, with these keys:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Key</p></th>
@@ -511,15 +514,32 @@ which keeps it indexed to inflation.</p></td>
 <td><p>string</p></td>
 <td><p>no</p></td>
 <td><p>–</p></td>
-<td><p>Only <code class="docutils literal notranslate"><span class="pre">&quot;peak&quot;</span></code> is accepted: the level ignores <code class="docutils literal notranslate"><span class="pre">value</span></code> and
-tracks the balance’s own running peak, so it only ever moves up.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;peak&quot;</span></code>: the level ignores <code class="docutils literal notranslate"><span class="pre">value</span></code> and tracks the balance’s
+own running peak, so it only ever moves up. <code class="docutils literal notranslate"><span class="pre">&quot;contributions&quot;</span></code>:
+the level is a benchmark built from the account’s own deposits
+and withdrawals, see <a class="reference internal" href="#levels-benchmark"><span class="std std-ref">Benchmark against a rate</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fraction</span></code></p></td>
 <td><p>number</p></td>
 <td><p>no</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
-<td><p>Only with <code class="docutils literal notranslate"><span class="pre">follow</span></code>. Multiplies the peak, so <code class="docutils literal notranslate"><span class="pre">0.95</span></code> tolerates
+<td><p>Only with <code class="docutils literal notranslate"><span class="pre">&quot;peak&quot;</span></code>. Multiplies the peak, so <code class="docutils literal notranslate"><span class="pre">0.95</span></code> tolerates
 a 5% drawdown.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">categories</span></code></p></td>
+<td><p>list of strings</p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">&quot;contributions&quot;</span></code></p></td>
+<td><p>–</p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">Categoria</span></code> values that count as deposits and withdrawals,
+matched without regard to case.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rates</span></code></p></td>
+<td><p>list of tables</p></td>
+<td><p>no</p></td>
+<td><p>–</p></td>
+<td><p>Only with <code class="docutils literal notranslate"><span class="pre">&quot;contributions&quot;</span></code>. Yearly rates, each with the date
+it takes effect (<code class="docutils literal notranslate"><span class="pre">from</span></code>) and its value as a fraction
+(<code class="docutils literal notranslate"><span class="pre">rate</span></code>). Without it, <code class="docutils literal notranslate"><span class="pre">growth_yearly</span></code> gives one fixed rate.</p></td>
 </tr>
 </tbody>
 </table>
@@ -535,6 +555,32 @@ the same month, the worst kind wins, and a month that crosses none is
 <h3>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h3>
 <p>A reserve that aims at 30K, warns below 27K and treats anything under
 15K as critical:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="format" data-sync-id="toml" for="sd-tab-item-0">
+TOML</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Reserve"</span>
+
+<span class="k">[[levels]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"target"</span>
+<span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30000</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"reference"</span>
+
+<span class="k">[[levels]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"alert"</span>
+<span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">27000</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"warning"</span>
+
+<span class="k">[[levels]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"minimum"</span>
+<span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15000</span><span class="w">       </span><span class="c1"># three months of fixed costs</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"critical"</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="format" data-sync-id="json" for="sd-tab-item-1">
+JSON</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reserve"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"levels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -545,7 +591,24 @@ the same month, the worst kind wins, and a month that crosses none is
 <span class="p">}</span>
 </pre></div>
 </div>
+</div>
+</div>
 <p>A single floor of 10K that grows 4.5% a year:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="format" data-sync-id="toml" for="sd-tab-item-2">
+TOML</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[[levels]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"floor"</span>
+<span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"critical"</span>
+<span class="n">growth_yearly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.045</span><span class="w">   </span><span class="c1"># about the yearly inflation target</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="format" data-sync-id="json" for="sd-tab-item-3">
+JSON</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"levels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
@@ -558,9 +621,28 @@ the same month, the worst kind wins, and a month that crosses none is
 <span class="p">}</span>
 </pre></div>
 </div>
+</div>
+</div>
 <p>A portfolio that must never shrink. There is no fixed value: any month
-below a previous high is critical, and adding <code class="docutils literal notranslate"><span class="pre">&quot;fraction&quot;:</span> <span class="pre">0.95</span></code>
+below a previous high is critical, and setting <code class="docutils literal notranslate"><span class="pre">fraction</span></code> to <code class="docutils literal notranslate"><span class="pre">0.95</span></code>
 would tolerate a 5% drawdown instead:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="format" data-sync-id="toml" for="sd-tab-item-4">
+TOML</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Long-term portfolio"</span>
+
+<span class="k">[[levels]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peak"</span>
+<span class="n">follow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peak"</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"critical"</span>
+<span class="c1"># fraction = 0.95   # tolerate a 5% drawdown</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="format" data-sync-id="json" for="sd-tab-item-5">
+JSON</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Long-term portfolio"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"levels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -569,6 +651,79 @@ would tolerate a 5% drawdown instead:</p>
 <span class="p">}</span>
 </pre></div>
 </div>
+</div>
+</div>
+</section>
+<section id="benchmark-against-a-rate">
+<span id="levels-benchmark"></span><h3>Benchmark against a rate<a class="headerlink" href="#benchmark-against-a-rate" title="Link to this heading">#</a></h3>
+<p>For an investment the useful question is often not how much it holds
+but how it did against a reference rate, such as the Selic or the CDI.
+A level with <code class="docutils literal notranslate"><span class="pre">follow</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;contributions&quot;</span></code> answers that. It
+starts from the account’s opening balance, adds every movement whose
+<code class="docutils literal notranslate"><span class="pre">Categoria</span></code> is listed in <code class="docutils literal notranslate"><span class="pre">categories</span></code> on its own date, and
+compounds the result daily at the yearly rate in force. The line shows
+what the same deposits and withdrawals would be worth had they earned
+that rate, so interest and other movements left out of <code class="docutils literal notranslate"><span class="pre">categories</span></code>
+are exactly what the account is measured on.</p>
+<p>Rates can follow a schedule. Each entry of <code class="docutils literal notranslate"><span class="pre">rates</span></code> takes effect on
+its <code class="docutils literal notranslate"><span class="pre">from</span></code> date and holds until the next one, and the first entry
+also covers any earlier day, which is enough to replay a year of rate
+decisions. Compounding runs over calendar days, so a full year at a
+rate grows by exactly that rate, while the path within the year can
+differ slightly from an instrument that accrues on business days only.
+After the last month of data the line keeps compounding to December.</p>
+<p>The Selic target through 2026, with each decision taking effect the
+day after the meeting:</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="format" data-sync-id="toml" for="sd-tab-item-6">
+TOML</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[[levels]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"selic"</span>
+<span class="n">follow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"contributions"</span>
+<span class="n">categories</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"aplicacao"</span><span class="p">,</span><span class="w"> </span><span class="s2">"resgate"</span><span class="p">]</span>
+<span class="n">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"reference"</span>
+<span class="n">rates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="ld">2026-01-01</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.1500</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="ld">2026-03-19</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.1475</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1"># Copom decision 18 Mar</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="ld">2026-04-30</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.1450</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1"># Copom decision 29 Apr</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="ld">2026-06-18</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.1425</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1"># Copom decision 17 Jun</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="ld">2026-08-06</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.1400</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1"># Copom decision 5 Aug</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="ld">2026-09-17</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mf">0.1375</span><span class="w"> </span><span class="p">},</span><span class="w">  </span><span class="c1"># Copom decision 16 Sep</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="format" data-sync-id="json" for="sd-tab-item-7">
+JSON</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"levels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"selic"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"follow"</span><span class="p">:</span><span class="w"> </span><span class="s2">"contributions"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"categories"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"aplicacao"</span><span class="p">,</span><span class="w"> </span><span class="s2">"resgate"</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reference"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"rates"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1500</span><span class="p">},</span>
+<span class="w">                </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-03-19"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1475</span><span class="p">},</span>
+<span class="w">                </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-04-30"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1450</span><span class="p">},</span>
+<span class="w">                </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-18"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1425</span><span class="p">},</span>
+<span class="w">                </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-08-06"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1400</span><span class="p">},</span>
+<span class="w">                </span><span class="p">{</span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-09-17"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1375</span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>As a <code class="docutils literal notranslate"><span class="pre">reference</span></code> the benchmark only draws a line, plus a small
+section in the lower right of the plot with the benchmark, the balance
+and the gain or loss between them on the latest month. As a
+<code class="docutils literal notranslate"><span class="pre">warning</span></code> or <code class="docutils literal notranslate"><span class="pre">critical</span></code> level it also flags every month in which the
+balance trails the benchmark.</p>
 </section>
 </section>
 <section id="observed-balances">
@@ -581,7 +736,7 @@ one <code class="docutils literal notranslate"><span class="pre">SALDOS</span></
 statements:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>bb/
 └── cdb/
-    ├── levels.json                 # turns the feature on
+    ├── levels.toml                 # turns the feature on
     ├── 2025/
     │   ├── EXTRATO_BB_CDB_2025-12_T1.csv
     │   └── SALDOS_BB_CDB_2025.csv
@@ -601,7 +756,7 @@ and months can be missing:</p>
 </pre></div>
 </div>
 <p>Observed balances anchor the series and the T1 flows fill in the months
-between them. With a <code class="docutils literal notranslate"><span class="pre">levels.json</span></code> but no <code class="docutils literal notranslate"><span class="pre">SALDOS</span></code> files, the
+between them. With a levels file but no <code class="docutils literal notranslate"><span class="pre">SALDOS</span></code> files, the
 balance is built from the flows alone, starting at zero, and the tool
 says so in the terminal. The reverse also works: with <code class="docutils literal notranslate"><span class="pre">SALDOS</span></code> files
 and no statements at all, each month shows the latest observed balance
@@ -700,7 +855,8 @@ with planned withdrawals should be set with that in mind.</p>
 dashed levels, each labeled with its value, and shades every month in
 warning or critical status across both panels, so a bad period lines up
 with the flows that caused it. The badge above the frame sums up the
-latest month.</p>
+latest month, and each benchmark level adds a section with its gain or
+loss.</p>
 <figure class="align-default" id="id1">
 <a class="reference internal image-reference" href="../_images/balance_levels.jpg"><img alt="Balance step line against three dashed levels, with warning months shaded and monthly flows below" src="../_images/balance_levels.jpg" style="width: 100%;" />
 </a>
@@ -774,6 +930,7 @@ values in both plots.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-levels-file">The levels file</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#benchmark-against-a-rate">Benchmark against a rate</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observed-balances">Observed balances</a></li>

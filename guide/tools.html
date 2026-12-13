@@ -509,10 +509,14 @@ formatted yearly report to the terminal.</p>
 </pre></div>
 </div>
 <p>Optional files in the account folder adjust how the tools behave:
-<code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code> and <code class="docutils literal notranslate"><span class="pre">categorize.json</span></code> set the plot style, the first
-one also the language of the printed tables, and a <code class="docutils literal notranslate"><span class="pre">levels.json</span></code> makes <code class="docutils literal notranslate"><span class="pre">cashflow</span></code> also track the
-account balance against target or alert levels, as described in
-<a class="reference internal" href="levels.html#levels"><span class="std std-ref">Balance levels</span></a>. Each tool’s API page describes its
+<code class="docutils literal notranslate"><span class="pre">cashflow</span></code> and <code class="docutils literal notranslate"><span class="pre">categorize</span></code> configs set the plot style, the first
+one also the language of the printed tables, and a <code class="docutils literal notranslate"><span class="pre">levels</span></code> file makes
+<code class="docutils literal notranslate"><span class="pre">cashflow</span></code> also track the account balance against target or alert
+levels, as described in <a class="reference internal" href="levels.html#levels"><span class="std std-ref">Balance levels</span></a>. Each of these
+files can be written in TOML, as <code class="docutils literal notranslate"><span class="pre">cashflow.toml</span></code> for instance, or in
+JSON, as <code class="docutils literal notranslate"><span class="pre">cashflow.json</span></code>. TOML is recommended because it takes
+comments, and it is read first when both exist. Each tool’s API page
+describes its
 inputs, outputs and options in full.</p>
 </section>
 </section>

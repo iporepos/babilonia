@@ -30,7 +30,7 @@ notebook.
 Installation
 ***********************************************************************
 
-Install the latest release from PyPI into a Python 3.10+ environment:
+Install the latest release from PyPI into a Python 3.11+ environment:
 
 .. code-block:: console
 

@@ -98,8 +98,12 @@ formatted yearly report to the terminal.
     python -m babilonia.tools.report --folder ./bb/cc --type bb-cc --year 2025
 
 Optional files in the account folder adjust how the tools behave:
-``cashflow.json`` and ``categorize.json`` set the plot style, the first
-one also the language of the printed tables, and a ``levels.json`` makes ``cashflow`` also track the
-account balance against target or alert levels, as described in
-:ref:`Balance levels <levels>`. Each tool's API page describes its
+``cashflow`` and ``categorize`` configs set the plot style, the first
+one also the language of the printed tables, and a ``levels`` file makes
+``cashflow`` also track the account balance against target or alert
+levels, as described in :ref:`Balance levels <levels>`. Each of these
+files can be written in TOML, as ``cashflow.toml`` for instance, or in
+JSON, as ``cashflow.json``. TOML is recommended because it takes
+comments, and it is read first when both exist. Each tool's API page
+describes its
 inputs, outputs and options in full.

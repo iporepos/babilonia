@@ -540,7 +540,7 @@
 <span class="sd">    {bank}/                             # Bank</span>
 <span class="sd">    └── {account}/                      # Bank account</span>
 <span class="sd">        ├── CATEGORIAS_{BANK}_{ACCOUNT}.json    # keyword dictionary (input)</span>
-<span class="sd">        ├── categorize.json                     # optional, see Plots below</span>
+<span class="sd">        ├── categorize.toml                     # optional (or .json), see Plots below</span>
 <span class="sd">        ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_ENTRADAS.jpg</span>
 <span class="sd">        ├── RESUMO_CATEGORIAS_{BANK}_{ACCOUNT}_{year}_RANKING_SAIDAS.jpg</span>
 <span class="sd">        └── {year}/</span>
@@ -571,8 +571,8 @@
 <span class="sd">Figure size, bar colors/width, how many categories to rank per plot</span>
 <span class="sd">(``top_n``), categories to leave out entirely (``ignore_categories``),</span>
 <span class="sd">background color and font sizes are read from an optional</span>
-<span class="sd">``categorize.json`` in the account folder -- same pattern as</span>
-<span class="sd">``cashflow.py``'s ``cashflow.json``, reimplemented self-contained here</span>
+<span class="sd">``categorize.toml`` (or ``.json``) in the account folder -- same pattern</span>
+<span class="sd">as ``cashflow.py``'s ``cashflow`` config, reimplemented self-contained here</span>
 <span class="sd">(see the module docstring's "no dependency on babilonia.accounting"</span>
 <span class="sd">note above). See :func:`load_category_plot_config` for the full key</span>
 <span class="sd">list and a sample file; anything missing, or the file itself, falls</span>
@@ -629,6 +629,7 @@
 
 <span class="c1"># Project-level imports</span>
 <span class="c1"># =======================================================================</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">babilonia.root</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_config</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">babilonia.tools.core</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
 <span class="c1"># ... {develop}</span>
@@ -657,9 +658,9 @@
 <span class="n">MM_PER_INCH</span> <span class="o">=</span> <span class="mf">25.4</span>
 
 <span class="c1"># Every tunable part of plot_category_ranking(), overridable via a</span>
-<span class="c1"># categorize.json sidecar in the account folder (see</span>
+<span class="c1"># categorize.toml/.json sidecar in the account folder (see</span>
 <span class="c1"># load_category_plot_config) -- same pattern as cashflow.py's</span>
-<span class="c1"># cashflow.json/PLOT_CONFIG_DEFAULTS, reimplemented self-contained here</span>
+<span class="c1"># cashflow config/PLOT_CONFIG_DEFAULTS, reimplemented self-contained here</span>
 <span class="c1"># rather than imported, per this module's no-accounting-dependency design.</span>
 <span class="n">CATEGORY_PLOT_DEFAULTS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"figsize_mm"</span><span class="p">:</span> <span class="p">[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>  <span class="c1"># 3:2 landscape</span>
@@ -1238,34 +1239,60 @@
 <a class="viewcode-back" href="../../../generated/babilonia.tools.categorize.html#babilonia.tools.categorize.load_category_plot_config">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">load_category_plot_config</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Load plot style overrides from ``categorize.json`` in ``folder``.</span>
+<span class="sd">    Load plot style overrides from ``categorize.toml`` (or</span>
+<span class="sd">    ``categorize.json``) in ``folder``.</span>
 
 <span class="sd">    Every key is optional, and so is the file itself: anything missing</span>
-<span class="sd">    falls back to :data:`CATEGORY_PLOT_DEFAULTS`.</span>
+<span class="sd">    falls back to :data:`CATEGORY_PLOT_DEFAULTS`. TOML is read first when</span>
+<span class="sd">    both exist.</span>
 
-<span class="sd">    .. code-block:: json</span>
+<span class="sd">    .. tab-set::</span>
+<span class="sd">        :sync-group: format</span>
 
-<span class="sd">        {</span>
-<span class="sd">            "figsize_mm": [150, 100],</span>
-<span class="sd">            "dpi": 300,</span>
-<span class="sd">            "color_inflows": "tab:blue",</span>
-<span class="sd">            "color_outflows": "tab:red",</span>
-<span class="sd">            "background_color": "#F7F7FB",</span>
-<span class="sd">            "fontsize_title": 10,</span>
-<span class="sd">            "fontsize_annotation": 5,</span>
-<span class="sd">            "fontsize_ticks": 8,</span>
-<span class="sd">            "bar_width_pct": 60,</span>
-<span class="sd">            "top_n": 15,</span>
-<span class="sd">            "ignore_categories": []</span>
-<span class="sd">        }</span>
+<span class="sd">        .. tab-item:: TOML</span>
+<span class="sd">            :sync: toml</span>
+
+<span class="sd">            .. code-block:: toml</span>
+
+<span class="sd">                figsize_mm = [150, 100]</span>
+<span class="sd">                dpi = 300</span>
+<span class="sd">                color_inflows = "tab:blue"</span>
+<span class="sd">                color_outflows = "tab:red"</span>
+<span class="sd">                background_color = "#F7F7FB"</span>
+<span class="sd">                fontsize_title = 10</span>
+<span class="sd">                fontsize_annotation = 5</span>
+<span class="sd">                fontsize_ticks = 8</span>
+<span class="sd">                bar_width_pct = 60</span>
+<span class="sd">                top_n = 15               # 0 ranks every category</span>
+<span class="sd">                ignore_categories = []   # e.g. ["outros"]</span>
+
+<span class="sd">        .. tab-item:: JSON</span>
+<span class="sd">            :sync: json</span>
+
+<span class="sd">            .. code-block:: json</span>
+
+<span class="sd">                {</span>
+<span class="sd">                    "figsize_mm": [150, 100],</span>
+<span class="sd">                    "dpi": 300,</span>
+<span class="sd">                    "color_inflows": "tab:blue",</span>
+<span class="sd">                    "color_outflows": "tab:red",</span>
+<span class="sd">                    "background_color": "#F7F7FB",</span>
+<span class="sd">                    "fontsize_title": 10,</span>
+<span class="sd">                    "fontsize_annotation": 5,</span>
+<span class="sd">                    "fontsize_ticks": 8,</span>
+<span class="sd">                    "bar_width_pct": 60,</span>
+<span class="sd">                    "top_n": 15,</span>
+<span class="sd">                    "ignore_categories": []</span>
+<span class="sd">                }</span>
 
 <span class="sd">    ``top_n`` caps how many categories each plot ranks (Entradas and</span>
 <span class="sd">    Saidas are ranked separately -- see :func:`plot_category_ranking`);</span>
-<span class="sd">    ``null`` shows every category instead. ``ignore_categories`` names</span>
-<span class="sd">    categories (case-insensitive) to leave out of the ranking entirely,</span>
-<span class="sd">    e.g. ``["outros"]`` to drop the fallback bucket.</span>
+<span class="sd">    ``0`` (or ``null`` in JSON) shows every category instead.</span>
+<span class="sd">    ``ignore_categories`` names categories (case-insensitive) to leave out</span>
+<span class="sd">    of the ranking entirely, e.g. ``["outros"]`` to drop the fallback</span>
+<span class="sd">    bucket.</span>
 
-<span class="sd">    :param folder: Account folder where ``categorize.json`` is expected</span>
+<span class="sd">    :param folder: Account folder where the config file is expected</span>
 <span class="sd">        (the same folder the dictionary and reports live in).</span>
 <span class="sd">    :type folder: str or pathlib.Path</span>
 <span class="sd">    :return: ``CATEGORY_PLOT_DEFAULTS`` overridden by any keys present in</span>
@@ -1274,10 +1301,9 @@
 <span class="sd">    """</span>
     <span class="n">config</span> <span class="o">=</span> <span class="n">CATEGORY_PLOT_DEFAULTS</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-    <span class="n">file_config</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"categorize.json"</span>
-    <span class="k">if</span> <span class="n">file_config</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_config</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+    <span class="n">overrides</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">load_config</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="n">folder</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"categorize"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">overrides</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">overrides</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">config</span></div>
 

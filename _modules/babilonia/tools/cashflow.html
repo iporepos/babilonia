@@ -509,7 +509,7 @@
 
 <span class="sd">    bb/                                 # Bank</span>
 <span class="sd">    └── cc/                             # Bank account</span>
-<span class="sd">        ├── cashflow.json                  # optional, see Plots below</span>
+<span class="sd">        ├── cashflow.toml                  # optional (or .json), see Config File</span>
 <span class="sd">        ├── 2022/</span>
 <span class="sd">        │   ├── EXTRATO_BB_CC_2022-01_T1.csv</span>
 <span class="sd">        │   └── EXTRATO_BB_CC_2022-02_T1.csv</span>
@@ -594,7 +594,7 @@
 <span class="sd">  across several years) and only a January tick per year, labeled</span>
 <span class="sd">  with that year's number -- no per-month letters. Its histogram bin</span>
 <span class="sd">  size always comes from Scott's rule on its own (larger) series,</span>
-<span class="sd">  regardless of any fixed ``hist_bin_size`` set in ``cashflow.json``</span>
+<span class="sd">  regardless of any fixed ``hist_bin_size`` set in the config file</span>
 <span class="sd">  for the per-year plots -- the LT series is a different sample and</span>
 <span class="sd">  keeps its own bin width. A daily plot is not produced for now -- it added</span>
 <span class="sd">  little over the monthly one -- though the underlying</span>
@@ -606,27 +606,54 @@
 <span class="sd">-----------</span>
 
 <span class="sd">Plot style and the report language are both read from an optional</span>
-<span class="sd">``cashflow.json`` sitting in the bank/account folder (next to the</span>
-<span class="sd">plots). Every key is optional, and so is the file itself: anything</span>
-<span class="sd">missing falls back to :data:`babilonia.accounting.PLOT_CONFIG_DEFAULTS`.</span>
+<span class="sd">``cashflow.toml`` (or ``cashflow.json``) sitting in the bank/account</span>
+<span class="sd">folder (next to the plots). TOML is read first when both exist, and is</span>
+<span class="sd">the better choice since it takes comments. Every key is optional, and so</span>
+<span class="sd">is the file itself: anything missing falls back to</span>
+<span class="sd">:data:`babilonia.accounting.PLOT_CONFIG_DEFAULTS`.</span>
 
-<span class="sd">.. code-block:: json</span>
+<span class="sd">.. tab-set::</span>
+<span class="sd">    :sync-group: format</span>
 
-<span class="sd">    {</span>
-<span class="sd">        "figsize_mm": [150, 80],</span>
-<span class="sd">        "dpi": 300,</span>
-<span class="sd">        "color_inflows": "tab:blue",</span>
-<span class="sd">        "color_outflows": "tab:red",</span>
-<span class="sd">        "background_color": "#F7F7FB",</span>
-<span class="sd">        "language": "en",</span>
-<span class="sd">        "fontsize_title": 10,</span>
-<span class="sd">        "fontsize_annotation": 5,</span>
-<span class="sd">        "fontsize_ticks": 8,</span>
-<span class="sd">        "bar_width_pct": 60,</span>
-<span class="sd">        "hist_width_pct": 33,</span>
-<span class="sd">        "hist_bin_size": null,</span>
-<span class="sd">        "color_hist": null</span>
-<span class="sd">    }</span>
+<span class="sd">    .. tab-item:: TOML</span>
+<span class="sd">        :sync: toml</span>
+
+<span class="sd">        .. code-block:: toml</span>
+
+<span class="sd">            figsize_mm = [150, 80]</span>
+<span class="sd">            dpi = 300</span>
+<span class="sd">            color_inflows = "tab:blue"</span>
+<span class="sd">            color_outflows = "tab:red"</span>
+<span class="sd">            background_color = "#F7F7FB"</span>
+<span class="sd">            language = "en"            # or "pt-br"</span>
+<span class="sd">            fontsize_title = 10</span>
+<span class="sd">            fontsize_annotation = 5</span>
+<span class="sd">            fontsize_ticks = 8</span>
+<span class="sd">            bar_width_pct = 60</span>
+<span class="sd">            hist_width_pct = 33</span>
+<span class="sd">            # hist_bin_size = 10000    # omit for Scott's rule</span>
+<span class="sd">            # color_hist = "tab:gray"  # omit to keep the colors split</span>
+
+<span class="sd">    .. tab-item:: JSON</span>
+<span class="sd">        :sync: json</span>
+
+<span class="sd">        .. code-block:: json</span>
+
+<span class="sd">            {</span>
+<span class="sd">                "figsize_mm": [150, 80],</span>
+<span class="sd">                "dpi": 300,</span>
+<span class="sd">                "color_inflows": "tab:blue",</span>
+<span class="sd">                "color_outflows": "tab:red",</span>
+<span class="sd">                "background_color": "#F7F7FB",</span>
+<span class="sd">                "language": "en",</span>
+<span class="sd">                "fontsize_title": 10,</span>
+<span class="sd">                "fontsize_annotation": 5,</span>
+<span class="sd">                "fontsize_ticks": 8,</span>
+<span class="sd">                "bar_width_pct": 60,</span>
+<span class="sd">                "hist_width_pct": 33,</span>
+<span class="sd">                "hist_bin_size": null,</span>
+<span class="sd">                "color_hist": null</span>
+<span class="sd">            }</span>
 
 <span class="sd">``language`` controls the printed table headers (terminal + ``.txt``</span>
 <span class="sd">report: ``Ano`` -&gt; ``Year``, ``Entradas`` -&gt; ``Inflows``, etc. -- see</span>
@@ -640,12 +667,13 @@
 <span class="sd">Balance vs Levels</span>
 <span class="sd">-----------------</span>
 
-<span class="sd">Optional, and off unless the account folder holds a ``levels.json``.</span>
+<span class="sd">Optional, and off unless the account folder holds a ``levels.toml``</span>
+<span class="sd">(or ``levels.json``).</span>
 <span class="sd">With it, the script also tracks the account's month-end balance against</span>
 <span class="sd">the levels in that file, anchored by observed balances from per-year</span>
 <span class="sd">``SALDOS_{BANK}_{ACCOUNT}_{YEAR}.csv`` files in the year subfolders, and</span>
 <span class="sd">writes ``CAIXA_{BANK}_{ACCOUNT}_SALDO.csv``/``.jpg`` plus a one-year</span>
-<span class="sd">zoom to the account folder. Without ``levels.json`` the run is exactly</span>
+<span class="sd">zoom to the account folder. Without a levels file the run is exactly</span>
 <span class="sd">as described above and ``SALDOS`` files are ignored. The file schema,</span>
 <span class="sd">the ``SALDOS`` layout and the outputs are described in</span>
 <span class="sd">:ref:`Balance levels &lt;levels&gt;`.</span>
@@ -809,7 +837,7 @@
     <span class="n">name_base</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"CAIXA_</span><span class="si">{</span><span class="n">bank</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">account</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="nb">print</span><span class="p">()</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">" Balance vs levels (levels.json found)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">" Balance vs levels (levels file found)"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="n">char_w</span><span class="p">)</span>
 
     <span class="n">df_saldos</span><span class="p">,</span> <span class="n">ls_files</span> <span class="o">=</span> <span class="n">load_saldos</span><span class="p">(</span><span class="n">folder</span><span class="o">=</span><span class="n">folder</span><span class="p">,</span> <span class="n">data_type</span><span class="o">=</span><span class="n">data_type</span><span class="p">)</span>
@@ -822,8 +850,10 @@
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ls_files</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> -&gt; LOADED"</span><span class="p">)</span>
 
+    <span class="c1"># Categoria feeds contributions levels; absent on a SALDOS-only run</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Data"</span><span class="p">,</span> <span class="s2">"Valor"</span><span class="p">,</span> <span class="s2">"Categoria"</span><span class="p">)</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_flows</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
     <span class="n">panel</span> <span class="o">=</span> <span class="n">CashFlow</span><span class="o">.</span><span class="n">get_balance_panel</span><span class="p">(</span>
-        <span class="n">df</span><span class="o">=</span><span class="n">df_flows</span><span class="p">[[</span><span class="s2">"Data"</span><span class="p">,</span> <span class="s2">"Valor"</span><span class="p">]],</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">saldos</span><span class="o">=</span><span class="n">df_saldos</span>
+        <span class="n">df</span><span class="o">=</span><span class="n">df_flows</span><span class="p">[</span><span class="n">cols</span><span class="p">],</span> <span class="n">levels</span><span class="o">=</span><span class="n">levels</span><span class="p">,</span> <span class="n">saldos</span><span class="o">=</span><span class="n">df_saldos</span>
     <span class="p">)</span>
 
     <span class="c1"># terminal: months with a balance only (the CSV keeps the whole-year</span>
@@ -991,7 +1021,7 @@
     <span class="n">years_available</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">df_all</span><span class="p">[</span><span class="s2">"__Ano"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
     <span class="n">years_to_process</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">year_arg</span><span class="p">)]</span> <span class="k">if</span> <span class="n">year_arg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">years_available</span>
 
-    <span class="c1"># Tool config, optionally overridden by a cashflow.json sitting next to</span>
+    <span class="c1"># Tool config, optionally overridden by a cashflow.toml/.json next to</span>
     <span class="c1"># the plots (figure size, bar colors, background color, font sizes,</span>
     <span class="c1"># report language); falls back to PLOT_CONFIG_DEFAULTS if the file is</span>
     <span class="c1"># absent.</span>
@@ -1040,7 +1070,7 @@
     <span class="n">total_processed</span> <span class="o">+=</span> <span class="mi">1</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Output : </span><span class="si">{</span><span class="n">file_plot</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="c1"># Balance vs levels -- only when the account folder has a levels.json.</span>
+    <span class="c1"># Balance vs levels -- only when the account folder has a levels file.</span>
     <span class="c1"># Full history (a balance is cumulative; --year only picks the zoom),</span>
     <span class="c1"># anchored on the per-year SALDOS files when there are any.</span>
     <span class="c1"># ------------------------------------------------------------------</span>
